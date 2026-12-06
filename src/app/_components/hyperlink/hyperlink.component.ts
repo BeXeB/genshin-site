@@ -1,10 +1,11 @@
 import {
+  ChangeDetectorRef,
   Component,
   ElementRef,
   forwardRef,
   HostListener,
+  inject,
   Input,
-  OnInit,
   ViewChild,
 } from '@angular/core';
 import { map, Observable, of, switchMap, take } from 'rxjs';
@@ -32,7 +33,7 @@ interface LinkTarget {
   templateUrl: './hyperlink.component.html',
   styleUrl: './hyperlink.component.css',
 })
-export class HyperlinkComponent implements OnInit {
+export class HyperlinkComponent {
   @Input({ required: true }) id!: string | number;
   @Input() linkType: LinkType = 'N';
   @Input() elementColor: string = 'var(--light-gray)';
@@ -46,16 +47,24 @@ export class HyperlinkComponent implements OnInit {
   private readonly tooltipHeightEstimate = 150;
   private readonly viewportMargin = 8;
 
+  // The link whose tooltip contains this link, if any
+  private readonly parentLink = inject(HyperlinkComponent, { optional: true, skipSelf: true });
+
   constructor(
     private hyperlinkService: HyperlinkService,
     private characterService: CharacterService,
     private formatter: FormatterService,
     private stateService: TalentEditorStateService,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    private changeDetector: ChangeDetectorRef
   ) {}
 
-  ngOnInit(): void {
-    this.updateLinkContent();
+  private get linkKey(): string {
+    return `${this.linkType}${this.id}`;
+  }
+
+  private get ancestorLinkKeys(): string[] {
+    return this.parentLink ? [...this.parentLink.ancestorLinkKeys, this.parentLink.linkKey] : [];
   }
 
   private resolveTarget(): Observable<LinkTarget | undefined> {
@@ -186,7 +195,12 @@ export class HyperlinkComponent implements OnInit {
 
   @HostListener('mouseenter')
   onMouseEnter(): void {
-    // Always re-resolve on hover to pick up any changes
+    // Stop here if this link's target is already open higher in the tooltip chain
+    if (this.ancestorLinkKeys.includes(this.linkKey)) {
+      return;
+    }
+
+    // Resolved only on hover: tooltips that link to each other would otherwise render endlessly
     this.updateLinkContent();
   }
 
@@ -201,6 +215,8 @@ export class HyperlinkComponent implements OnInit {
         }
 
         this.descriptionNodes = this.formatter.parse(target.description);
+        // Render the tooltip first so its size can be measured for positioning
+        this.changeDetector.detectChanges();
         this.updateTooltipPosition();
       });
   }
@@ -226,8 +242,9 @@ export class HyperlinkComponent implements OnInit {
     const tooltipHeight = tooltipEl.offsetHeight;
     const tooltipWidth = tooltipEl.offsetWidth;
 
+    const navbarBottom = this.getNavbarBottom();
     const spaceBelow = window.innerHeight - linkRect.bottom;
-    const spaceAbove = linkRect.top;
+    const spaceAbove = linkRect.top - navbarBottom;
 
     this.tooltipPosition =
       spaceBelow < tooltipHeight && spaceAbove >= tooltipHeight ? 'top' : 'bottom';
@@ -246,5 +263,20 @@ export class HyperlinkComponent implements OnInit {
     }
 
     tooltipEl.style.setProperty('--tooltip-shift', `${shift}px`);
+  }
+
+  // The sticky navbar covers the top of the viewport. The mobile menu can extend
+  // past its 65px container, so the navbar's links block is included as well.
+  private getNavbarBottom(): number {
+    const navContainer = document.querySelector('.nav-container') as HTMLElement | null;
+
+    if (!navContainer) {
+      return 0;
+    }
+
+    const navLinks = navContainer.querySelector('.navbar-center') as HTMLElement | null;
+    const navLinksBottom = navLinks?.getBoundingClientRect().bottom ?? 0;
+
+    return Math.max(navContainer.getBoundingClientRect().bottom, navLinksBottom);
   }
 }
