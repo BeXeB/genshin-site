@@ -9,7 +9,7 @@ export function getTalentStats(talent: CombatTalent | PassiveTalent, level: numb
   const combatSkill = talent as CombatTalent;
   const stats: TalentStat[] = [];
   for (const label of combatSkill.attributes.labels) {
-    let stat = label;
+    let stat = label.replace(/^#/, '');
     const regex = /{param(\d+):([A-Z, 0-9]+)}/g;
     let paramName: string | null = null;
     let format: string | null = null;
@@ -38,6 +38,7 @@ export function getTalentStats(talent: CombatTalent | PassiveTalent, level: numb
         stat = stat.replace(match[0], formattedValue);
       }
     }
+    stat = stat.replace(/\{LAYOUT_MOBILE#([^}]*)\}\{LAYOUT_PC#[^}]*\}\{LAYOUT_PS#[^}]*\}/g, '$1');
     const parts = stat.split('|');
     stats.push({
       name: parts[0].trim(),
