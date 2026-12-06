@@ -36,7 +36,6 @@ import {
 import { HyperlinkSelectorComponent } from '../../_components/hyperlink-selector/hyperlink-selector.component';
 import { getTalentStats, TalentStat } from '../../_components/skill-details/talent-stats';
 
-
 type TalentRow = {
   key: keyof CharacterBriefDescriptions;
   talent: CombatTalent | PassiveTalent | ConstellationDetail;
