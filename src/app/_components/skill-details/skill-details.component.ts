@@ -14,6 +14,7 @@ import { Settings, SettingsService } from '../../_services/settings.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AstNode } from '../../_models/ast-nodes';
 import { FormattedTextComponent } from '../formatted-text-component/formatted-text.component';
+import { getTalentStats } from './talent-stats';
 
 @Component({
   selector: 'app-skill-details',
@@ -33,6 +34,8 @@ export class SkillDetailsComponent implements OnInit, OnChanges {
   talentDesc: AstNode[] = [];
 
   settings: Settings | undefined;
+
+  readonly getTalentStats = getTalentStats;
 
   constructor(
     private formatter: FormatterService,
@@ -74,51 +77,6 @@ export class SkillDetailsComponent implements OnInit, OnChanges {
     if (this.talentLevel > min) {
       this.talentLevel--;
     }
-  }
-
-  getTalentStats(
-    talent: CombatTalent | PassiveTalent,
-    level: number
-  ): { name: string; value: string }[] {
-    if (!this.isCombatSkill) {
-      return [];
-    }
-    const combatSkill = talent as CombatTalent;
-    const stats: { name: string; value: string }[] = [];
-    for (const label of combatSkill.attributes.labels) {
-      let stat = label;
-      const regex = /{param(\d+):([A-Z, 0-9]+)}/g;
-      let paramName: string | null = null;
-      let format: string | null = null;
-      let match;
-      while ((match = regex.exec(label)) !== null) {
-        paramName = `param${match[1]}`;
-        format = match[2];
-
-        if (paramName && format) {
-          const paramValue = combatSkill.attributes.parameters[paramName][level - 1];
-          let formattedValue: string;
-          switch (format) {
-            case 'F1P':
-              formattedValue = `${(paramValue * 100).toFixed(1)}%`;
-              break;
-            case 'P':
-              formattedValue = `${(paramValue * 100).toFixed(0)}%`;
-              break;
-            default:
-              formattedValue = paramValue.toString();
-          }
-
-          stat = stat.replace(match[0], formattedValue);
-        }
-      }
-      const parts = stat.split('|');
-      stats.push({
-        name: parts[0].trim(),
-        value: parts[1] ? parts[1].trim() : '',
-      });
-    }
-    return stats;
   }
 
   updateDescription(): void {

@@ -117,9 +117,24 @@
 @if (selectedCharacterDetails && talentSections.length > 0) {
   @if (getSelectedTalent(); as selectedRow) {
     <div class="talent-container">
-      <div class="talent-cell left-cell card card-no-hover">
-        <div class="talent-name">{{ selectedRow.talent.name }}</div>
-        <app-formatted-text [text]="selectedRow.talent.descriptionRaw"></app-formatted-text>
+      <div class="talent-column">
+        <div class="talent-cell left-cell card card-no-hover">
+          <div class="talent-name">{{ selectedRow.talent.name }}</div>
+          <app-formatted-text [text]="selectedRow.talent.descriptionRaw"></app-formatted-text>
+        </div>
+        @let levelTenStats = getLevelTenStats(selectedRow.talent);
+        @if (levelTenStats.length > 0) {
+          <div class="talent-cell level-details-cell card card-no-hover">
+            <div class="level-stats">
+              @for (stat of levelTenStats; track $index) {
+                <div class="level-stat">
+                  <div class="level-stat-name">{{ stat.name }}</div>
+                  <div class="level-stat-value">{{ stat.value }}</div>
+                </div>
+              }
+            </div>
+          </div>
+        }
       </div>
       <div class="talent-cell right-cell card card-no-hover">
         <app-formatted-text-editor
