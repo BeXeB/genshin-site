@@ -102,6 +102,10 @@ export class FormatterService {
         const layoutNode = this.parseLayout(text, state);
         if (layoutNode) {
           nodes.push(layoutNode);
+        } else {
+          // Incomplete LAYOUT sequence - keep the { as text and move past it to avoid an infinite loop
+          nodes.push({ type: 'text', text: '{' });
+          state.index++;
         }
         continue;
       }
