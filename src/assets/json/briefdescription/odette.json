@@ -1,15 +1,15 @@
 {
-  "combat1": "",
-  "combat2": "",
-  "combat3": "",
-  "passive1": "",
-  "passive2": "",
-  "passive3": "",
-  "passive4": "",
-  "c1": "",
-  "c2": "",
-  "c3": "",
-  "c4": "",
-  "c5": "",
-  "c6": ""
+  "combat1": "Standard Sword <color=#FFD780FF>Normal Attack</color>, <color=#FFD780FF>Charged Attack</color> és <color=#FFD780FF>Plunging Attack</color>.",
+  "combat2": "<color=#99FFFFFF>AoE Cryo DMG</color>-et okoz és leidézi a <color=#FFD780FF>Solo Dance Double</color>-t.\n\nEzenfelül, 6 másodpercig használat után ujra el lehet használni egy speciális <color=#FFD780FF>Elemental Skill</color>-ként.\nEz a skill 3 <color=#99FFFFFF>AoE Cryo DMG</color>-et és a végén egy <color=#99FFFFFF>AoE Cryo Stellar-Condunct Reaction DMG</color>-et okoz.\n\n<color=#FFD780FF>Solo Dance Double</color>\n2 másodpercenként <color=#99FFFFFF>AoE Cryo DMG</color>-et okoz.\n\n{LINK#stellar-glimmer}<color=#FFD780FF>Radiance: Stellar Glimmer</color>\n{/LINK}\nA speciális <color=#FFD780FF>Elemental Skill</color> végső sebzése a csapat által létrehozott <color=#FFD780FF>Stellar Reaction</color>-höz megfelő <color=#99FFFFFF>Cryo Stellar Reaction DMG</color>-é alakul.\n\nEzenfelül, a <color=#FFD780FF>Solo Dance Double</color> támadásai is kapnak extra <color=#99FFFFFF>Cryo Stellar Reaction DMG</color>-et. Aminek a típusa szintén a csapat által létrehozot <color=#FFD780FF>Stellar Reaction</color>-től függ. \n",
+  "combat3": "4 darab <color=#99FFFFFF>AoE Cryo DMG</color>-et okoz. Megidézi a <color=#FFD780FF>{LINK#Zodette-combat2}Solo Dance Double{/LINK}</color>-t. \n\n<color=#FFD780FF>Elemental Burst</color> után Odette <color=#FFD780FF>Stellar Reaction DMG</color>-e megnő 20 másodpercig. \n\nEzenfelül <color=#FFD780FF>Elemental Burst</color> után Odette közvetlenül tudja használni a speciális <color=#FFD780FF>{LINK#Zodette-combat2}Elemental Skill{/LINK}</color>-jét, nem kell kétszer elhasználni.",
+  "passive1": "Amikor Odette megidéz egy <color=#FFD780FF>{LINK#Zodette-combat2}Solo Dance Double{/LINK}</color>-t, kap 4 stack <color=#FFD780FF>Marvelous Splendor</color>-t.\n\n<color=#FFD780FF>Marvelous Splendor</color>\nMinden stack 15%-kal növeli a karakter Stellar Reaction DMG-ét. \n\nAmikor nem Odette az aktív csapattag, másodpercenként 1 stack <color=#FFD780FF>Marvelous Splendor</color> átkerül Odetteről a többi csapattagra.",
+  "passive2": "Odette minden 1000 feletti 100 <color=#FFD780FF>ATK</color>-ja 1.5%-al növeli Odette <color=#FFD780FF>Stellar Reaction DMG</color>-ét. Maximum 30% lehet ez a bónusz.",
+  "passive3": "Odette belép a <color=#FFD780FF>Radiance: Stellar-Conduct</color> állapotba amikor egy <color=#FFD780FF>Polestar Field</color>-ben van, vagy a <color=#FFD780FF>Radience: Stellar Swirl</color> állapotba, ha Stellar Swirl reakciót hoz létre a csapat.\n\nAmikor csapattagok <color=#FFD780FF>Superconduct </color>vagy <color=#FFD780FF>Cryo Swirl</color> reakciót hoznak létre akkor ezek átalakulnak <color=#FFD780FF>Stellar-Conduct</color> és <color=#FFD780FF>Stellar Swirl </color>reakciókká.\n\nA <color=#FFD780FF>Steallar Reaction</color>-ök alap sebzése Odette minden 100 <color=#FFD780FF>ATK</color>-ja után 0.7%-al nő, ez a bónusz maximum 14% lehet.",
+  "passive4": "Megmutatja a Shenznayai Local Specialty-ket a térképen.",
+  "c1": "A speciális <color=#FFD780FF>{LINK#Zodette-combat2}Elemental Skill{/LINK}</color> egy extra <color=#FFD780FF>Stellar Reaction DMG</color>-et okoz. Aminek a típusa a csapat által létrehozot <color=#FFD780FF>Stellar Reaction</color>-től függ.\n\nEzenfelül, a <color=#FFD780FF>{LINK#Zodette-passive1}Spring Rite of the Chosen One{/LINK}</color> talent is erősödik. 4 helyett 6 stack <color=#FFD780FF>Marvelous Splendor</color>-t kap és másodpercenként 2 stack kerül át a többi karakterre.",
+  "c2": "A <color=#FFD780FF>{LINK#Zodette-passive1}Spring Rite of the Chosen One{/LINK}</color> talent tovább erősödik. Minden <color=#FFD780FF>Marvelous Splendor</color> stack a karakter <color=#FFD780FF>ATK</color>-ját is megnöveli 7%-kal.\n\nEzenfelül, amikor Odette a {LINK#stellar-glimmer}<color=#FFD780FF>Radiance: Stellar Glimmer</color>{/LINK} állapotban van és van aktív <color=#FFD780FF>Dance Double</color> az ellenfelek <color=#FFD780FF>Elemental RES</color>-je csökkentve van 20%-kal.\n·<color=#FFD780FF>Radiance: Stellar-Conduct</color>: <color=#99FFFFFF>Cryo RES</color> és <color=#FFACFFFF>Electro RES</color>\n·<color=#FFD780FF>Radiance: Stellar Swirl</color>: <color=#99FFFFFF>Cryo RES</color> és <color=#80FFD7FF>Anemo RES</color>",
+  "c3": "Növeli az {LINK#Zodette-combat2}<color=#FFD780FF>Elemental Skill</color>{/LINK} szintjét 3-mal.\n\nA maximális szint 15.",
+  "c4": "Az <color=#FFD780FF>{LINK#Zodette-combat3}Elemental Burst{/LINK}</color> erősödik:\nA <color=#FFD780FF>Stellar Reaction DMG</color> bónusz felét a többi csaptattag is megkapja.\n\nEzenfelül minden 3.5 másodpercben amikor egy csapattag <color=#FFD780FF>Stellar Reaction DMG</color>-et okoz, Odette egy extra támadást hajt végre aminek a típusa a csapat által létrehozot <color=#FFD780FF>Stellar Reaction</color>-től függ.",
+  "c5": "Növeli az {LINK#Zodette-combat3}<color=#FFD780FF>Elemental Burst</color>{/LINK} szintjét 3-mal.\n\nA maximális szint 15.",
+  "c6": "A <color=#FFD780FF>{LINK#Zodette-passive1}Spring Rite of the Chosen One{/LINK}</color> talent tovább erősödik. \nAmikor Odette <color=#FFD780FF>Marvelous Splendor</color> stackeket ad át a többi csapattagnak, Odette stackjei már nem csökkennek. \n\nEzenfelül a <color=#FFD780FF>Marvelous Splendor</color> hatása alatt a karakterek <color=#FFD780FF>Stellar Reaction DMG</color>-je 20% <color=#FFD780FF>{LINK#elevation}elevation{/LINK}</color>-t kap."
 }
