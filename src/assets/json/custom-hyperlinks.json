@@ -12,5 +12,11 @@
     "description": "Különleges sebzésnövelő hatás. A számítása a többi sebzésnövelő hatástól független.",
     "isCustom": true,
     "type": "custom"
+  },
+  {
+    "id": "stellar-glimmer",
+    "name": "Radiance: Stellar Glimmer",
+    "description": "<color=#FFD780FF>Radiance: Stellar-Conduct</color> és <color=#FFD780FF>Radiance: Stellar Swirl</color> is <color=#FFD780FF>Radiance: Stellar Glimmer</color>-nek számítanak.\n\nA karakterek egyszerre csak egy <color=#FFD780FF>Radiance</color> állapotba lehetnek.",
+    "isCustom": true
   }
 ]
