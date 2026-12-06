@@ -173,6 +173,17 @@
   min-height: 500px;
 }
 
+.talent-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.talent-column .left-cell {
+  flex: 1;
+}
+
 .talent-cell {
   display: flex;
   flex-direction: column;
@@ -184,6 +195,34 @@
   font-weight: bold;
   margin-bottom: 4px;
   flex-shrink: 0;
+}
+
+.level-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.level-stats hr {
+  margin: 0px;
+  width: 100%;
+  color: var(--dark-gray);
+}
+
+.level-stat {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.level-stat-name {
+  max-width: 250px;
+}
+
+.level-stat-value {
+  max-width: 250px;
+  text-align: right;
 }
 
 .right-cell {

@@ -34,6 +34,8 @@ import {
   HyperlinkRequest,
 } from '../../_components/formatted-text-editor/formatted-text-editor.component';
 import { HyperlinkSelectorComponent } from '../../_components/hyperlink-selector/hyperlink-selector.component';
+import { getTalentStats, TalentStat } from '../../_components/skill-details/talent-stats';
+
 
 type TalentRow = {
   key: keyof CharacterBriefDescriptions;
@@ -434,6 +436,11 @@ export class TalentEditorComponent implements OnInit, OnDestroy {
   getSelectedTalent(): TalentRow | null {
     if (!this.selectedTalentKey) return null;
     return this.getAllTalentRows().find((row) => row.key === this.selectedTalentKey) || null;
+  }
+
+  // Only combat talents have level-based attributes; passives and constellations return an empty list
+  getLevelTenStats(talent: CombatTalent | PassiveTalent | ConstellationDetail): TalentStat[] {
+    return getTalentStats(talent as CombatTalent | PassiveTalent, 10);
   }
 
   selectTalent(key: keyof CharacterBriefDescriptions) {
