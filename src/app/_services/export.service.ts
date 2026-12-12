@@ -125,7 +125,7 @@ export class ExportService {
     });
   }
 
-  private downloadJson(data: unknown, filename: string): void {
+  downloadJson(data: unknown, filename: string): void {
     const json = JSON.stringify(data, null, 2);
 
     const blob = new Blob([json], {
