@@ -16,6 +16,7 @@ import { CalculatorStorageService } from './calculator-storage.service';
 const EMPTY_INVENTORY: CalculatorInventory = {
   characters: [],
   weapons: [],
+  artifacts: [],
   ownedMaterials: {},
 };
 

@@ -4,16 +4,19 @@
  * Phase 2: Talent upgrade tracking
  */
 
-import { ElementType } from './enum';
+import { ArtifactType, ElementType, StatType } from './enum';
 
 /** Lumine's profile ID; Lumine and Aether are merged into one Traveler */
 export const TRAVELER_ID = 10000007;
 /** Aether's profile ID, used only to migrate saved entries */
 export const AETHER_ID = 10000005;
+/** Level cap for each ascension (index = ascension), e.g. ascension 1 caps at level 40 */
+export const LEVEL_CAP_BY_ASCENSION = [20, 40, 50, 60, 70, 80, 90];
 
 export type CharacterProgressEntry = {
   characterId: number;
   element?: ElementType; // Travelers only: one entry per element
+  constellation: number; // 0-6
   currentLevel: number; // 1-90
   currentAscension: number; // 0-6
   goalLevel: number; // 1-90
@@ -51,6 +54,34 @@ export function includesSharedLeveling(
 }
 
 /**
+ * Lowest ascension a character or weapon can have at this level.
+ * Phases: 0 (1-20), 1 (21-40), 2 (41-50), 3 (51-60), 4 (61-70), 5 (71-80), 6 (81-90)
+ * Ascension caps at: 20, 40, 50, 60, 70, 80, 90
+ */
+export function getAscensionFromLevel(level: number): number {
+  if (level <= 20) return 0;
+  if (level <= 40) return 1;
+  if (level <= 50) return 2;
+  if (level <= 60) return 3;
+  if (level <= 70) return 4;
+  if (level <= 80) return 5;
+  return 6;
+}
+
+/** Ascensions valid at this level; at a cap level (20, 40, ...) the next ascension is valid too */
+export function getAscensionRange(level: number): { min: number; max: number } {
+  const min = getAscensionFromLevel(level);
+  const max = min < 6 && level === LEVEL_CAP_BY_ASCENSION[min] ? min + 1 : min;
+  return { min, max };
+}
+
+/** Keeps an ascension if it is valid for the level; otherwise moves it into the valid range */
+export function clampAscension(level: number, ascension: number): number {
+  const { min, max } = getAscensionRange(level);
+  return Math.min(Math.max(Math.round(ascension), min), max);
+}
+
+/**
  * Create a new character progress entry with default values
  * (level 1 -> 90, ascension 0 -> 6, talents 1 -> 9)
  */
@@ -61,6 +92,7 @@ export function createDefaultCharacterProgress(
   return {
     characterId,
     element,
+    constellation: 0,
     currentLevel: 1,
     currentAscension: 0,
     goalLevel: 90,
@@ -89,11 +121,15 @@ export type WeaponProgressEntry = {
   currentAscension: number; // 0-6
   goalLevel: number; // 1-90
   goalAscension: number; // 0-6
+  refinement: number; // 1-5
+  /** Equipped character; undefined when unequipped */
+  location?: CharacterEntryKey;
+  lock: boolean;
 };
 
 /**
  * Create a new weapon progress entry (level 1 -> the weapon's max level).
- * Ascensions are derived from the levels when the entry is added to the inventory.
+ * Ascensions are set to the lowest valid value for their levels.
  */
 export function createDefaultWeaponProgress(
   weaponId: number,
@@ -106,8 +142,35 @@ export function createDefaultWeaponProgress(
     currentAscension: 0,
     goalLevel: maxLevel,
     goalAscension: 0,
+    refinement: 1,
+    lock: false,
   };
 }
+
+export type ArtifactSubstat = {
+  stat: StatType;
+  value: number;
+  /** First roll of this substat, when known (GOOD 3) */
+  initialValue?: number;
+};
+
+export type ArtifactProgressEntry = {
+  instanceId: string;
+  setId: number;
+  slot: ArtifactType;
+  rarity: number; // 1-5
+  level: number; // 0-20
+  mainStat: StatType;
+  substats: ArtifactSubstat[];
+  /** Equipped character; undefined when unequipped */
+  location?: CharacterEntryKey;
+  lock: boolean;
+  // Game-only artifact data (GOOD 3). Not used by the calculations, kept so imports and exports do not lose it.
+  totalRolls?: number;
+  astralMark?: boolean;
+  elixirCrafted?: boolean;
+  unactivatedSubstats?: ArtifactSubstat[];
+};
 
 /** Refine progress for a craftable weapon; a craft adds one refine step */
 export type CraftableProgressEntry = {
@@ -148,6 +211,7 @@ export function getRefineUpdates(
 export type CalculatorInventory = {
   characters: CharacterProgressEntry[];
   weapons: WeaponProgressEntry[];
+  artifacts: ArtifactProgressEntry[];
   /** Owned counts by material ID; missing IDs count as zero */
   ownedMaterials: Record<number, number>;
   /** Refine progress for craftable weapons the user chose to track */
