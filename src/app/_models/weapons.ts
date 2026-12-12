@@ -53,3 +53,13 @@ export type WeaponStat = {
 export type WeaponResolved = Omit<Weapon, 'costs'> & {
   costs: Partial<Record<`ascend${1 | 2 | 3 | 4 | 5 | 6}`, ResolvedItem[]>>;
 };
+
+/** Highest ascension level; used when a weapon is missing from the catalogue */
+export const MAX_ASCENSION = 6;
+
+/** Highest ascension with cost data; weapons below 4 stars stop at ascension 4 */
+export function getMaxAscension(weapon: Weapon): number {
+  if (weapon.costs.ascend6) return MAX_ASCENSION;
+  if (weapon.costs.ascend5) return 5;
+  return 4;
+}
