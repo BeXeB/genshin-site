@@ -20,7 +20,7 @@ import {
   SearchOption,
 } from '../../../_components/character-search/character-search.component';
 import { SelectDropdownComponent } from '../../../_components/select-dropdown/select-dropdown.component';
-import { buildLevelOptions, getLevelUpdates } from '../level-options';
+import { buildLevelOptions, getLevelOptionValue, getLevelUpdates } from '../level-options';
 import { getElementFromUrlName, getElementUrlName } from '../url-state';
 import { CalculatorTableBase, UNKNOWN_ENTRY_NAME } from '../calculator-table-base';
 import { EntryRowComponent } from '../entry-row/entry-row.component';
@@ -119,6 +119,7 @@ export class CharacterCalculatorComponent extends CalculatorTableBase implements
   private selectedCharacter: SelectedCharacter | null = null;
 
   readonly levelOptions = LEVEL_OPTIONS;
+  readonly levelValue = getLevelOptionValue;
   readonly talentLevelOptions = TALENT_LEVEL_OPTIONS;
   readonly combatColumns = COMBAT_COLUMNS;
 

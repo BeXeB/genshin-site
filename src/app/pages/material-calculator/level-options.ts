@@ -1,5 +1,4 @@
-/** Level cap for each ascension (index = ascension), e.g. ascension 1 caps at level 40 */
-export const LEVEL_CAP_BY_ASCENSION = [20, 40, 50, 60, 70, 80, 90];
+import { getAscensionFromLevel, LEVEL_CAP_BY_ASCENSION } from '../../_models/calculator';
 
 /** Levels where an ascension is required; shown in dropdowns as e.g. "20+" */
 const ASCENSION_CAPS = LEVEL_CAP_BY_ASCENSION.slice(0, -1);
@@ -16,19 +15,55 @@ export function buildLevelOptions(maxLevel: number): (number | string)[] {
   return options;
 }
 
-type LevelFields = { currentLevel: number; goalLevel: number };
+type LevelProgress = {
+  currentLevel: number;
+  currentAscension: number;
+  goalLevel: number;
+  goalAscension: number;
+};
+
+type LevelPosition = { level: number; ascension: number };
+
+/** Dropdown value for a level and ascension; the ascended option of a cap level is shown as e.g. "20+" */
+export function getLevelOptionValue(level: number, ascension: number): string {
+  return ascension > getAscensionFromLevel(level) ? `${level}+` : `${level}`;
+}
+
+/** A dropdown value is a level; "20+" is level 20 after its ascension, plain "20" is before it */
+function parseLevelOption(value: string): LevelPosition {
+  const level = parseInt(value, 10);
+  return {
+    level,
+    ascension: getAscensionFromLevel(level) + (value.endsWith('+') ? 1 : 0),
+  };
+}
+
+function isBefore(a: LevelPosition, b: LevelPosition): boolean {
+  return a.level < b.level || (a.level === b.level && a.ascension < b.ascension);
+}
 
 /**
  * Updates for a level dropdown change: a current level above the goal raises the goal,
  * and a goal below the current level is clamped to it
  */
 export function getLevelUpdates(
-  progress: LevelFields,
-  field: keyof LevelFields,
+  progress: LevelProgress,
+  field: 'currentLevel' | 'goalLevel',
   value: string
-): Partial<LevelFields> {
-  const level = parseInt(value, 10);
-  return field === 'currentLevel'
-    ? { currentLevel: level, goalLevel: Math.max(progress.goalLevel, level) }
-    : { goalLevel: Math.max(progress.currentLevel, level) };
+): Partial<LevelProgress> {
+  const selected = parseLevelOption(value);
+  if (field === 'goalLevel') {
+    const current = { level: progress.currentLevel, ascension: progress.currentAscension };
+    const goal = isBefore(selected, current) ? current : selected;
+    return { goalLevel: goal.level, goalAscension: goal.ascension };
+  }
+
+  const goal = { level: progress.goalLevel, ascension: progress.goalAscension };
+  return {
+    currentLevel: selected.level,
+    currentAscension: selected.ascension,
+    ...(isBefore(goal, selected)
+      ? { goalLevel: selected.level, goalAscension: selected.ascension }
+      : {}),
+  };
 }

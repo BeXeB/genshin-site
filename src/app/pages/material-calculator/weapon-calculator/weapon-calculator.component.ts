@@ -4,14 +4,18 @@ import { CommonModule } from '@angular/common';
 import { ParamMap } from '@angular/router';
 import { combineLatest, map, shareReplay, take } from 'rxjs';
 import { compareWeapons, HIDDEN_WEAPON_ID, WeaponService } from '../../../_services/weapon.service';
-import { createDefaultWeaponProgress, WeaponProgressEntry } from '../../../_models/calculator';
-import { Weapon } from '../../../_models/weapons';
+import {
+  createDefaultWeaponProgress,
+  LEVEL_CAP_BY_ASCENSION,
+  WeaponProgressEntry,
+} from '../../../_models/calculator';
+import { getMaxAscension, MAX_ASCENSION, Weapon } from '../../../_models/weapons';
 import {
   CharacterSearchComponent,
   SearchOption,
 } from '../../../_components/character-search/character-search.component';
 import { SelectDropdownComponent } from '../../../_components/select-dropdown/select-dropdown.component';
-import { buildLevelOptions, getLevelUpdates, LEVEL_CAP_BY_ASCENSION } from '../level-options';
+import { buildLevelOptions, getLevelOptionValue, getLevelUpdates } from '../level-options';
 import { CalculatorTableBase, UNKNOWN_ENTRY_NAME } from '../calculator-table-base';
 import { EntryRowComponent } from '../entry-row/entry-row.component';
 
@@ -26,16 +30,6 @@ type WeaponRow = {
 /** Level dropdown options for each max ascension (index = ascension) */
 const LEVEL_OPTIONS_BY_MAX_ASCENSION = LEVEL_CAP_BY_ASCENSION.map((cap) => buildLevelOptions(cap));
 
-/** Highest ascension level; used when a weapon is missing from the catalogue */
-const MAX_ASCENSION = 6;
-
-/** Highest ascension with cost data; weapons below 4 stars stop at ascension 4 */
-function getMaxAscension(weapon: Weapon): number {
-  if (weapon.costs.ascend6) return MAX_ASCENSION;
-  if (weapon.costs.ascend5) return 5;
-  return 4;
-}
-
 @Component({
   selector: 'app-weapon-calculator',
   standalone: true,
@@ -44,6 +38,7 @@ function getMaxAscension(weapon: Weapon): number {
   styleUrls: ['../calculator-table.css', './weapon-calculator.component.css'],
 })
 export class WeaponCalculatorComponent extends CalculatorTableBase implements OnInit {
+  readonly levelValue = getLevelOptionValue;
   private readonly weaponService = inject(WeaponService);
   private readonly weapons$ = this.weaponService.getWeapons().pipe(shareReplay(1));
   private readonly inventory$ = this.calculatorState.inventory$;

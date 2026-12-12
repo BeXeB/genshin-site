@@ -6,6 +6,7 @@ import {
   CharacterEntryKey,
   CharacterProgressEntry,
   CraftableProgressEntry,
+  clampAscension,
   createInstanceId,
   TRAVELER_ID,
   WeaponProgressEntry,
@@ -95,21 +96,6 @@ export class CalculatorStateService {
   }
 
   /**
-   * Calculate ascension phase from level
-   * Phases: 0 (1-20), 1 (21-40), 2 (41-50), 3 (51-60), 4 (61-70), 5 (71-80), 6 (81-90)
-   * Ascension caps at: 20, 40, 50, 60, 70, 80, 90
-   */
-  private getAscensionFromLevel(level: number): number {
-    if (level <= 20) return 0;
-    if (level <= 40) return 1;
-    if (level <= 50) return 2;
-    if (level <= 60) return 3;
-    if (level <= 70) return 4;
-    if (level <= 80) return 5;
-    return 6;
-  }
-
-  /**
    * Add a character to the inventory
    */
   addCharacter(characterEntry: CharacterProgressEntry): void {
@@ -124,11 +110,11 @@ export class CalculatorStateService {
       characterEntry.characterId === TRAVELER_ID && sharedTraveler
         ? withSharedLevel(characterEntry, sharedTraveler)
         : characterEntry;
-    // Automatically calculate ascensions based on levels
+    // Keep each ascension valid for its level
     const entryWithAscensions: CharacterProgressEntry = {
       ...joining,
-      currentAscension: this.getAscensionFromLevel(joining.currentLevel),
-      goalAscension: this.getAscensionFromLevel(joining.goalLevel),
+      currentAscension: clampAscension(joining.currentLevel, joining.currentAscension),
+      goalAscension: clampAscension(joining.goalLevel, joining.goalAscension),
     };
     const updated: CalculatorInventory = {
       ...current,
@@ -160,11 +146,11 @@ export class CalculatorStateService {
     const characters: CharacterProgressEntry[] = current.characters.map((c) => {
       if (isSameEntry(c, entry)) {
         const merged = { ...c, ...updates };
-        // Automatically calculate ascensions from levels
+        // Keep each ascension valid for its level; explicit ascensions from the dropdown are kept
         return {
           ...merged,
-          currentAscension: this.getAscensionFromLevel(merged.currentLevel),
-          goalAscension: this.getAscensionFromLevel(merged.goalLevel),
+          currentAscension: clampAscension(merged.currentLevel, merged.currentAscension),
+          goalAscension: clampAscension(merged.goalLevel, merged.goalAscension),
         };
       }
       return c;
@@ -192,11 +178,11 @@ export class CalculatorStateService {
    */
   addWeapon(weaponEntry: WeaponProgressEntry): void {
     const current = this.getCurrentInventory();
-    // Automatically calculate ascensions based on levels
+    // Keep each ascension valid for its level
     const entryWithAscensions: WeaponProgressEntry = {
       ...weaponEntry,
-      currentAscension: this.getAscensionFromLevel(weaponEntry.currentLevel),
-      goalAscension: this.getAscensionFromLevel(weaponEntry.goalLevel),
+      currentAscension: clampAscension(weaponEntry.currentLevel, weaponEntry.currentAscension),
+      goalAscension: clampAscension(weaponEntry.goalLevel, weaponEntry.goalAscension),
     };
     const updated: CalculatorInventory = {
       ...current,
@@ -227,11 +213,11 @@ export class CalculatorStateService {
       weapons: current.weapons.map((w) => {
         if (w.instanceId !== instanceId) return w;
         const merged = { ...w, ...updates };
-        // Automatically calculate ascensions from levels
+        // Keep each ascension valid for its level; explicit ascensions from the dropdown are kept
         return {
           ...merged,
-          currentAscension: this.getAscensionFromLevel(merged.currentLevel),
-          goalAscension: this.getAscensionFromLevel(merged.goalLevel),
+          currentAscension: clampAscension(merged.currentLevel, merged.currentAscension),
+          goalAscension: clampAscension(merged.goalLevel, merged.goalAscension),
         };
       }),
     };

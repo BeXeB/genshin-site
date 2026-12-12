@@ -51,7 +51,7 @@
           <app-select-dropdown
             [label]="row.name + ' szint'"
             [options]="levelOptions"
-            [value]="row.progress.currentLevel"
+            [value]="levelValue(row.progress.currentLevel, row.progress.currentAscension)"
             (valueChange)="onLevelChange(row.progress, 'currentLevel', $event)"
           />
         </div>
@@ -60,7 +60,7 @@
           <app-select-dropdown
             [label]="row.name + ' szint cél'"
             [options]="levelOptions"
-            [value]="row.progress.goalLevel"
+            [value]="levelValue(row.progress.goalLevel, row.progress.goalAscension)"
             (valueChange)="onLevelChange(row.progress, 'goalLevel', $event)"
           />
         </div>
