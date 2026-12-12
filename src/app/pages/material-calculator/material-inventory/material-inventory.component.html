@@ -1,3 +1,29 @@
+<div class="button-group">
+  <button class="button" (click)="exportGood()">GOOD exportálása</button>
+  <button class="button" (click)="goodFileInput.click()">GOOD importálása</button>
+  <input
+    #goodFileInput
+    type="file"
+    accept=".json,application/json"
+    style="display: none"
+    (change)="onGoodFileSelected($event)"
+  />
+</div>
+
+@if (goodError) {
+  <p>{{ goodError }}</p>
+}
+@if (goodMessage) {
+  <p>{{ goodMessage }}</p>
+}
+@if (goodWarnings.length) {
+  <ul>
+    @for (warning of goodWarnings; track $index) {
+      <li>{{ warning }}</li>
+    }
+  </ul>
+}
+
 @if (allMaterials$ | async; as allMaterials) {
   <app-material-cost-display
     [cost]="allMaterials"
