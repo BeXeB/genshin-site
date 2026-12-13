@@ -61,6 +61,7 @@ export class GoodService {
       weapons: this.weaponService.getWeapons(),
       artifactSets: this.artifactService.getArtifacts(),
       crafts: this.materialService.getMaterialCrafts(),
+      materials: this.materialService.getMaterials(),
     }).pipe(
       take(1),
       map(({ crafts, ...catalog }) => ({

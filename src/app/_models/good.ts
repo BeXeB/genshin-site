@@ -82,4 +82,6 @@ export type GoodData = {
   characters?: GoodCharacter[];
   weapons?: GoodWeapon[];
   artifacts?: GoodArtifact[];
+  /** Owned counts keyed by GOOD material key, e.g. HerosWit (GOOD 2+) */
+  materials?: Record<string, number>;
 };

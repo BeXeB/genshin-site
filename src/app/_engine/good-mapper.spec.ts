@@ -10,12 +10,15 @@ import {
 } from '../_models/calculator';
 import { ArtifactType, ElementType, StatType, WeaponType } from '../_models/enum';
 import { GOOD_FORMAT, GOOD_VERSION } from '../_models/good';
+import { Material } from '../_models/materials';
 import { Weapon } from '../_models/weapons';
 import { fromGood, GoodCatalog, toGood, toGoodKey } from './good-mapper';
 
 const HU_TAO_ID = 1001;
 const HOMA_ID = 2001;
 const SET_ID = 3001;
+const HERO_WIT_ID = 4001;
+const MORA_ID = 4002;
 
 /** Test fixtures only set the fields the mapper reads */
 function stub<T>(value: Partial<T>): T {
@@ -57,6 +60,10 @@ const catalog: GoodCatalog = {
   ],
   artifactSets: [stub<ArtifactSet>({ id: SET_ID, name: "Gladiator's Finale" })],
   craftableWeaponIds: new Set([HOMA_ID]),
+  materials: [
+    stub<Material>({ id: HERO_WIT_ID, name: "Hero's Wit" }),
+    stub<Material>({ id: MORA_ID, name: 'Mora' }),
+  ],
 };
 
 function inventory(overrides: Partial<CalculatorInventory> = {}): CalculatorInventory {
@@ -235,6 +242,28 @@ describe('good-mapper', () => {
     expect(warnings.length).toBe(1);
   });
 
+  it('exports owned materials by GOOD key and skips empty counts', () => {
+    const { data, warnings } = toGood(
+      inventory({ ownedMaterials: { [HERO_WIT_ID]: 12, [MORA_ID]: 0 } }),
+      catalog,
+      'test'
+    );
+
+    expect(warnings).toEqual([]);
+    expect(data.materials).toEqual({ HerosWit: 12 });
+  });
+
+  it('imports owned materials by GOOD key and warns about unknown keys', () => {
+    const { data, warnings } = fromGood(
+      goodDoc({ materials: { HerosWit: 5, Mora: 0, NotAMaterial: 3 } }),
+      catalog
+    );
+
+    expect(data.ownedMaterials).toEqual({ [HERO_WIT_ID]: 5 });
+    expect(warnings.length).toBe(1);
+    expect(warnings[0]).toContain('NotAMaterial');
+  });
+
   it('maps Prized Isshin Blade to its GOOD key in both directions', () => {
     const exported = toGood(
       inventory({
@@ -350,7 +379,13 @@ describe('good-mapper', () => {
       catalog
     );
 
-    expect(data).toEqual({ characters: [], weapons: [], artifacts: [], craftables: [] });
+    expect(data).toEqual({
+      characters: [],
+      weapons: [],
+      artifacts: [],
+      craftables: [],
+      ownedMaterials: {},
+    });
     expect(warnings.length).toBe(3);
   });
 

@@ -1,6 +1,6 @@
 /**
  * Converts between the calculator inventory and GOOD v3 documents.
- * Covers characters, weapons and artifacts. Materials are not converted.
+ * Covers characters, weapons, artifacts and materials.
  * On import, craftable weapons are also added to the craftables at their imported refine.
  */
 import { ArtifactSet } from '../_models/artifacts';
@@ -37,6 +37,7 @@ import {
   GoodSubstatKey,
   GoodWeapon,
 } from '../_models/good';
+import { Material } from '../_models/materials';
 import { getMaxAscension, Weapon } from '../_models/weapons';
 import { HIDDEN_WEAPON_ID } from '../_services/weapon.service';
 
@@ -45,6 +46,7 @@ export type GoodCatalog = {
   weapons: Weapon[];
   artifactSets: ArtifactSet[];
   craftableWeaponIds: Set<number>;
+  materials: Material[];
 };
 
 export type GoodConversion<T> = {
@@ -54,7 +56,7 @@ export type GoodConversion<T> = {
 
 export type ImportedInventory = Pick<
   CalculatorInventory,
-  'characters' | 'weapons' | 'artifacts'
+  'characters' | 'weapons' | 'artifacts' | 'ownedMaterials'
 > & {
   craftables: CraftableProgressEntry[];
 };
@@ -253,6 +255,20 @@ export function toGood(
     });
   }
 
+  const materialNames = indexBy(catalog.materials, (material) => material.id);
+  const exportedMaterials: Record<string, number> = {};
+  for (const [id, count] of Object.entries(inventory.ownedMaterials)) {
+    if (count <= 0) {
+      continue;
+    }
+    const material = materialNames.get(Number(id));
+    if (!material) {
+      warnings.push(`Anyag (${id}) nincs a katalógusban, ezért kihagyva.`);
+      continue;
+    }
+    exportedMaterials[toGoodKey(material.name)] = count;
+  }
+
   return {
     data: {
       format: GOOD_FORMAT,
@@ -261,6 +277,7 @@ export function toGood(
       characters,
       weapons: exportedWeapons,
       artifacts: exportedArtifacts,
+      materials: exportedMaterials,
     },
     warnings,
   };
@@ -301,7 +318,8 @@ export function fromGood(input: unknown, catalog: GoodCatalog): GoodConversion<I
       currentRefine: weapon.refinement,
       goalRefine: weapon.refinement,
     }));
-  return { data: { characters, weapons, artifacts, craftables }, warnings };
+  const ownedMaterials = importMaterials(root.materials, lookup, warnings);
+  return { data: { characters, weapons, artifacts, craftables, ownedMaterials }, warnings };
 }
 
 type CharacterTarget = CharacterEntryKey & { weaponType?: WeaponType };
@@ -310,6 +328,7 @@ type Lookup = {
   characters: Map<string, CharacterTarget>;
   weapons: Map<string, Weapon>;
   sets: Map<string, ArtifactSet>;
+  materials: Map<string, number>;
 };
 
 /** Raw GOOD values: every field is unknown until it has been checked */
@@ -345,7 +364,40 @@ function buildLookup(catalog: GoodCatalog): Lookup {
       (weapon) => weaponKey(weapon.name).toLowerCase()
     ),
     sets: indexByName(catalog.artifactSets, (set) => set.name),
+    materials: new Map<string, number>(
+      catalog.materials.map((material): [string, number] => [
+        toGoodKey(material.name).toLowerCase(),
+        material.id,
+      ])
+    ),
   };
+}
+
+/** Maps GOOD material keys to owned counts. Unknown keys and invalid counts are skipped with a warning. */
+function importMaterials(
+  value: unknown,
+  lookup: Lookup,
+  warnings: string[]
+): Record<number, number> {
+  const owned: Record<number, number> = {};
+  if (value === undefined) {
+    return owned;
+  }
+  if (!isRecord(value)) {
+    warnings.push('Az anyagok nem olvashatók, ezért kihagyva.');
+    return owned;
+  }
+  for (const [key, count] of Object.entries(value)) {
+    const materialId = lookup.materials.get(key.toLowerCase());
+    if (materialId === undefined) {
+      warnings.push(`Ismeretlen anyag (${key}) kihagyva.`);
+    } else if (typeof count !== 'number' || !Number.isFinite(count)) {
+      warnings.push(`Az anyag (${key}) mennyisége érvénytelen, ezért kihagyva.`);
+    } else if (count >= 1) {
+      owned[materialId] = Math.floor(count);
+    }
+  }
+  return owned;
 }
 
 function importCharacters(
