@@ -57,6 +57,13 @@ const catalog: GoodCatalog = {
       weaponType: WeaponType.SWORD_ONE_HAND,
       costs: WEAPON_COSTS,
     }),
+    stub<Weapon>({
+      id: 2004,
+      name: 'Exaiphanes Blade',
+      weaponType: WeaponType.SWORD_ONE_HAND,
+      rarity: 5,
+      costs: {} as Weapon['costs'],
+    }),
   ],
   artifactSets: [stub<ArtifactSet>({ id: SET_ID, name: "Gladiator's Finale" })],
   craftableWeaponIds: new Set([HOMA_ID]),
@@ -291,6 +298,22 @@ describe('good-mapper', () => {
     );
     expect(imported.warnings).toEqual([]);
     expect(imported.data.weapons.map((weapon) => weapon.weaponId)).toEqual([2003]);
+  });
+
+  it('imports a 5-star quest weapon without cost data up to level 90', () => {
+    const { data, warnings } = fromGood(
+      goodDoc({
+        weapons: [
+          { key: 'ExaiphanesBlade', level: 90, ascension: 6, refinement: 1, location: '', lock: false },
+        ],
+      }),
+      catalog
+    );
+
+    expect(warnings).toEqual([]);
+    expect(data.weapons[0]).toEqual(
+      jasmine.objectContaining({ weaponId: 2004, currentLevel: 90, currentAscension: 6, goalAscension: 6 })
+    );
   });
 
   it('adds an imported craftable weapon to the craftables at its refine', () => {

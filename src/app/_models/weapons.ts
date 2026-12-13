@@ -57,9 +57,12 @@ export type WeaponResolved = Omit<Weapon, 'costs'> & {
 /** Highest ascension level; used when a weapon is missing from the catalogue */
 export const MAX_ASCENSION = 6;
 
-/** Highest ascension with cost data; weapons below 4 stars stop at ascension 4 */
+/**
+ * Highest ascension with cost data. Quest weapons such as Exaiphanes Blade have no cost data,
+ * so 4-5 star weapons fall back to the max; weapons below 4 stars stop at ascension 4.
+ */
 export function getMaxAscension(weapon: Weapon): number {
   if (weapon.costs.ascend6) return MAX_ASCENSION;
   if (weapon.costs.ascend5) return 5;
-  return 4;
+  return weapon.rarity >= 4 ? MAX_ASCENSION : 4;
 }
