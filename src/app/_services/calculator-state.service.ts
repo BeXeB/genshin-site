@@ -12,6 +12,8 @@ import {
   WeaponProgressEntry,
   isSameEntry,
 } from '../_models/calculator';
+import { ImportedInventory } from '../_engine/good-mapper';
+import { mergeImportedInventory } from '../_engine/inventory-merge';
 import { CalculatorStorageService } from './calculator-storage.service';
 
 const EMPTY_INVENTORY: CalculatorInventory = {
@@ -291,11 +293,10 @@ export class CalculatorStateService {
   }
 
   /**
-   * Replaces the whole inventory with an imported one (GOOD import).
-   * Anything the import does not contain is cleared.
+   * Merges a GOOD import into the current inventory (see mergeImportedInventory)
    */
-  replaceInventory(imported: Partial<CalculatorInventory>): void {
-    this.updateInventory({ ...EMPTY_INVENTORY, ...imported });
+  importInventory(imported: ImportedInventory): void {
+    this.updateInventory(mergeImportedInventory(this.getCurrentInventory(), imported));
   }
 
   /**
