@@ -10,7 +10,7 @@ export class SettingsService {
 
   private settings$ = new BehaviorSubject<Settings>({
     detailed: false,
-    talentlevel: 9,
+    talentlevel: 10,
   });
 
   constructor(private storage: StorageService) {

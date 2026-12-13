@@ -28,7 +28,7 @@ export class SkillDetailsComponent implements OnInit, OnChanges {
   @Input() imageUrl: string | null = null;
   @Input() briefDescription: string | null = null;
 
-  talentLevel = 9;
+  talentLevel = 10;
   isCombatSkill = false;
 
   talentDesc: AstNode[] = [];

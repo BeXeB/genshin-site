@@ -11,6 +11,7 @@ import { ModalService } from '../../_services/modal.service';
 export class ModalComponent implements OnInit, OnDestroy {
   @Input({ required: true }) id?: string;
   @Input() closeOnClickOutside = true;
+  @Input() minWidth = '900px';
   isOpen = false;
   private element: HTMLElement;
 

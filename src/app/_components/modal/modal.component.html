@@ -1,5 +1,5 @@
 <div class="app-modal" (click)="onBackgroundClick($event)">
-  <div class="app-modal-body">
+  <div class="app-modal-body" [style.min-width]="'min(' + minWidth + ', 90vw)'">
     <ng-content></ng-content>
   </div>
 </div>
