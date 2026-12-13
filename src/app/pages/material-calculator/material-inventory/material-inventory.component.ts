@@ -78,15 +78,15 @@ export class MaterialInventoryComponent {
     this.resetGoodMessages();
     this.goodService.importFile(file).subscribe({
       next: ({ data, warnings }) => {
-        const summary = `${data.characters.length} karakter, ${data.weapons.length} fegyver és ${data.artifacts.length} artifakt`;
+        const summary = `${data.characters.length} karakter, ${data.weapons.length} fegyver, ${data.artifacts.length} artifakt és ${Object.keys(data.ownedMaterials).length} anyag`;
         if (
           !confirm(
-            `A jelenlegi karaktereid, fegyvereid és artifaktjaid helyére ezek kerülnek a fájlból: ${summary}. Folytatod?`
+            `A jelenlegi készleted teljesen törlődik (karakterek, fegyverek, artifaktok, craftolható fegyverek és anyagok), helyette ezek kerülnek be a fájlból: ${summary}. Folytatod?`
           )
         ) {
           return;
         }
-        this.calculatorState.replaceOwnedEntries(data);
+        this.calculatorState.replaceInventory(data);
         const craftableNote = data.craftables.length
           ? ` Ebből ${data.craftables.length} fegyver a craftolható listára is bekerült.`
           : '';

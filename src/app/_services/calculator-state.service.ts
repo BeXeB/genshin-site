@@ -291,21 +291,11 @@ export class CalculatorStateService {
   }
 
   /**
-   * Replace the owned characters, weapons, and artifacts (e.g. on GOOD import).
-   * Owned materials are kept. Imported craftables replace the existing craftables
-   * for the same weapons; other craftables are kept.
+   * Replaces the whole inventory with an imported one (GOOD import).
+   * Anything the import does not contain is cleared.
    */
-  replaceOwnedEntries(
-    owned: Pick<CalculatorInventory, 'characters' | 'weapons' | 'artifacts' | 'craftables'>
-  ): void {
-    const current = this.getCurrentInventory();
-    const imported = owned.craftables ?? [];
-    const importedWeaponIds = new Set(imported.map((entry) => entry.weaponId));
-    const craftables = [
-      ...(current.craftables ?? []).filter((entry) => !importedWeaponIds.has(entry.weaponId)),
-      ...imported,
-    ];
-    this.updateInventory({ ...current, ...owned, craftables });
+  replaceInventory(imported: Partial<CalculatorInventory>): void {
+    this.updateInventory({ ...EMPTY_INVENTORY, ...imported });
   }
 
   /**
