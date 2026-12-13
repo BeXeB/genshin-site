@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ParamMap } from '@angular/router';
 import { catchError, combineLatest, map, Observable, of, shareReplay, switchMap } from 'rxjs';
 import { CharacterService } from '../../../_services/character.service';
@@ -14,7 +15,10 @@ import {
   TRAVELER_ID,
 } from '../../../_models/calculator';
 import { Character, CharacterProfile } from '../../../_models/character';
-import { ElementType, ElementTypeLabel } from '../../../_models/enum';
+import { ElementType, ElementTypeLabel, WeaponTypeLabel } from '../../../_models/enum';
+import { FilterGroup, PageFilters } from '../../../_models/filters';
+import { FilterService } from '../../../_services/filter.service';
+import { FiltersComponent } from '../../../_components/filters/filters.component';
 import {
   CharacterSearchComponent,
   SearchOption,
@@ -32,6 +36,7 @@ type CharacterRow = {
   progress: CharacterProgress;
   name: string;
   normalizedName: string;
+  profile?: CharacterProfile;
 };
 
 type CombatColumn = {
@@ -47,6 +52,21 @@ const COMBAT_COLUMNS: CombatColumn[] = [
   { label: 'Elemental Skill', current: 'elementalSkillLevel', goal: 'goalElementalSkillLevel' },
   { label: 'Elemental Burst', current: 'burstLevel', goal: 'goalBurstLevel' },
 ];
+
+export function isLevelGoalReached(progress: CharacterProgress): boolean {
+  return (
+    progress.currentLevel > progress.goalLevel ||
+    (progress.currentLevel === progress.goalLevel &&
+      progress.currentAscension >= progress.goalAscension)
+  );
+}
+
+export function isCharacterGoalReached(progress: CharacterProgress): boolean {
+  return (
+    isLevelGoalReached(progress) &&
+    COMBAT_COLUMNS.every((column) => progress[column.current] >= progress[column.goal])
+  );
+}
 
 /** The Traveler has one entry per element, with talents stored per element */
 const TRAVELER_NAME = 'Traveler';
@@ -106,12 +126,20 @@ function getEntryKey(entry: CharacterEntryKey): string {
 @Component({
   selector: 'app-character-calculator',
   standalone: true,
-  imports: [CommonModule, CharacterSearchComponent, SelectDropdownComponent, EntryRowComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    FiltersComponent,
+    CharacterSearchComponent,
+    SelectDropdownComponent,
+    EntryRowComponent,
+  ],
   templateUrl: './character-calculator.component.html',
   styleUrls: ['../calculator-table.css'],
 })
 export class CharacterCalculatorComponent extends CalculatorTableBase implements OnInit {
   private readonly characterService = inject(CharacterService);
+  private readonly filterService = inject(FilterService);
   private readonly characters$ = this.characterService.getCharacters().pipe(shareReplay(1));
   private readonly inventory$ = this.calculatorState.inventory$;
   private readonly detailsCache = new Map<number, Observable<SelectedCharacter | null>>();
@@ -122,6 +150,46 @@ export class CharacterCalculatorComponent extends CalculatorTableBase implements
   readonly levelValue = getLevelOptionValue;
   readonly talentLevelOptions = TALENT_LEVEL_OPTIONS;
   readonly combatColumns = COMBAT_COLUMNS;
+  readonly levelGoalReached = isLevelGoalReached;
+  searchTerm = '';
+  filters: PageFilters = {};
+  readonly filterGroups: FilterGroup[] = [
+    { label: 'Állapot', key: 'status', options: ['Teljesítve', 'Hiányzik'] },
+    {
+      label: 'Elemek',
+      key: 'elements',
+      options: ['Anemo', 'Geo', 'Electro', 'Dendro', 'Hydro', 'Pyro', 'Cryo'],
+    },
+    {
+      label: 'Fegyverek',
+      key: 'weapons',
+      options: ['Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'],
+    },
+    { label: 'Ritkaság', key: 'rarity', options: ['5', '4'] },
+  ];
+
+  private readonly filterFns: Record<string, (row: CharacterRow, values: string[]) => boolean> = {
+    status: (row, values) =>
+      values.includes(isCharacterGoalReached(row.progress) ? 'Teljesítve' : 'Hiányzik'),
+    elements: (row, values) => {
+      const element = row.progress.element ?? row.profile?.elementType;
+      return element !== undefined && values.includes(ElementTypeLabel[element]);
+    },
+    weapons: (row, values) =>
+      row.profile !== undefined && values.includes(WeaponTypeLabel[row.profile.weaponType]),
+    rarity: (row, values) =>
+      row.profile !== undefined && values.includes(String(row.profile.rarity)),
+  };
+
+  filteredRows(rows: CharacterRow[]): CharacterRow[] {
+    return this.filterService.filter(
+      rows,
+      this.searchTerm.trim(),
+      (row) => row.name,
+      this.filters,
+      this.filterFns
+    );
+  }
 
   /** Table rows for owned characters, plus characters that can still be added */
   view$ = combineLatest([this.characters$, this.inventory$]).pipe(
@@ -137,6 +205,7 @@ export class CharacterCalculatorComponent extends CalculatorTableBase implements
               ? getEntryName(getDisplayName(character), progress.element)
               : UNKNOWN_ENTRY_NAME,
             normalizedName: character?.normalizedName ?? '',
+            profile: character,
           };
         }),
         available: characters

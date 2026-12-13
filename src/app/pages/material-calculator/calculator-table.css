@@ -5,6 +5,32 @@
   margin-top: 12px;
 }
 
+.character-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.character-filters input {
+  width: min(300px, 100%);
+}
+
+.goal-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.goal-legend .goal-reached {
+  color: #a7e9be;
+}
+
+.goal-legend .goal-needed {
+  color: #ffd393;
+}
+
 /* Table: rows reuse the shared .table-row flex class */
 .entry-table {
   display: flex;

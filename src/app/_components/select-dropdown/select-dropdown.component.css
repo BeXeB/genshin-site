@@ -17,6 +17,16 @@
   background-color: var(--darker-gray);
 }
 
+.trigger.goal-reached {
+  border-color: #57ba81;
+  color: #a7e9be;
+}
+
+.trigger.goal-needed {
+  border-color: #e6a957;
+  color: #ffd393;
+}
+
 .chevron {
   flex: none;
   width: 16px;
