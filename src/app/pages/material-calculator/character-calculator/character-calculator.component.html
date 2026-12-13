@@ -1,13 +1,10 @@
 @if (view$ | async; as view) {
-  <div class="character-filters">
-    <input
-      type="search"
-      placeholder="Karakter keresése"
-      aria-label="Karakter keresése"
-      [(ngModel)]="searchTerm"
-    />
-    <app-filters [groups]="filterGroups" [(filters)]="filters" />
-  </div>
+  <app-calculator-filters
+    placeholder="Karakter keresése"
+    [groups]="filterGroups"
+    [(searchTerm)]="searchTerm"
+    [(filters)]="filters"
+  />
   <div class="entry-table">
     <div class="table-row table-head">
       <div class="cell icon-cell"></div>
@@ -67,7 +64,11 @@
 
         <div class="cell">
           <app-select-dropdown
-            [label]="row.name + ' szint cél: ' + (levelGoalReached(row.progress) ? 'Teljesítve' : 'Hiányzik')"
+            [label]="
+              row.name +
+              ' szint cél: ' +
+              (levelGoalReached(row.progress) ? 'Teljesítve' : 'Hiányzik')
+            "
             [goalReached]="levelGoalReached(row.progress)"
             [options]="levelOptions"
             [value]="levelValue(row.progress.goalLevel, row.progress.goalAscension)"
@@ -87,7 +88,15 @@
 
           <div class="cell">
             <app-select-dropdown
-              [label]="row.name + ' ' + combat.label + ' cél: ' + (row.progress[combat.current] >= row.progress[combat.goal] ? 'Teljesítve' : 'Hiányzik')"
+              [label]="
+                row.name +
+                ' ' +
+                combat.label +
+                ' cél: ' +
+                (row.progress[combat.current] >= row.progress[combat.goal]
+                  ? 'Teljesítve'
+                  : 'Hiányzik')
+              "
               [goalReached]="row.progress[combat.current] >= row.progress[combat.goal]"
               [options]="talentLevelOptions"
               [value]="row.progress[combat.goal]"

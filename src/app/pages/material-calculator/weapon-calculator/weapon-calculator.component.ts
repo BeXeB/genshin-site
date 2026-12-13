@@ -10,12 +10,26 @@ import {
   WeaponProgressEntry,
 } from '../../../_models/calculator';
 import { getMaxAscension, MAX_ASCENSION, Weapon } from '../../../_models/weapons';
+import { PageFilters } from '../../../_models/filters';
+import { FilterService } from '../../../_services/filter.service';
 import {
   CharacterSearchComponent,
   SearchOption,
 } from '../../../_components/character-search/character-search.component';
 import { SelectDropdownComponent } from '../../../_components/select-dropdown/select-dropdown.component';
-import { buildLevelOptions, getLevelOptionValue, getLevelUpdates } from '../level-options';
+import {
+  buildLevelOptions,
+  getLevelOptionValue,
+  getLevelUpdates,
+  isLevelGoalReached,
+} from '../level-options';
+import {
+  CalculatorFiltersComponent,
+  filterWeaponRows,
+  RARITY_FILTER,
+  STATUS_FILTER,
+  WEAPON_TYPE_FILTER,
+} from '../calculator-filters';
 import { CalculatorTableBase, UNKNOWN_ENTRY_NAME } from '../calculator-table-base';
 import { EntryRowComponent } from '../entry-row/entry-row.component';
 
@@ -33,18 +47,41 @@ const LEVEL_OPTIONS_BY_MAX_ASCENSION = LEVEL_CAP_BY_ASCENSION.map((cap) => build
 @Component({
   selector: 'app-weapon-calculator',
   standalone: true,
-  imports: [CommonModule, CharacterSearchComponent, SelectDropdownComponent, EntryRowComponent],
+  imports: [
+    CommonModule,
+    CalculatorFiltersComponent,
+    CharacterSearchComponent,
+    SelectDropdownComponent,
+    EntryRowComponent,
+  ],
   templateUrl: './weapon-calculator.component.html',
   styleUrls: ['../calculator-table.css', './weapon-calculator.component.css'],
 })
 export class WeaponCalculatorComponent extends CalculatorTableBase implements OnInit {
   readonly levelValue = getLevelOptionValue;
+  readonly levelGoalReached = isLevelGoalReached;
+  readonly filterGroups = [STATUS_FILTER, WEAPON_TYPE_FILTER, RARITY_FILTER];
+  searchTerm = '';
+  filters: PageFilters = {};
+  private readonly filterService = inject(FilterService);
   private readonly weaponService = inject(WeaponService);
   private readonly weapons$ = this.weaponService.getWeapons().pipe(shareReplay(1));
   private readonly inventory$ = this.calculatorState.inventory$;
   /** Weapon whose row is expanded, and the copy of it that is expanded */
   private selectedWeapon: Weapon | null = null;
   private selectedInstanceId: string | null = null;
+
+  filteredRows(rows: WeaponRow[]): WeaponRow[] {
+    return filterWeaponRows(
+      this.filterService,
+      rows,
+      this.searchTerm,
+      this.filters,
+      (row) => row.weapon,
+      (row) => row.name,
+      (row) => isLevelGoalReached(row.progress)
+    );
+  }
 
   /** Table rows for owned weapons, plus weapons that can still be added */
   view$ = combineLatest([this.weapons$, this.inventory$]).pipe(

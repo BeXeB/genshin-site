@@ -15,12 +15,20 @@ export function buildLevelOptions(maxLevel: number): (number | string)[] {
   return options;
 }
 
-type LevelProgress = {
+export type LevelProgress = {
   currentLevel: number;
   currentAscension: number;
   goalLevel: number;
   goalAscension: number;
 };
+
+export function isLevelGoalReached(progress: LevelProgress): boolean {
+  return (
+    progress.currentLevel > progress.goalLevel ||
+    (progress.currentLevel === progress.goalLevel &&
+      progress.currentAscension >= progress.goalAscension)
+  );
+}
 
 type LevelPosition = { level: number; ascension: number };
 

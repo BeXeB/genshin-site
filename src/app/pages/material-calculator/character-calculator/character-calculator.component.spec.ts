@@ -2,10 +2,7 @@ import { Location } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
-import {
-  createDefaultCharacterProgress,
-  TRAVELER_ID,
-} from '../../../_models/calculator';
+import { createDefaultCharacterProgress, TRAVELER_ID } from '../../../_models/calculator';
 import { CharacterProfile } from '../../../_models/character';
 import { ElementType, QualityType, StatType, WeaponType } from '../../../_models/enum';
 import { CalculatorStateService } from '../../../_services/calculator-state.service';
@@ -17,8 +14,8 @@ import { StorageService } from '../../../_services/storage.service';
 import {
   CharacterCalculatorComponent,
   isCharacterGoalReached,
-  isLevelGoalReached,
 } from './character-calculator.component';
+import { isLevelGoalReached } from '../level-options';
 
 describe('character calculator goals', () => {
   const completed = {

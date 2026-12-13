@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { ParamMap } from '@angular/router';
 import { catchError, combineLatest, map, Observable, of, shareReplay, switchMap } from 'rxjs';
 import { CharacterService } from '../../../_services/character.service';
@@ -18,13 +17,22 @@ import { Character, CharacterProfile } from '../../../_models/character';
 import { ElementType, ElementTypeLabel, WeaponTypeLabel } from '../../../_models/enum';
 import { FilterGroup, PageFilters } from '../../../_models/filters';
 import { FilterService } from '../../../_services/filter.service';
-import { FiltersComponent } from '../../../_components/filters/filters.component';
 import {
   CharacterSearchComponent,
   SearchOption,
 } from '../../../_components/character-search/character-search.component';
 import { SelectDropdownComponent } from '../../../_components/select-dropdown/select-dropdown.component';
-import { buildLevelOptions, getLevelOptionValue, getLevelUpdates } from '../level-options';
+import {
+  buildLevelOptions,
+  getLevelOptionValue,
+  getLevelUpdates,
+  isLevelGoalReached,
+} from '../level-options';
+import {
+  CalculatorFiltersComponent,
+  STATUS_FILTER,
+  WEAPON_TYPE_FILTER,
+} from '../calculator-filters';
 import { getElementFromUrlName, getElementUrlName } from '../url-state';
 import { CalculatorTableBase, UNKNOWN_ENTRY_NAME } from '../calculator-table-base';
 import { EntryRowComponent } from '../entry-row/entry-row.component';
@@ -52,14 +60,6 @@ const COMBAT_COLUMNS: CombatColumn[] = [
   { label: 'Elemental Skill', current: 'elementalSkillLevel', goal: 'goalElementalSkillLevel' },
   { label: 'Elemental Burst', current: 'burstLevel', goal: 'goalBurstLevel' },
 ];
-
-export function isLevelGoalReached(progress: CharacterProgress): boolean {
-  return (
-    progress.currentLevel > progress.goalLevel ||
-    (progress.currentLevel === progress.goalLevel &&
-      progress.currentAscension >= progress.goalAscension)
-  );
-}
 
 export function isCharacterGoalReached(progress: CharacterProgress): boolean {
   return (
@@ -128,8 +128,7 @@ function getEntryKey(entry: CharacterEntryKey): string {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
-    FiltersComponent,
+    CalculatorFiltersComponent,
     CharacterSearchComponent,
     SelectDropdownComponent,
     EntryRowComponent,
@@ -154,17 +153,13 @@ export class CharacterCalculatorComponent extends CalculatorTableBase implements
   searchTerm = '';
   filters: PageFilters = {};
   readonly filterGroups: FilterGroup[] = [
-    { label: 'Állapot', key: 'status', options: ['Teljesítve', 'Hiányzik'] },
+    STATUS_FILTER,
     {
       label: 'Elemek',
       key: 'elements',
       options: ['Anemo', 'Geo', 'Electro', 'Dendro', 'Hydro', 'Pyro', 'Cryo'],
     },
-    {
-      label: 'Fegyverek',
-      key: 'weapons',
-      options: ['Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'],
-    },
+    WEAPON_TYPE_FILTER,
     { label: 'Ritkaság', key: 'rarity', options: ['5', '4'] },
   ];
 
