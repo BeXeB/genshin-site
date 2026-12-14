@@ -373,7 +373,7 @@ function buildLookup(catalog: GoodCatalog): Lookup {
   };
 }
 
-/** Maps GOOD material keys to owned counts. Unknown keys and invalid counts are skipped with a warning. */
+/** Maps GOOD material keys to owned counts. Unknown keys are skipped silently; invalid counts are skipped with a warning. */
 function importMaterials(
   value: unknown,
   lookup: Lookup,
@@ -390,8 +390,9 @@ function importMaterials(
   for (const [key, count] of Object.entries(value)) {
     const materialId = lookup.materials.get(key.toLowerCase());
     if (materialId === undefined) {
-      warnings.push(`Ismeretlen anyag (${key}) kihagyva.`);
-    } else if (typeof count !== 'number' || !Number.isFinite(count)) {
+      continue;
+    }
+    if (typeof count !== 'number' || !Number.isFinite(count)) {
       warnings.push(`Az anyag (${key}) mennyisége érvénytelen, ezért kihagyva.`);
     } else if (count >= 1) {
       owned[materialId] = Math.floor(count);

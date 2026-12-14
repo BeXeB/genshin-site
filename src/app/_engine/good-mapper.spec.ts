@@ -260,15 +260,14 @@ describe('good-mapper', () => {
     expect(data.materials).toEqual({ HerosWit: 12 });
   });
 
-  it('imports owned materials by GOOD key and warns about unknown keys', () => {
+  it('imports owned materials by GOOD key and silently skips unknown keys', () => {
     const { data, warnings } = fromGood(
       goodDoc({ materials: { HerosWit: 5, Mora: 0, NotAMaterial: 3 } }),
       catalog
     );
 
     expect(data.ownedMaterials).toEqual({ [HERO_WIT_ID]: 5 });
-    expect(warnings.length).toBe(1);
-    expect(warnings[0]).toContain('NotAMaterial');
+    expect(warnings).toEqual([]);
   });
 
   it('maps Prized Isshin Blade to its GOOD key in both directions', () => {

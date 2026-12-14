@@ -58,11 +58,13 @@
         <p>{{ goodMessage }}</p>
       }
       @if (goodWarnings.length) {
-        <ul>
-          @for (warning of goodWarnings; track $index) {
-            <li>{{ warning }}</li>
-          }
-        </ul>
+        <div class="good-warnings">
+          <ul>
+            @for (warning of goodWarnings; track $index) {
+              <li>{{ warning }}</li>
+            }
+          </ul>
+        </div>
       }
     </div>
   </div>
