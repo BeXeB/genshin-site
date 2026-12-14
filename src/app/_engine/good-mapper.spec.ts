@@ -303,7 +303,14 @@ describe('good-mapper', () => {
     const { data, warnings } = fromGood(
       goodDoc({
         weapons: [
-          { key: 'ExaiphanesBlade', level: 90, ascension: 6, refinement: 1, location: '', lock: false },
+          {
+            key: 'ExaiphanesBlade',
+            level: 90,
+            ascension: 6,
+            refinement: 1,
+            location: '',
+            lock: false,
+          },
         ],
       }),
       catalog
@@ -311,7 +318,12 @@ describe('good-mapper', () => {
 
     expect(warnings).toEqual([]);
     expect(data.weapons[0]).toEqual(
-      jasmine.objectContaining({ weaponId: 2004, currentLevel: 90, currentAscension: 6, goalAscension: 6 })
+      jasmine.objectContaining({
+        weaponId: 2004,
+        currentLevel: 90,
+        currentAscension: 6,
+        goalAscension: 6,
+      })
     );
   });
 

@@ -31,13 +31,13 @@
       <div class="flex flex-row justify-space-between">
         <div class="setting-name">Inventory</div>
         <div>
-        @if (inventoryCounts$ | async; as counts) {
-          <ul class="inventory-counts">
-            <li>{{ counts.characters }} karakter</li>
-            <li>{{ counts.weapons }} fegyver</li>
-            <li>{{ counts.artifacts }} artifakt</li>
-          </ul>
-        }
+          @if (inventoryCounts$ | async; as counts) {
+            <ul class="inventory-counts">
+              <li>{{ counts.characters }} karakter</li>
+              <li>{{ counts.weapons }} fegyver</li>
+              <li>{{ counts.artifacts }} artifakt</li>
+            </ul>
+          }
         </div>
       </div>
       <div class="button-group">
