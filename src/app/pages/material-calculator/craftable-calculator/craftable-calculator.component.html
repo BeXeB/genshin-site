@@ -1,4 +1,10 @@
 @if (view$ | async; as view) {
+  <app-calculator-filters
+    placeholder="Craftolható fegyver keresése"
+    [groups]="filterGroups"
+    [(searchTerm)]="searchTerm"
+    [(filters)]="filters"
+  />
   <div class="entry-table craftable-table">
     <div class="table-row table-head">
       <div class="cell icon-cell"></div>
@@ -16,7 +22,7 @@
       <div class="cell action-cell"></div>
     </div>
 
-    @for (row of view.rows; track row.progress.instanceId) {
+    @for (row of filteredRows(view.rows); track row.progress.instanceId) {
       <app-entry-row
         [name]="row.weapon.name"
         (removed)="onRemoveCraftable(row.progress.instanceId)"
@@ -35,7 +41,12 @@
         </div>
         <div class="cell refine-cell">
           <app-select-dropdown
-            [label]="row.weapon.name + ' cél finomítás'"
+            [label]="
+              row.weapon.name +
+              ' cél finomítás: ' +
+              (row.progress.currentRefine >= row.progress.goalRefine ? 'Teljesítve' : 'Hiányzik')
+            "
+            [goalReached]="row.progress.currentRefine >= row.progress.goalRefine"
             [options]="view.refineOptions"
             [value]="row.progress.goalRefine"
             (valueChange)="onRefineChange(row.progress, 'goalRefine', $event)"
@@ -43,7 +54,9 @@
         </div>
       </app-entry-row>
     } @empty {
-      <div class="empty-table">Még nincs craftolható fegyver</div>
+      <div class="empty-table">
+        {{ view.rows.length ? 'Nincs találat' : 'Még nincs craftolható fegyver' }}
+      </div>
     }
   </div>
 

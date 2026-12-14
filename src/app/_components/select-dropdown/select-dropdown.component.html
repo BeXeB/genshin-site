@@ -1,6 +1,8 @@
 <button
   type="button"
   class="trigger"
+  [class.goal-reached]="goalReached === true"
+  [class.goal-needed]="goalReached === false"
   aria-haspopup="listbox"
   [attr.aria-label]="label"
   [attr.aria-expanded]="showDropdown"
@@ -8,7 +10,12 @@
   (blur)="hideDropdown()"
   (keydown.escape)="showDropdown = false"
 >
-  <span>{{ value }}</span>
+  <span>
+    @if (goalReached !== null) {
+      <span aria-hidden="true">{{ goalReached ? '✓' : '○' }}</span>
+    }
+    {{ value }}
+  </span>
   <span class="chevron" aria-hidden="true"></span>
 </button>
 

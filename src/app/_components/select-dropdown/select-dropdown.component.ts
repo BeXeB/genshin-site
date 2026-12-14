@@ -13,6 +13,7 @@ export class SelectDropdownComponent {
   @Input() options: readonly (number | string)[] = [];
   @Input() value: number | string = '';
   @Input() label: string = '';
+  @Input() goalReached: boolean | null = null;
   @Output() valueChange = new EventEmitter<string>();
 
   showDropdown = false;

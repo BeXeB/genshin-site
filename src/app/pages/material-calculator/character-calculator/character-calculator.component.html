@@ -1,4 +1,10 @@
 @if (view$ | async; as view) {
+  <app-calculator-filters
+    placeholder="Karakter keresése"
+    [groups]="filterGroups"
+    [(searchTerm)]="searchTerm"
+    [(filters)]="filters"
+  />
   <div class="entry-table">
     <div class="table-row table-head">
       <div class="cell icon-cell"></div>
@@ -22,7 +28,7 @@
       <div class="cell action-cell"></div>
     </div>
 
-    @for (row of view.rows; track row.key) {
+    @for (row of filteredRows(view.rows); track row.key) {
       <app-entry-row
         [name]="row.name"
         [expanded]="isExpanded(row.progress)"
@@ -51,16 +57,21 @@
           <app-select-dropdown
             [label]="row.name + ' szint'"
             [options]="levelOptions"
-            [value]="row.progress.currentLevel"
+            [value]="levelValue(row.progress.currentLevel, row.progress.currentAscension)"
             (valueChange)="onLevelChange(row.progress, 'currentLevel', $event)"
           />
         </div>
 
         <div class="cell">
           <app-select-dropdown
-            [label]="row.name + ' szint cél'"
+            [label]="
+              row.name +
+              ' szint cél: ' +
+              (levelGoalReached(row.progress) ? 'Teljesítve' : 'Hiányzik')
+            "
+            [goalReached]="levelGoalReached(row.progress)"
             [options]="levelOptions"
-            [value]="row.progress.goalLevel"
+            [value]="levelValue(row.progress.goalLevel, row.progress.goalAscension)"
             (valueChange)="onLevelChange(row.progress, 'goalLevel', $event)"
           />
         </div>
@@ -77,7 +88,16 @@
 
           <div class="cell">
             <app-select-dropdown
-              [label]="row.name + ' ' + combat.label + ' cél'"
+              [label]="
+                row.name +
+                ' ' +
+                combat.label +
+                ' cél: ' +
+                (row.progress[combat.current] >= row.progress[combat.goal]
+                  ? 'Teljesítve'
+                  : 'Hiányzik')
+              "
+              [goalReached]="row.progress[combat.current] >= row.progress[combat.goal]"
               [options]="talentLevelOptions"
               [value]="row.progress[combat.goal]"
               (valueChange)="onCombatGoalChange(row.progress, combat, $event)"
@@ -86,7 +106,7 @@
         }
       </app-entry-row>
     } @empty {
-      <div class="empty-table">Még nincs karakter</div>
+      <div class="empty-table">{{ view.rows.length ? 'Nincs találat' : 'Még nincs karakter' }}</div>
     }
   </div>
 

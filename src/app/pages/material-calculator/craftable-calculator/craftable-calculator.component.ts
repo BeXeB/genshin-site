@@ -9,7 +9,9 @@ import {
 } from '../../../_models/calculator';
 import { MaterialType } from '../../../_models/enum';
 import { Weapon } from '../../../_models/weapons';
+import { PageFilters } from '../../../_models/filters';
 import { CalculatorStateService } from '../../../_services/calculator-state.service';
+import { FilterService } from '../../../_services/filter.service';
 import { ImageService } from '../../../_services/image.service';
 import { MaterialService } from '../../../_services/material.service';
 import { compareWeapons, WeaponService } from '../../../_services/weapon.service';
@@ -19,6 +21,13 @@ import {
   SearchOption,
 } from '../../../_components/character-search/character-search.component';
 import { EntryRowComponent } from '../entry-row/entry-row.component';
+import {
+  CalculatorFiltersComponent,
+  filterWeaponRows,
+  RARITY_FILTER,
+  STATUS_FILTER,
+  WEAPON_TYPE_FILTER,
+} from '../calculator-filters';
 
 /** A weapon that can be forged from billets, with the billet cost of one craft */
 type CraftableWeapon = {
@@ -38,15 +47,37 @@ const REFINE_OPTIONS: number[] = Array.from({ length: MAX_REFINE + 1 }, (_, i) =
 @Component({
   selector: 'app-craftable-calculator',
   standalone: true,
-  imports: [CommonModule, CharacterSearchComponent, SelectDropdownComponent, EntryRowComponent],
+  imports: [
+    CommonModule,
+    CalculatorFiltersComponent,
+    CharacterSearchComponent,
+    SelectDropdownComponent,
+    EntryRowComponent,
+  ],
   templateUrl: './craftable-calculator.component.html',
   styleUrls: ['../calculator-table.css', './craftable-calculator.component.css'],
 })
 export class CraftableCalculatorComponent {
+  readonly filterGroups = [STATUS_FILTER, WEAPON_TYPE_FILTER, RARITY_FILTER];
+  searchTerm = '';
+  filters: PageFilters = {};
+  private readonly filterService = inject(FilterService);
   private readonly calculatorState = inject(CalculatorStateService);
   private readonly materialService = inject(MaterialService);
   private readonly weaponService = inject(WeaponService);
   private readonly imageService = inject(ImageService);
+
+  filteredRows(rows: CraftableRow[]): CraftableRow[] {
+    return filterWeaponRows(
+      this.filterService,
+      rows,
+      this.searchTerm,
+      this.filters,
+      (row) => row.weapon,
+      (row) => row.weapon.name,
+      (row) => row.progress.currentRefine >= row.progress.goalRefine
+    );
+  }
 
   /** Weapons with a billet recipe in the crafts export, sorted like the weapon list */
   private readonly craftables$ = combineLatest([

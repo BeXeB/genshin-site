@@ -26,7 +26,6 @@ app-modal {
   background: var(--black);
   border: 1px var(--dark-gray) solid;
 
-  min-width: min(900px, 90vw);
   max-width: 90vw;
   max-height: 90vh;
 }

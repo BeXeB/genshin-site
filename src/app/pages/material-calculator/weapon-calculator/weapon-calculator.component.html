@@ -1,4 +1,10 @@
 @if (view$ | async; as view) {
+  <app-calculator-filters
+    placeholder="Fegyver keresése"
+    [groups]="filterGroups"
+    [(searchTerm)]="searchTerm"
+    [(filters)]="filters"
+  />
   <div class="entry-table weapon-table">
     <div class="table-row table-head">
       <div class="cell icon-cell"></div>
@@ -15,7 +21,7 @@
       <div class="cell action-cell"></div>
     </div>
 
-    @for (row of view.rows; track row.progress.instanceId) {
+    @for (row of filteredRows(view.rows); track row.progress.instanceId) {
       <app-entry-row
         [name]="row.name"
         [expanded]="isExpanded(row.progress.instanceId)"
@@ -31,22 +37,27 @@
           <app-select-dropdown
             [label]="row.name + ' szint'"
             [options]="row.levelOptions"
-            [value]="row.progress.currentLevel"
+            [value]="levelValue(row.progress.currentLevel, row.progress.currentAscension)"
             (valueChange)="onLevelChange(row.progress, 'currentLevel', $event)"
           />
         </div>
 
         <div class="cell level-cell">
           <app-select-dropdown
-            [label]="row.name + ' szint cél'"
+            [label]="
+              row.name +
+              ' szint cél: ' +
+              (levelGoalReached(row.progress) ? 'Teljesítve' : 'Hiányzik')
+            "
+            [goalReached]="levelGoalReached(row.progress)"
             [options]="row.levelOptions"
-            [value]="row.progress.goalLevel"
+            [value]="levelValue(row.progress.goalLevel, row.progress.goalAscension)"
             (valueChange)="onLevelChange(row.progress, 'goalLevel', $event)"
           />
         </div>
       </app-entry-row>
     } @empty {
-      <div class="empty-table">Még nincs fegyver</div>
+      <div class="empty-table">{{ view.rows.length ? 'Nincs találat' : 'Még nincs fegyver' }}</div>
     }
   </div>
 

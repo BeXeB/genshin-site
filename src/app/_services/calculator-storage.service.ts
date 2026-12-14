@@ -37,6 +37,12 @@ export class CalculatorStorageService {
         ...createDefaultCharacterProgress(entry.characterId),
         ...entry,
       })),
+      weapons: inventory.weapons.map((entry) => ({
+        ...entry,
+        refinement: entry.refinement ?? 1,
+        lock: entry.lock ?? false,
+      })),
+      artifacts: inventory.artifacts ?? [],
       ownedMaterials: inventory.ownedMaterials ?? {},
     };
   }

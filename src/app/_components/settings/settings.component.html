@@ -1,7 +1,7 @@
 @if (settings) {
   <div class="settings">
     <h2>Beállítások</h2>
-    <div class="setting">
+    <div class="card card-no-hover setting">
       <div class="setting-name">Részletes talentleírások</div>
       <div class="setting-input">
         <label class="switch">
@@ -10,8 +10,7 @@
         </label>
       </div>
     </div>
-    <hr />
-    <div class="setting">
+    <div class="card card-no-hover setting">
       <div class="setting-name">Alapértelmezett talent szint</div>
       <div class="setting-input">
         <div class="number-wrapper">
@@ -27,6 +26,46 @@
           <button class="increment" (click)="incrementLevel()">+</button>
         </div>
       </div>
+    </div>
+    <div class="card card-no-hover inventory">
+      <div class="flex flex-row justify-space-between">
+        <div class="setting-name">Inventory</div>
+        <div>
+          @if (inventoryCounts$ | async; as counts) {
+            <ul class="inventory-counts">
+              <li>{{ counts.characters }} karakter</li>
+              <li>{{ counts.weapons }} fegyver</li>
+              <li>{{ counts.artifacts }} artifakt</li>
+            </ul>
+          }
+        </div>
+      </div>
+      <div class="button-group">
+        <button class="button" (click)="goodFileInput.click()">Import</button>
+        <button class="button" (click)="exportGood()">Export</button>
+        <input
+          #goodFileInput
+          type="file"
+          accept=".json,application/json"
+          style="display: none"
+          (change)="onGoodFileSelected($event)"
+        />
+      </div>
+      @if (goodError) {
+        <p>{{ goodError }}</p>
+      }
+      @if (goodMessage) {
+        <p>{{ goodMessage }}</p>
+      }
+      @if (goodWarnings.length) {
+        <div class="good-warnings">
+          <ul>
+            @for (warning of goodWarnings; track $index) {
+              <li>{{ warning }}</li>
+            }
+          </ul>
+        </div>
+      }
     </div>
   </div>
 }
