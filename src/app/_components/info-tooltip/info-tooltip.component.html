@@ -1,0 +1,7 @@
+<span class="info-tooltip">
+  <button type="button" class="info-button" [attr.aria-label]="heading">i</button>
+  <div class="tooltip" role="tooltip">
+    <strong>{{ heading }}</strong>
+    <ng-content></ng-content>
+  </div>
+</span>

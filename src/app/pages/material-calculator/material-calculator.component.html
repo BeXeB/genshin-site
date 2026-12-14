@@ -1,5 +1,21 @@
 <div class="material-calculator-container">
-  <app-page-title [title]="'Material kalkulátor'" [backLink]="'/tools'"></app-page-title>
+  <div class="title-row">
+    <app-page-title [title]="'Material kalkulátor'" [backLink]="'/tools'"></app-page-title>
+    @if (isOverview()) {
+      <app-info-tooltip heading="Hogyan olvasd a számokat?">
+        <div>
+          · <b>Felső szám:</b> még hiányzó mennyiség, a meglévő és a craftolással fedezett anyagok
+          levonása után. Ha a szám negatív, az azt jelenti, hogy több van belőle, mint amennyi
+          szükséges.
+          <br>
+          · <b>Alsó szám:</b> az összes szükséges mennyiség, a meglévő készlet levonása nélkül.
+          <br>
+          · <b>Craftolás:</b> az extra alacsonyabb ritkaságú anyagok automatikusan magasabb
+          ritkaságúvá alakulnak, ha szükséges.
+        </div>
+      </app-info-tooltip>
+    }
+  </div>
 
   <div class="button-group">
     <button

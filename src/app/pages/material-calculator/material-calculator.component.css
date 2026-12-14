@@ -4,6 +4,13 @@
   margin: 0 auto;
 }
 
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .button-group {
   margin-bottom: 20px;
 }
