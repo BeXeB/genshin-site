@@ -83,11 +83,13 @@ export class FormatterService {
       }
 
       if (text.startsWith('{LINK#', state.index)) {
+        const linkStart = state.index;
         const link = this.parseLink(text, state);
         if (link) {
           nodes.push(link);
-        } else {
-          // Malformed link - treat { as text and move forward to avoid infinite loop
+        } else if (state.index === linkStart) {
+          // Malformed link - treat { as text and move forward to avoid infinite loop.
+          // Empty links have already consumed their tags, so they must not skip any further characters.
           state.index++;
         }
         continue;
