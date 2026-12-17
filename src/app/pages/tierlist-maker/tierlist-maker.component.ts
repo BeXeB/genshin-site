@@ -230,12 +230,14 @@ export class TierlistMakerComponent implements OnInit {
       return;
     }
 
-    const item = event.previousContainer.data[event.previousIndex];
-    if (!item) return;
-
     const fromPool = event.previousContainer.id === 'charactersList';
 
     if (fromPool) {
+      // The pool renders a filtered view, so the dragged item must come from the drag data
+      // rather than from the unfiltered container data at previousIndex.
+      const item: TierCharacter | undefined = event.item.data;
+      if (!item) return;
+
       const cloned: TierCharacter = {
         id: item.id,
         apiKey: item.apiKey,

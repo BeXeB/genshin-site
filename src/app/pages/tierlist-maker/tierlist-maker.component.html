@@ -94,6 +94,7 @@
         @for (char of filteredCharacters; track char.apiKey) {
           <div
             cdkDrag
+            [cdkDragData]="char"
             class="draggable-item"
             [class.selected]="selectedCharacter === char"
             (click)="selectCharacter(char)"
