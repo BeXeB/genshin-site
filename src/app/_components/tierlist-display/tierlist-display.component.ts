@@ -2,7 +2,6 @@ import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { Tier, TierCharacter, Tierlist, TagDefinition } from '../../_models/tierlist';
 import { CharacterProfile } from '../../_models/character';
 import { ImageService } from '../../_services/image.service';
-import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-tierlist-display',
@@ -203,6 +202,8 @@ export class TierlistDisplayComponent {
         requestAnimationFrame(() => resolve());
       });
 
+      // Loaded on demand to keep html2canvas out of the initial bundle
+      const { default: html2canvas } = await import('html2canvas');
       const canvas = await html2canvas(clonedElement, {
         backgroundColor: null,
         scale: 2,

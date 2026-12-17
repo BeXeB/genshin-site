@@ -12,7 +12,6 @@ import {
 } from '@angular/cdk/drag-drop';
 import { CharacterSlot } from '../../_models/eek';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-eletre-ejszakara-kuka',
@@ -354,6 +353,8 @@ export class EletreEjszakaraKukaComponent implements OnInit {
         requestAnimationFrame(() => resolve());
       });
 
+      // Loaded on demand to keep html2canvas out of the initial bundle
+      const { default: html2canvas } = await import('html2canvas');
       const canvas = await html2canvas(clone, {
         backgroundColor: null,
         scale: 2,
