@@ -1,0 +1,745 @@
+{
+    "costs": {
+        "ascend1": [
+            {
+                "count": 10000,
+                "id": 202,
+                "name": "Mora"
+            },
+            {
+                "count": 5,
+                "id": 114085,
+                "name": "Rise of the Pale Star Army"
+            },
+            {
+                "count": 5,
+                "id": 112152,
+                "name": "Accreted Fragment"
+            },
+            {
+                "count": 3,
+                "id": 112149,
+                "name": "Chimeric Core"
+            }
+        ],
+        "ascend2": [
+            {
+                "count": 20000,
+                "id": 202,
+                "name": "Mora"
+            },
+            {
+                "count": 5,
+                "id": 114086,
+                "name": "Muster of the Pale Star Army"
+            },
+            {
+                "count": 18,
+                "id": 112152,
+                "name": "Accreted Fragment"
+            },
+            {
+                "count": 12,
+                "id": 112149,
+                "name": "Chimeric Core"
+            }
+        ],
+        "ascend3": [
+            {
+                "count": 30000,
+                "id": 202,
+                "name": "Mora"
+            },
+            {
+                "count": 9,
+                "id": 114086,
+                "name": "Muster of the Pale Star Army"
+            },
+            {
+                "count": 9,
+                "id": 112153,
+                "name": "Accreted Mass"
+            },
+            {
+                "count": 9,
+                "id": 112150,
+                "name": "Symbiotic Chimeric Nucleus"
+            }
+        ],
+        "ascend4": [
+            {
+                "count": 45000,
+                "id": 202,
+                "name": "Mora"
+            },
+            {
+                "count": 5,
+                "id": 114087,
+                "name": "Clarion of the Pale Star Army"
+            },
+            {
+                "count": 18,
+                "id": 112153,
+                "name": "Accreted Mass"
+            },
+            {
+                "count": 14,
+                "id": 112150,
+                "name": "Symbiotic Chimeric Nucleus"
+            }
+        ],
+        "ascend5": [
+            {
+                "count": 55000,
+                "id": 202,
+                "name": "Mora"
+            },
+            {
+                "count": 9,
+                "id": 114087,
+                "name": "Clarion of the Pale Star Army"
+            },
+            {
+                "count": 14,
+                "id": 112154,
+                "name": "Accreted Growth"
+            },
+            {
+                "count": 9,
+                "id": 112151,
+                "name": "Prime Chimeric Nexus"
+            }
+        ],
+        "ascend6": [
+            {
+                "count": 65000,
+                "id": 202,
+                "name": "Mora"
+            },
+            {
+                "count": 6,
+                "id": 114088,
+                "name": "Triumph of the Pale Star Army"
+            },
+            {
+                "count": 27,
+                "id": 112154,
+                "name": "Accreted Growth"
+            },
+            {
+                "count": 18,
+                "id": 112151,
+                "name": "Prime Chimeric Nexus"
+            }
+        ]
+    },
+    "description": "A colossal sword as weighty as a ship's anchor. Legend has it that it once belonged to the founder of Port Belovodye.",
+    "effectName": "Wavebreaking Thunder",
+    "id": 12517,
+    "images": {
+        "filename_awakenIcon": "UI_EquipIcon_Claymore_Anchor_Awaken",
+        "filename_gacha": "UI_Gacha_EquipIcon_Claymore_Anchor",
+        "filename_icon": "UI_EquipIcon_Claymore_Anchor"
+    },
+    "mainStatType": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "Torrents of Spring",
+    "normalizedName": "torrentsofspring",
+    "qualityType": "QUALITY_ORANGE",
+    "r1": {
+        "description": "The equipping character's ATK is increased by <color=#99FFFFFF>16%</color>. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by <color=#99FFFFFF>20%</color>. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional <color=#99FFFFFF>16%</color> ATK and the active party member an additional <color=#99FFFFFF>20%</color> Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+    },
+    "r2": {
+        "description": "The equipping character's ATK is increased by <color=#99FFFFFF>20%</color>. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by <color=#99FFFFFF>25%</color>. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional <color=#99FFFFFF>20%</color> ATK and the active party member an additional <color=#99FFFFFF>25%</color> Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+    },
+    "r3": {
+        "description": "The equipping character's ATK is increased by <color=#99FFFFFF>24%</color>. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by <color=#99FFFFFF>30%</color>. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional <color=#99FFFFFF>24%</color> ATK and the active party member an additional <color=#99FFFFFF>30%</color> Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+    },
+    "r4": {
+        "description": "The equipping character's ATK is increased by <color=#99FFFFFF>28%</color>. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by <color=#99FFFFFF>35%</color>. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional <color=#99FFFFFF>28%</color> ATK and the active party member an additional <color=#99FFFFFF>35%</color> Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+    },
+    "r5": {
+        "description": "The equipping character's ATK is increased by <color=#99FFFFFF>32%</color>. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by <color=#99FFFFFF>40%</color>. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional <color=#99FFFFFF>32%</color> ATK and the active party member an additional <color=#99FFFFFF>40%</color> Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+    },
+    "rarity": 5,
+    "sortOrder": 5213,
+    "stats": {
+        "1": {
+            "ascension": 0,
+            "attack": 49.1377,
+            "level": 1,
+            "specialized": 0.036
+        },
+        "10": {
+            "ascension": 0,
+            "attack": 93.1159415,
+            "level": 10,
+            "specialized": 0.049067999999999994
+        },
+        "11": {
+            "ascension": 0,
+            "attack": 98.1771246,
+            "level": 11,
+            "specialized": 0.049067999999999994
+        },
+        "12": {
+            "ascension": 0,
+            "attack": 103.2874454,
+            "level": 12,
+            "specialized": 0.049067999999999994
+        },
+        "13": {
+            "ascension": 0,
+            "attack": 108.3977662,
+            "level": 13,
+            "specialized": 0.049067999999999994
+        },
+        "14": {
+            "ascension": 0,
+            "attack": 113.508087,
+            "level": 14,
+            "specialized": 0.049067999999999994
+        },
+        "15": {
+            "ascension": 0,
+            "attack": 118.6675455,
+            "level": 15,
+            "specialized": 0.056339999999999994
+        },
+        "16": {
+            "ascension": 0,
+            "attack": 123.8761417,
+            "level": 16,
+            "specialized": 0.056339999999999994
+        },
+        "17": {
+            "ascension": 0,
+            "attack": 129.0847379,
+            "level": 17,
+            "specialized": 0.056339999999999994
+        },
+        "18": {
+            "ascension": 0,
+            "attack": 134.3424718,
+            "level": 18,
+            "specialized": 0.056339999999999994
+        },
+        "19": {
+            "ascension": 0,
+            "attack": 139.6002057,
+            "level": 19,
+            "specialized": 0.056339999999999994
+        },
+        "2": {
+            "ascension": 0,
+            "attack": 53.9040569,
+            "level": 2,
+            "specialized": 0.036
+        },
+        "20": {
+            "ascension": 0,
+            "attack": 144.9070773,
+            "level": 20,
+            "specialized": 0.06361199999999999
+        },
+        "20+": {
+            "ascension": 1,
+            "attack": 176.0070773,
+            "level": 20,
+            "specialized": 0.06361199999999999
+        },
+        "21": {
+            "ascension": 1,
+            "attack": 181.31394889999999,
+            "level": 21,
+            "specialized": 0.06361199999999999
+        },
+        "22": {
+            "ascension": 1,
+            "attack": 186.6208205,
+            "level": 22,
+            "specialized": 0.06361199999999999
+        },
+        "23": {
+            "ascension": 1,
+            "attack": 191.9768298,
+            "level": 23,
+            "specialized": 0.06361199999999999
+        },
+        "24": {
+            "ascension": 1,
+            "attack": 197.3819768,
+            "level": 24,
+            "specialized": 0.06361199999999999
+        },
+        "25": {
+            "ascension": 1,
+            "attack": 202.7379861,
+            "level": 25,
+            "specialized": 0.070884
+        },
+        "26": {
+            "ascension": 1,
+            "attack": 208.19227080000002,
+            "level": 26,
+            "specialized": 0.070884
+        },
+        "27": {
+            "ascension": 1,
+            "attack": 213.5974178,
+            "level": 27,
+            "specialized": 0.070884
+        },
+        "28": {
+            "ascension": 1,
+            "attack": 219.0517025,
+            "level": 28,
+            "specialized": 0.070884
+        },
+        "29": {
+            "ascension": 1,
+            "attack": 224.55512489999998,
+            "level": 29,
+            "specialized": 0.070884
+        },
+        "3": {
+            "ascension": 0,
+            "attack": 58.6704138,
+            "level": 3,
+            "specialized": 0.036
+        },
+        "30": {
+            "ascension": 1,
+            "attack": 230.05854730000001,
+            "level": 30,
+            "specialized": 0.07815599999999999
+        },
+        "31": {
+            "ascension": 1,
+            "attack": 235.5619697,
+            "level": 31,
+            "specialized": 0.07815599999999999
+        },
+        "32": {
+            "ascension": 1,
+            "attack": 241.0653921,
+            "level": 32,
+            "specialized": 0.07815599999999999
+        },
+        "33": {
+            "ascension": 1,
+            "attack": 246.61795220000002,
+            "level": 33,
+            "specialized": 0.07815599999999999
+        },
+        "34": {
+            "ascension": 1,
+            "attack": 252.17051229999998,
+            "level": 34,
+            "specialized": 0.07815599999999999
+        },
+        "35": {
+            "ascension": 1,
+            "attack": 257.77221010000005,
+            "level": 35,
+            "specialized": 0.085428
+        },
+        "36": {
+            "ascension": 1,
+            "attack": 263.37390790000006,
+            "level": 36,
+            "specialized": 0.085428
+        },
+        "37": {
+            "ascension": 1,
+            "attack": 268.9756057,
+            "level": 37,
+            "specialized": 0.085428
+        },
+        "38": {
+            "ascension": 1,
+            "attack": 274.62644120000004,
+            "level": 38,
+            "specialized": 0.085428
+        },
+        "39": {
+            "ascension": 1,
+            "attack": 280.2772767,
+            "level": 39,
+            "specialized": 0.085428
+        },
+        "4": {
+            "ascension": 0,
+            "attack": 63.48590840000001,
+            "level": 4,
+            "specialized": 0.036
+        },
+        "40": {
+            "ascension": 1,
+            "attack": 285.92811220000004,
+            "level": 40,
+            "specialized": 0.0927
+        },
+        "40+": {
+            "ascension": 2,
+            "attack": 317.0281122,
+            "level": 40,
+            "specialized": 0.0927
+        },
+        "41": {
+            "ascension": 2,
+            "attack": 322.6789477,
+            "level": 41,
+            "specialized": 0.0927
+        },
+        "42": {
+            "ascension": 2,
+            "attack": 328.37892089999997,
+            "level": 42,
+            "specialized": 0.0927
+        },
+        "43": {
+            "ascension": 2,
+            "attack": 334.0788941,
+            "level": 43,
+            "specialized": 0.0927
+        },
+        "44": {
+            "ascension": 2,
+            "attack": 339.828005,
+            "level": 44,
+            "specialized": 0.0927
+        },
+        "45": {
+            "ascension": 2,
+            "attack": 345.5771159,
+            "level": 45,
+            "specialized": 0.09997199999999999
+        },
+        "46": {
+            "ascension": 2,
+            "attack": 351.32622680000003,
+            "level": 46,
+            "specialized": 0.09997199999999999
+        },
+        "47": {
+            "ascension": 2,
+            "attack": 357.07533770000003,
+            "level": 47,
+            "specialized": 0.09997199999999999
+        },
+        "48": {
+            "ascension": 2,
+            "attack": 362.82444860000004,
+            "level": 48,
+            "specialized": 0.09997199999999999
+        },
+        "49": {
+            "ascension": 2,
+            "attack": 368.6226972,
+            "level": 49,
+            "specialized": 0.09997199999999999
+        },
+        "5": {
+            "ascension": 0,
+            "attack": 68.35054070000001,
+            "level": 5,
+            "specialized": 0.041831999999999994
+        },
+        "50": {
+            "ascension": 2,
+            "attack": 374.4209458,
+            "level": 50,
+            "specialized": 0.10724399999999999
+        },
+        "50+": {
+            "ascension": 3,
+            "attack": 405.6209458000001,
+            "level": 50,
+            "specialized": 0.10724399999999999
+        },
+        "51": {
+            "ascension": 3,
+            "attack": 411.4683321,
+            "level": 51,
+            "specialized": 0.10724399999999999
+        },
+        "52": {
+            "ascension": 3,
+            "attack": 417.31571840000004,
+            "level": 52,
+            "specialized": 0.10724399999999999
+        },
+        "53": {
+            "ascension": 3,
+            "attack": 423.113967,
+            "level": 53,
+            "specialized": 0.10724399999999999
+        },
+        "54": {
+            "ascension": 3,
+            "attack": 429.010491,
+            "level": 54,
+            "specialized": 0.10724399999999999
+        },
+        "55": {
+            "ascension": 3,
+            "attack": 434.85787730000004,
+            "level": 55,
+            "specialized": 0.11451599999999999
+        },
+        "56": {
+            "ascension": 3,
+            "attack": 440.75440130000004,
+            "level": 56,
+            "specialized": 0.11451599999999999
+        },
+        "57": {
+            "ascension": 3,
+            "attack": 446.65092530000004,
+            "level": 57,
+            "specialized": 0.11451599999999999
+        },
+        "58": {
+            "ascension": 3,
+            "attack": 452.54744930000004,
+            "level": 58,
+            "specialized": 0.11451599999999999
+        },
+        "59": {
+            "ascension": 3,
+            "attack": 458.44397330000004,
+            "level": 59,
+            "specialized": 0.11451599999999999
+        },
+        "6": {
+            "ascension": 0,
+            "attack": 73.21517300000001,
+            "level": 6,
+            "specialized": 0.041831999999999994
+        },
+        "60": {
+            "ascension": 3,
+            "attack": 464.389635,
+            "level": 60,
+            "specialized": 0.121788
+        },
+        "60+": {
+            "ascension": 4,
+            "attack": 495.489635,
+            "level": 60,
+            "specialized": 0.121788
+        },
+        "61": {
+            "ascension": 4,
+            "attack": 501.43529670000004,
+            "level": 61,
+            "specialized": 0.121788
+        },
+        "62": {
+            "ascension": 4,
+            "attack": 507.3809584,
+            "level": 62,
+            "specialized": 0.121788
+        },
+        "63": {
+            "ascension": 4,
+            "attack": 513.3266201,
+            "level": 63,
+            "specialized": 0.121788
+        },
+        "64": {
+            "ascension": 4,
+            "attack": 519.3214195,
+            "level": 64,
+            "specialized": 0.121788
+        },
+        "65": {
+            "ascension": 4,
+            "attack": 525.3162189,
+            "level": 65,
+            "specialized": 0.12905999999999998
+        },
+        "66": {
+            "ascension": 4,
+            "attack": 531.3110183,
+            "level": 66,
+            "specialized": 0.12905999999999998
+        },
+        "67": {
+            "ascension": 4,
+            "attack": 537.3058177,
+            "level": 67,
+            "specialized": 0.12905999999999998
+        },
+        "68": {
+            "ascension": 4,
+            "attack": 543.3497548,
+            "level": 68,
+            "specialized": 0.12905999999999998
+        },
+        "69": {
+            "ascension": 4,
+            "attack": 549.3445542000001,
+            "level": 69,
+            "specialized": 0.12905999999999998
+        },
+        "7": {
+            "ascension": 0,
+            "attack": 78.1780807,
+            "level": 7,
+            "specialized": 0.041831999999999994
+        },
+        "70": {
+            "ascension": 4,
+            "attack": 555.3884913,
+            "level": 70,
+            "specialized": 0.136296
+        },
+        "70+": {
+            "ascension": 5,
+            "attack": 586.4884913000001,
+            "level": 70,
+            "specialized": 0.136296
+        },
+        "71": {
+            "ascension": 5,
+            "attack": 592.5815661,
+            "level": 71,
+            "specialized": 0.136296
+        },
+        "72": {
+            "ascension": 5,
+            "attack": 598.6255032,
+            "level": 72,
+            "specialized": 0.136296
+        },
+        "73": {
+            "ascension": 5,
+            "attack": 604.7185780000001,
+            "level": 73,
+            "specialized": 0.136296
+        },
+        "74": {
+            "ascension": 5,
+            "attack": 610.7625151,
+            "level": 74,
+            "specialized": 0.136296
+        },
+        "75": {
+            "ascension": 5,
+            "attack": 616.8555899,
+            "level": 75,
+            "specialized": 0.143568
+        },
+        "76": {
+            "ascension": 5,
+            "attack": 622.9978024000001,
+            "level": 76,
+            "specialized": 0.143568
+        },
+        "77": {
+            "ascension": 5,
+            "attack": 629.0908772,
+            "level": 77,
+            "specialized": 0.143568
+        },
+        "78": {
+            "ascension": 5,
+            "attack": 635.2330896999999,
+            "level": 78,
+            "specialized": 0.143568
+        },
+        "79": {
+            "ascension": 5,
+            "attack": 641.3753022,
+            "level": 79,
+            "specialized": 0.143568
+        },
+        "8": {
+            "ascension": 0,
+            "attack": 83.1409884,
+            "level": 8,
+            "specialized": 0.041831999999999994
+        },
+        "80": {
+            "ascension": 5,
+            "attack": 647.5175147,
+            "level": 80,
+            "specialized": 0.15084
+        },
+        "80+": {
+            "ascension": 6,
+            "attack": 678.6175146999999,
+            "level": 80,
+            "specialized": 0.15084
+        },
+        "81": {
+            "ascension": 6,
+            "attack": 684.7597272,
+            "level": 81,
+            "specialized": 0.15084
+        },
+        "82": {
+            "ascension": 6,
+            "attack": 690.9019397,
+            "level": 82,
+            "specialized": 0.15084
+        },
+        "83": {
+            "ascension": 6,
+            "attack": 697.0932899000001,
+            "level": 83,
+            "specialized": 0.15084
+        },
+        "84": {
+            "ascension": 6,
+            "attack": 703.2846400999999,
+            "level": 84,
+            "specialized": 0.15084
+        },
+        "85": {
+            "ascension": 6,
+            "attack": 709.4759902999999,
+            "level": 85,
+            "specialized": 0.158112
+        },
+        "86": {
+            "ascension": 6,
+            "attack": 715.6673405000001,
+            "level": 86,
+            "specialized": 0.158112
+        },
+        "87": {
+            "ascension": 6,
+            "attack": 721.9078284,
+            "level": 87,
+            "specialized": 0.158112
+        },
+        "88": {
+            "ascension": 6,
+            "attack": 728.0991786,
+            "level": 88,
+            "specialized": 0.158112
+        },
+        "89": {
+            "ascension": 6,
+            "attack": 734.3396665,
+            "level": 89,
+            "specialized": 0.158112
+        },
+        "9": {
+            "ascension": 0,
+            "attack": 88.1038961,
+            "level": 9,
+            "specialized": 0.041831999999999994
+        },
+        "90": {
+            "ascension": 6,
+            "attack": 740.5801544000001,
+            "level": 90,
+            "specialized": 0.165384
+        }
+    },
+    "story": "\n\"Go forth into the wind and snow. Whatever path you choose to tread henceforth, let it be as your heart desires.\"\n\"But never shed the blood of innocent humans, nor presume to style yourself king as those witless, savage beasts have done.\"\n\"Should you defy my words and sully the hallowed name of the Dawnstar, I shall run you through with my own spear.\"\nAt long last, the merciless training, cruel as the depths of winter, drew to its close. The crimson princess of snow cast her spear toward the boy,\ngranting his request to depart with scarcely a thought, yet impressing upon him a dire warning, borne upon a killing intent cold enough to chill the blood.\n\nYet when the clamor of footsteps had faded beyond hearing, and the windless garden had fallen once more into deathly desolation,\nthe blood-soaked Snegurochka of a fallen kingdom gazed down upon the humans sheltered under her care, her heart heavy with a bitterness that pierced to the bone.\nCold and hunger, joined by greed, would ever breed the basest of strife. The petty rabble, each presuming themselves favored above the rest, schemed and contended for every advantage, both openly and in secret,\nwhile those who should have inherited the stars' favor fell upon one another like filthy curs, tearing and snarling over the leavings of a feast.\n\n\"How hideous... How utterly loathsome... Humans, is this how you repay my mother's dream?\"\nThough a fell fae who had brought countless clans to ruin, never once had the ruthless princess turned her blade upon the lambs.\nYet the sight of the golden dream of old brought so low was more than her dwindling patience could bear. At last, it erupted into blazing wrath.\nA blinding scarlet swept across the snowfields like a river in flood, while the survivors wept and trembled, begging their guardian to spare them.\nAnd there, amid the mire stained crimson, beneath countless gazes lifted toward her in fear and submission,\na little girl picked up a sharp, bloodstained stone and hurled it with all her might at the figure towering over them.\n\"You beast! You monster! You murderous fiend who thinks nothing of human life! Die! May you die a wretched death and be reborn a slave!\"\n\nBefore the paltry stone could even roll to a stop beside her silver boots, the icy point of a spear was already pressed against the girl's frail throat.\nYet the death that seemed certain never came. The Snegovik of a fallen kingdom merely stood gazing at the girl in silence.\nThe girl, whose parents had been slain by their own kind, stood trembling, her eyes filled not with fear, but with hatred.\nAh, how long ago had that been?\nOnce, she too had gazed up at the heavens and cursed them, just as this girl did now.\nThe heavens that held human lives so cheap. The heavens that had taken her mother from her...\nAs though she had caught sight of a glimmer of gold amid the ashes once more, the crimson princess of snow took the orphan girl back to her court,\nmaking her a maid in her personal service and, with a tenderness she had never shown before, teaching her all she knew of the martial arts.\n\nWhat seemed but a fleeting moment to an immortal was time enough for a frail fledgling to grow into a mighty bird of prey.\nFor all the awkward affection her master lavished upon her, the cold, barren mountains were no place for a mortal to put down roots.\nUnable to bear watching her fellow humans grow ever more numb under their guardian's protection, the now fully fledged maid bowed before the lofty throne,\nbegging leave to lead those of her people who wished to follow her into the distant wilderness, where they might brave the wind and snow and forge a life without the protection of any god.\nShe had come prepared to meet the point of the silver spear. But after a long silence, her master asked her what love was.\n\n\"That, I cannot answer, my lady. Mortal lives are far too brief. Before we can hope to understand such things, we shall have melted away like snow.\"\n\"Even were I to stay, all the years I might spend by your side would seem no more than a passing moment to you.\"\n\"But my lady, though we mortals are born with so little time, destined from the very beginning to bid the world farewell forever,\"\n\"though I, too, shall one day leave those I hold most dear behind to face the long night without me,\"\n\"those who come after us shall follow in our footsteps, generation upon generation, just as countless flakes of snow shall gather into the roaring torrents of spring.\"\n\"This I promise you. One day, our descendants shall bring you the answer... The answer to the love you have so long yearned for.\"\n\n\"...You haven't answered my question at all, Nepla.\" But the crimson princess of snow did not grow angry, as the girl had expected.\nShe merely gave a quiet sigh and placed Dolgomernoye, the dread spear that had slain countless fae, into her hands.\n\"Very well... Go, then. From this day forth, you are no longer my maid, but a ruler of your own people.\"\n\"Let them call you Korolevitsna. Should the Dawnstar cease to rise, you must become the ruler of humankind.\"\n",
+    "weaponType": "WEAPON_CLAYMORE"
+}

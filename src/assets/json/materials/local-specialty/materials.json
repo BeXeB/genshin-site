@@ -253,17 +253,6 @@
         "type": "local-specialty"
     },
     {
-        "description": "A special feather-shaped species that grows by the seaside. It looks kind of like a seagrass but is in truth a soft-bodied aquatic coral with a unique shape.",
-        "id": 101247,
-        "images": {
-            "filename_icon": "UI_ItemIcon_101247"
-        },
-        "name": "Sprayfeather Gill",
-        "normalizedName": "sprayfeathergill",
-        "sortRank": 316,
-        "type": "local-specialty"
-    },
-    {
         "description": "A splendorous stone that can be found in the depths of desolate mountains, seemingly formed from congealed elemental energy.",
         "id": 101224,
         "images": {
@@ -305,6 +294,17 @@
         "name": "Sand Grease Pupa",
         "normalizedName": "sandgreasepupa",
         "sortRank": 314,
+        "type": "local-specialty"
+    },
+    {
+        "description": "A special feather-shaped species that grows by the seaside. It looks kind of like a seagrass but is in truth a soft-bodied aquatic coral with a unique shape.",
+        "id": 101247,
+        "images": {
+            "filename_icon": "UI_ItemIcon_101247"
+        },
+        "name": "Sprayfeather Gill",
+        "normalizedName": "sprayfeathergill",
+        "sortRank": 316,
         "type": "local-specialty"
     },
     {

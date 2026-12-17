@@ -617,6 +617,23 @@
         "resultCount": 1
     },
     {
+        "id": 113096,
+        "moraCost": 0,
+        "recipe": [
+            {
+                "count": 1,
+                "id": 113094,
+                "name": "Effulgent Illusion's Armor"
+            },
+            {
+                "count": 1,
+                "id": 113021,
+                "name": "Dream Solvent"
+            }
+        ],
+        "resultCount": 1
+    },
+    {
         "id": 104358,
         "moraCost": 550,
         "recipe": [
@@ -824,6 +841,23 @@
                 "count": 3,
                 "id": 112017,
                 "name": "Gloomy Statuette"
+            }
+        ],
+        "resultCount": 1
+    },
+    {
+        "id": 113094,
+        "moraCost": 0,
+        "recipe": [
+            {
+                "count": 1,
+                "id": 113095,
+                "name": "Effulgent Illusion's Crown"
+            },
+            {
+                "count": 1,
+                "id": 113021,
+                "name": "Dream Solvent"
             }
         ],
         "resultCount": 1
@@ -4041,6 +4075,23 @@
                 "count": 3,
                 "id": 104372,
                 "name": "Guide to Glory"
+            }
+        ],
+        "resultCount": 1
+    },
+    {
+        "id": 113095,
+        "moraCost": 0,
+        "recipe": [
+            {
+                "count": 1,
+                "id": 113094,
+                "name": "Effulgent Illusion's Armor"
+            },
+            {
+                "count": 1,
+                "id": 113021,
+                "name": "Dream Solvent"
             }
         ],
         "resultCount": 1

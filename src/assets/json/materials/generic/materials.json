@@ -180,18 +180,6 @@
         "type": "generic"
     },
     {
-        "description": "A prism that can bend light.\nIllusory images can be made using such prisms, giving such devices — in a manner of speaking — the power to sway human hearts.",
-        "id": 112051,
-        "images": {
-            "filename_icon": "UI_ItemIcon_112051"
-        },
-        "name": "Crystal Prism",
-        "normalizedName": "crystalprism",
-        "rarity": 3,
-        "sortRank": 10117,
-        "type": "generic"
-    },
-    {
         "description": "A sharp tooth that fell from a mighty Natlan Saurian.\nIts serrated edge and fearsome shape attest to the ferocity of its owner in battle. Among the many Saurians of Natlan, one with such a tooth must have been a ruthless tyrant indeed.",
         "id": 112103,
         "images": {
@@ -225,6 +213,18 @@
         "normalizedName": "newborntaintedhydrophantasm",
         "rarity": 4,
         "sortRank": 10130,
+        "type": "generic"
+    },
+    {
+        "description": "A prism that can bend light.\nIllusory images can be made using such prisms, giving such devices — in a manner of speaking — the power to sway human hearts.",
+        "id": 112051,
+        "images": {
+            "filename_icon": "UI_ItemIcon_112051"
+        },
+        "name": "Crystal Prism",
+        "normalizedName": "crystalprism",
+        "rarity": 3,
+        "sortRank": 10117,
         "type": "generic"
     },
     {

@@ -2829,6 +2829,29 @@
         "weaponType": "WEAPON_SWORD_ONE_HAND"
     },
     {
+        "affiliation": "Zapolyarny Palace",
+        "birthdaymmdd": "4/9",
+        "constellation": "Orcinus Orca",
+        "description": "The Head Maid of Zapolyarny Palace, exacting in her duties and formidable in combat.",
+        "elementType": "ELEMENT_ELECTRO",
+        "id": 10000147,
+        "images": {
+            "filename_gachaSlice": "UI_Gacha_AvatarIcon_Danica",
+            "filename_gachaSplash": "UI_Gacha_AvatarImg_Danica",
+            "filename_icon": "UI_AvatarIcon_Danica",
+            "filename_iconCard": "UI_AvatarIcon_Danica_Card",
+            "filename_sideIcon": "UI_AvatarIcon_Side_Danica"
+        },
+        "name": "Danica",
+        "normalizedName": "danica",
+        "qualityType": "QUALITY_ORANGE",
+        "rarity": 5,
+        "sortId": 125,
+        "substatType": "FIGHT_PROP_ATTACK_PERCENT",
+        "title": "Winter Palace's Attendant Shadow",
+        "weaponType": "WEAPON_CLAYMORE"
+    },
+    {
         "affiliation": "Snezhnaya",
         "birthdaymmdd": "2/9",
         "constellation": "Canis Borzoides",
@@ -2850,5 +2873,28 @@
         "substatType": "FIGHT_PROP_CHARGE_EFFICIENCY",
         "title": "Swift-Striding Hound",
         "weaponType": "WEAPON_POLE"
+    },
+    {
+        "affiliation": "Court of the Pale Star",
+        "birthdaymmdd": "12/22",
+        "constellation": "Autocratrix Anastasis",
+        "description": "The Tsaritsa, sovereign of all Snezhnaya and the Cryo Archon whom the Fatui serve — she who has sworn to defy the Heavenly Principles.",
+        "elementType": "ELEMENT_CRYO",
+        "id": 10000149,
+        "images": {
+            "filename_gachaSlice": "UI_Gacha_AvatarIcon_Anastasya",
+            "filename_gachaSplash": "UI_Gacha_AvatarImg_Anastasya",
+            "filename_icon": "UI_AvatarIcon_Anastasya",
+            "filename_iconCard": "UI_AvatarIcon_Anastasya_Card",
+            "filename_sideIcon": "UI_AvatarIcon_Side_Anastasya"
+        },
+        "name": "Anastasya",
+        "normalizedName": "anastasya",
+        "qualityType": "QUALITY_ORANGE",
+        "rarity": 5,
+        "sortId": 126,
+        "substatType": "FIGHT_PROP_CRITICAL_HURT",
+        "title": "Frostcrown Revival",
+        "weaponType": "WEAPON_BOW"
     }
 ]

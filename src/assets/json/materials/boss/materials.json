@@ -156,6 +156,18 @@
         "type": "boss"
     },
     {
+        "description": "A strange \"substance\" obtained from fighting against the All-Devouring Narwhal. Its actual weight far exceeds what would be expected given its size.\nEverything gathers around heavy objects, just as gold attracts more than iron, or the ground more than in the breeze blowing above. Just as light cannot escape from the vortex of darkness, cause and effect is attached to fate, perhaps irreversibly so.",
+        "id": 113055,
+        "images": {
+            "filename_icon": "UI_ItemIcon_113055"
+        },
+        "name": "Lightless Eye of the Maelstrom",
+        "normalizedName": "lightlesseyeofthemaelstrom",
+        "rarity": 5,
+        "sortRank": 11101,
+        "type": "boss"
+    },
+    {
         "description": "Crackling Electro pearls left behind by the Thunder Manifestation.\nIt is said that Thunder Manifestations will only descend upon lands where powerful hatred dwells. The singers say that it is the unbearable disappointments and sufferings of life that drive them to forever wander the broken earth, unleashing sky-searing lightning as they go.",
         "id": 113029,
         "images": {
@@ -175,18 +187,6 @@
         },
         "name": "Twisted Withered Branch",
         "normalizedName": "twistedwitheredbranch",
-        "rarity": 5,
-        "sortRank": 11101,
-        "type": "boss"
-    },
-    {
-        "description": "A strange \"substance\" obtained from fighting against the All-Devouring Narwhal. Its actual weight far exceeds what would be expected given its size.\nEverything gathers around heavy objects, just as gold attracts more than iron, or the ground more than in the breeze blowing above. Just as light cannot escape from the vortex of darkness, cause and effect is attached to fate, perhaps irreversibly so.",
-        "id": 113055,
-        "images": {
-            "filename_icon": "UI_ItemIcon_113055"
-        },
-        "name": "Lightless Eye of the Maelstrom",
-        "normalizedName": "lightlesseyeofthemaelstrom",
         "rarity": 5,
         "sortRank": 11101,
         "type": "boss"
@@ -1111,6 +1111,54 @@
         },
         "name": "Shattered Stability Anchor",
         "normalizedName": "shatteredstabilityanchor",
+        "rarity": 4,
+        "sortRank": 11101,
+        "type": "boss"
+    },
+    {
+        "description": "Armor that fell from the body of the Matrix of Eternally Transcendent Algorithms after it was subdued.\nThe armor of illusion is both a wall and a prison, the armor of righteousness and the cloak of vengeance. For it repays each according to their deeds, so that from the setting of the sun, the name of the king of the heavens shall be feared, and from the rising of the sun, the glory of heaven's supreme truth shall be revered.",
+        "id": 113094,
+        "images": {
+            "filename_icon": "UI_ItemIcon_113094"
+        },
+        "name": "Effulgent Illusion's Armor",
+        "normalizedName": "effulgentillusionsarmor",
+        "rarity": 5,
+        "sortRank": 11101,
+        "type": "boss"
+    },
+    {
+        "description": "A crown that fell from the brow of the Matrix of Eternally Transcendent Algorithms after it was subdued.\nThe crown of illusion is both truth and delusion, both the helmet of salvation and a splendor that beguiles the world. For it shall proclaim the name of the One upon the throne among all nations, uphold all things through the commands of divine power, and exalt the One upon the throne above all existence in this heaven and earth.",
+        "id": 113095,
+        "images": {
+            "filename_icon": "UI_ItemIcon_113095"
+        },
+        "name": "Effulgent Illusion's Crown",
+        "normalizedName": "effulgentillusionscrown",
+        "rarity": 5,
+        "sortRank": 11101,
+        "type": "boss"
+    },
+    {
+        "description": "The essence that emerged from the core of the Matrix of Eternally Transcendent Algorithms after it was subdued.\nThe essence of illusion is both past and future, both the fading memories of countless millennia and the designs that lead to the end of the world. For it understands that the small realm cradled in that cold embrace has now become more important than the entire universe.",
+        "id": 113096,
+        "images": {
+            "filename_icon": "UI_ItemIcon_113096"
+        },
+        "name": "Effulgent Illusion's Essence",
+        "normalizedName": "effulgentillusionsessence",
+        "rarity": 5,
+        "sortRank": 11101,
+        "type": "boss"
+    },
+    {
+        "description": "A flint that is damaged, yet clearly has been carefully preserved.\nIt is said that Aberrant Chimeric Monsters retain some of the traits of their constituent creatures. For instance, their soft-bodied parts may instinctively seek out hard materials to form an almost indestructible shell, while the parts resembling sea otters naturally retain a favorite stone, holding on to it until they have no choice but to let go of the little pocket beneath their armpit.",
+        "id": 113097,
+        "images": {
+            "filename_icon": "UI_ItemIcon_113097"
+        },
+        "name": "Damaged Flint",
+        "normalizedName": "damagedflint",
         "rarity": 4,
         "sortRank": 11101,
         "type": "boss"

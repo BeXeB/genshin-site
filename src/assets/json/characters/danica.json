@@ -1,0 +1,1931 @@
+{
+    "constellation": {
+        "c1": {
+            "descriptionRaw": "Danica regenerates 20 Elemental Energy when she uses the special Elemental Skill {LINK#N11470003}<color=#FFD780FF>Will to Purge</color>{/LINK} or {LINK#N11470002}<color=#FFD780FF>Will to Protect</color>{/LINK}. This effect can be triggered once every 14s.\nAdditionally, using the Elemental Burst {LINK#S11475}<color=#FFD780FF>Rite to Cleanse the World</color>{/LINK} increases the enhancements for {LINK#N11470004}<color=#FFD780FF>Maid: Cleaner</color>{/LINK} form by 120% and the enhancements for {LINK#N11470004}<color=#FFD780FF>Maid: Royal Guard</color>{/LINK} form by 100%.",
+            "id": 1471,
+            "name": "Service in the Frozen Palace"
+        },
+        "c2": {
+            "descriptionRaw": "Danica can immediately use the special Elemental Skill {LINK#N11470002}<color=#FFD780FF>Will to Protect</color>{/LINK} when she enters combat.\nDanica gains Cleansing Edict for 6s after using her special Elemental Skill in this way. For the duration, she can hold the Normal Attack button to use the special Elemental Skill {LINK#N11470003}<color=#FFD780FF>Will to Purge</color>{/LINK}, dealing 150% of its original DMG and switching to {LINK#N11470004}<color=#FFD780FF>Maid: Cleaner</color>{/LINK} form. Cleansing Edict is removed when Danica leaves the field.\nThe above effects will not be triggered again while <color=#FFD780FF>Storm Anchor</color> is active.\n\nDanica also grants 10 stacks of <color=#FFD780FF>Raise a Chorus</color> to all nearby party members when she summons <color=#FFD780FF>Storm Anchor</color>.\nCharacters with this effect consume 1 stack of <color=#FFD780FF>Raise a Chorus</color> when dealing Stellar-Conduct reaction DMG, increasing that DMG by an amount equal to 80% of Danica's ATK.\nAdditionally, Danica can consume up to 2 stacks of <color=#FFD780FF>Raise a Chorus</color> when she deals Stellar-Conduct reaction DMG in {LINK#N11470004}<color=#FFD780FF>Maid: Cleaner</color>{/LINK} form, increasing that DMG by an amount equal to 500% of her ATK.\nResetting <color=#FFD780FF>Storm Anchor</color>'s duration or using the special Elemental Skill <color=#FFD780FF>Will to Purge</color> by holding the Normal Attack button resets the number of <color=#FFD780FF>Raise a Chorus</color> stacks held by all nearby party members.",
+            "id": 1472,
+            "name": "Stillness Amid Searing Sands"
+        },
+        "c3": {
+            "descriptionRaw": "Increases the Level of {LINK#S11475}<color=#FFD780FF>Rite to Cleanse the World</color>{/LINK} by 3.\nMaximum upgrade level is 15.",
+            "id": 1473,
+            "name": "Shadow in a Forest of Blades"
+        },
+        "c4": {
+            "descriptionRaw": "Other nearby party members regenerate 3 Elemental Energy when the active character protected by Royal Aegis deals Stellar-Conduct reaction DMG to an opponent. This effect can be triggered once every 3.5s.\nDanica also creates a Royal Aegis when she enters {LINK#N11470004}<color=#FFD780FF>Maid: Cleaner</color>{/LINK} form. This shield lasts until she leaves this form or leaves the field.",
+            "id": 1474,
+            "name": "Shield in the Bitter Cold"
+        },
+        "c5": {
+            "descriptionRaw": "Increases the Level of {LINK#S11472}<color=#FFD780FF>Scouring Anchor</color>{/LINK} by 3.\nMaximum upgrade level is 15.",
+            "id": 1475,
+            "name": "Mediation Amid Discord"
+        },
+        "c6": {
+            "descriptionRaw": "Nearby party members' Stellar-Conduct reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 15% while the <color=#FFD780FF>Storm Anchor</color> is present.\nAdditionally, Danica's {LINK#N11470004}<color=#FFD780FF>Attendant Forms</color>{/LINK} gain the following enhancements:\n<color=#FFD780FF>Maid: Royal Guard</color> form: Increases the Stellar-Conduct reaction DMG dealt by the active party member by 10% for every 1000 ATK Danica has, up to a maximum increase of 40%;\n<color=#FFD780FF>Maid: Cleaner</color> form: Danica's special Elemental Skill {LINK#N11470003}<color=#FFD780FF>Will to Purge</color>{/LINK} gains 2.5% CRIT Rate and 25% CRIT DMG for every 500 ATK she has. These bonuses are capped at 10% CRIT Rate and 100% CRIT DMG.\nThese form-specific enhancements last until Danica leaves the corresponding <color=#FFD780FF>Attendant Form</color>.",
+            "id": 1476,
+            "name": "The Star That Wakes Ere Dawn Breaks"
+        },
+        "images": {
+            "filename_c1": "UI_Talent_S_Danica_01",
+            "filename_c2": "UI_Talent_S_Danica_02",
+            "filename_c3": "UI_Talent_U_Danica_02",
+            "filename_c4": "UI_Talent_S_Danica_03",
+            "filename_c5": "UI_Talent_U_Danica_01",
+            "filename_c6": "UI_Talent_S_Danica_04"
+        }
+    },
+    "profile": {
+        "affiliation": "Zapolyarny Palace",
+        "birthdaymmdd": "4/9",
+        "constellation": "Orcinus Orca",
+        "costs": {
+            "ascend1": [
+                {
+                    "count": 20000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 1,
+                    "id": 104141,
+                    "name": "Vajrada Amethyst Sliver"
+                },
+                {
+                    "count": 3,
+                    "id": 101276,
+                    "name": "Flockingweed"
+                },
+                {
+                    "count": 3,
+                    "id": 112146,
+                    "name": "Ethereal Glimmershard"
+                }
+            ],
+            "ascend2": [
+                {
+                    "count": 40000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 3,
+                    "id": 104142,
+                    "name": "Vajrada Amethyst Fragment"
+                },
+                {
+                    "count": 2,
+                    "id": 113097,
+                    "name": "Damaged Flint"
+                },
+                {
+                    "count": 10,
+                    "id": 101276,
+                    "name": "Flockingweed"
+                },
+                {
+                    "count": 15,
+                    "id": 112146,
+                    "name": "Ethereal Glimmershard"
+                }
+            ],
+            "ascend3": [
+                {
+                    "count": 60000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 6,
+                    "id": 104142,
+                    "name": "Vajrada Amethyst Fragment"
+                },
+                {
+                    "count": 4,
+                    "id": 113097,
+                    "name": "Damaged Flint"
+                },
+                {
+                    "count": 20,
+                    "id": 101276,
+                    "name": "Flockingweed"
+                },
+                {
+                    "count": 12,
+                    "id": 112147,
+                    "name": "Ethereal Crystal"
+                }
+            ],
+            "ascend4": [
+                {
+                    "count": 80000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 3,
+                    "id": 104143,
+                    "name": "Vajrada Amethyst Chunk"
+                },
+                {
+                    "count": 8,
+                    "id": 113097,
+                    "name": "Damaged Flint"
+                },
+                {
+                    "count": 30,
+                    "id": 101276,
+                    "name": "Flockingweed"
+                },
+                {
+                    "count": 18,
+                    "id": 112147,
+                    "name": "Ethereal Crystal"
+                }
+            ],
+            "ascend5": [
+                {
+                    "count": 100000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 6,
+                    "id": 104143,
+                    "name": "Vajrada Amethyst Chunk"
+                },
+                {
+                    "count": 12,
+                    "id": 113097,
+                    "name": "Damaged Flint"
+                },
+                {
+                    "count": 45,
+                    "id": 101276,
+                    "name": "Flockingweed"
+                },
+                {
+                    "count": 12,
+                    "id": 112148,
+                    "name": "Ethereal Crystalscale Stone"
+                }
+            ],
+            "ascend6": [
+                {
+                    "count": 120000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 6,
+                    "id": 104144,
+                    "name": "Vajrada Amethyst Gemstone"
+                },
+                {
+                    "count": 20,
+                    "id": 113097,
+                    "name": "Damaged Flint"
+                },
+                {
+                    "count": 60,
+                    "id": 101276,
+                    "name": "Flockingweed"
+                },
+                {
+                    "count": 24,
+                    "id": 112148,
+                    "name": "Ethereal Crystalscale Stone"
+                }
+            ]
+        },
+        "description": "The Head Maid of Zapolyarny Palace, exacting in her duties and formidable in combat.",
+        "elementType": "ELEMENT_ELECTRO",
+        "id": 10000147,
+        "images": {
+            "filename_gachaSlice": "UI_Gacha_AvatarIcon_Danica",
+            "filename_gachaSplash": "UI_Gacha_AvatarImg_Danica",
+            "filename_icon": "UI_AvatarIcon_Danica",
+            "filename_iconCard": "UI_AvatarIcon_Danica_Card",
+            "filename_sideIcon": "UI_AvatarIcon_Side_Danica"
+        },
+        "name": "Danica",
+        "normalizedName": "danica",
+        "qualityType": "QUALITY_ORANGE",
+        "rarity": 5,
+        "sortId": 125,
+        "substatType": "FIGHT_PROP_ATTACK_PERCENT",
+        "title": "Winter Palace's Attendant Shadow",
+        "weaponType": "WEAPON_CLAYMORE"
+    },
+    "skills": {
+        "combat1": {
+            "attributes": {
+                "labels": [
+                    "1-Hit DMG|{param1:F1P}",
+                    "2-Hit DMG|{param2:F1P}",
+                    "3-Hit DMG|{param3:F1P}×2",
+                    "4-Hit DMG|{param4:F1P}",
+                    "Charged Attack Cyclic DMG|{param5:F1P}",
+                    "Charged Attack Final DMG|{param6:P}",
+                    "Charged Attack Stamina Cost|{param7:F1}/s",
+                    "Max Duration|{param8:F1}s",
+                    "Plunge DMG|{param9:F1P}",
+                    "Low/High Plunge DMG|{param10:P}/{param11:P}"
+                ],
+                "parameters": {
+                    "param1": [
+                        0.635007,
+                        0.686693,
+                        0.73838,
+                        0.812218,
+                        0.863905,
+                        0.922975,
+                        1.004197,
+                        1.085419,
+                        1.16664,
+                        1.255246,
+                        1.343852,
+                        1.432457,
+                        1.521063,
+                        1.609668,
+                        1.698274
+                    ],
+                    "param10": [
+                        1.49144,
+                        1.612836,
+                        1.734233,
+                        1.907656,
+                        2.029052,
+                        2.167791,
+                        2.358556,
+                        2.549322,
+                        2.740087,
+                        2.948195,
+                        3.156303,
+                        3.364411,
+                        3.5725189999999998,
+                        3.780627,
+                        3.988735
+                    ],
+                    "param11": [
+                        1.862889,
+                        2.01452,
+                        2.16615,
+                        2.382765,
+                        2.534396,
+                        2.707688,
+                        2.945964,
+                        3.184241,
+                        3.422517,
+                        3.682455,
+                        3.942393,
+                        4.202331,
+                        4.462269,
+                        4.722207,
+                        4.982145
+                    ],
+                    "param2": [
+                        0.580896,
+                        0.628178,
+                        0.67546,
+                        0.743006,
+                        0.790288,
+                        0.844325,
+                        0.918626,
+                        0.992926,
+                        1.067227,
+                        1.148282,
+                        1.229337,
+                        1.310392,
+                        1.391448,
+                        1.472503,
+                        1.553558
+                    ],
+                    "param3": [
+                        0.378817,
+                        0.409651,
+                        0.440485,
+                        0.484534,
+                        0.515367,
+                        0.550606,
+                        0.59906,
+                        0.647513,
+                        0.695966,
+                        0.748825,
+                        0.801683,
+                        0.854541,
+                        0.907399,
+                        0.960257,
+                        1.013116
+                    ],
+                    "param4": [
+                        0.928293,
+                        1.003851,
+                        1.07941,
+                        1.187351,
+                        1.26291,
+                        1.349263,
+                        1.467998,
+                        1.586733,
+                        1.705468,
+                        1.834997,
+                        1.964526,
+                        2.094055,
+                        2.223585,
+                        2.353114,
+                        2.482643
+                    ],
+                    "param5": [
+                        0.62522,
+                        0.67611,
+                        0.727,
+                        0.7997,
+                        0.85059,
+                        0.90875,
+                        0.98872,
+                        1.06869,
+                        1.14866,
+                        1.2359,
+                        1.32314,
+                        1.41038,
+                        1.49762,
+                        1.58486,
+                        1.6721
+                    ],
+                    "param6": [
+                        1.1309,
+                        1.22295,
+                        1.315,
+                        1.4465,
+                        1.53855,
+                        1.64375,
+                        1.7884,
+                        1.93305,
+                        2.0777,
+                        2.2355,
+                        2.3933,
+                        2.5511,
+                        2.7089,
+                        2.8667,
+                        3.0245
+                    ],
+                    "param7": [
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "param8": [
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0
+                    ],
+                    "param9": [
+                        0.745878,
+                        0.806589,
+                        0.8673,
+                        0.95403,
+                        1.014741,
+                        1.084125,
+                        1.179528,
+                        1.274931,
+                        1.370334,
+                        1.47441,
+                        1.578486,
+                        1.682562,
+                        1.786638,
+                        1.890714,
+                        1.99479
+                    ]
+                }
+            },
+            "descriptionRaw": "<color=#FFD780FF>Normal Attack</color>\nPerforms up to 4 consecutive strikes.\n\n<color=#FFD780FF>Charged Attack</color>\nDrains Stamina over time to perform continuous slashes.\nAt the end of the sequence, performs a more powerful slash.\n\n<color=#FFD780FF>Plunging Attack</color>\nPlunges from mid-air to strike the ground, damaging opponents along the path and dealing AoE DMG upon impact.",
+            "id": 11471,
+            "name": "Canon of Cleanliness",
+            "proudSkillGroupId": 14731
+        },
+        "combat2": {
+            "attributes": {
+                "labels": [
+                    "Skill DMG|{param1:F1P}",
+                    "Will to Protect Stellar-Conduct DMG|{param2:F1P}",
+                    "Will to Purge Stellar-Conduct DMG|{param3:F1P}",
+                    "Storm Anchor Coordinated Attack DMG|{param4:F1P}",
+                    "Shield DMG Absorption|{param5:F1P} ATK+{param6:F1}",
+                    "Storm Anchor Normal Attack 1-Hit Electro DMG|{param7:F1P}",
+                    "Storm Anchor Normal Attack 2-Hit Electro DMG|{param8:F1P}",
+                    "Storm Anchor Normal Attack 3-Hit Electro DMG|{param9:F1P}×2",
+                    "Storm Anchor Normal Attack 4-Hit Electro DMG|{param10:F1P}",
+                    "Storm Anchor Duration|{param11:F1}s",
+                    "Will to Protect CD|{param12:F1}s",
+                    "Skill CD|{param13:F1}s"
+                ],
+                "parameters": {
+                    "param1": [
+                        0.42752,
+                        0.459584,
+                        0.491648,
+                        0.5344,
+                        0.566464,
+                        0.598528,
+                        0.64128,
+                        0.684032,
+                        0.726784,
+                        0.769536,
+                        0.812288,
+                        0.85504,
+                        0.90848,
+                        0.96192,
+                        1.01536
+                    ],
+                    "param10": [
+                        1.076984,
+                        1.157758,
+                        1.238532,
+                        1.34623,
+                        1.427004,
+                        1.507778,
+                        1.615476,
+                        1.723174,
+                        1.830873,
+                        1.938571,
+                        2.04627,
+                        2.153968,
+                        2.288591,
+                        2.423214,
+                        2.557837
+                    ],
+                    "param11": [
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0,
+                        25.0
+                    ],
+                    "param12": [
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0,
+                        16.0
+                    ],
+                    "param13": [
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0
+                    ],
+                    "param2": [
+                        0.6784,
+                        0.72928,
+                        0.78016,
+                        0.848,
+                        0.89888,
+                        0.94976,
+                        1.0176,
+                        1.08544,
+                        1.15328,
+                        1.22112,
+                        1.28896,
+                        1.3568,
+                        1.4416,
+                        1.5264,
+                        1.6112
+                    ],
+                    "param3": [
+                        0.79808,
+                        0.857936,
+                        0.917792,
+                        0.9976,
+                        1.057456,
+                        1.117312,
+                        1.19712,
+                        1.276928,
+                        1.356736,
+                        1.436544,
+                        1.516352,
+                        1.59616,
+                        1.69592,
+                        1.79568,
+                        1.89544
+                    ],
+                    "param4": [
+                        0.3808,
+                        0.40936,
+                        0.43792,
+                        0.476,
+                        0.50456,
+                        0.53312,
+                        0.5712,
+                        0.60928,
+                        0.64736,
+                        0.68544,
+                        0.72352,
+                        0.7616,
+                        0.8092,
+                        0.8568,
+                        0.9044
+                    ],
+                    "param5": [
+                        2.33472,
+                        2.509824,
+                        2.684928,
+                        2.9184,
+                        3.093504,
+                        3.268608,
+                        3.50208,
+                        3.735552,
+                        3.969024,
+                        4.202496,
+                        4.435968,
+                        4.66944,
+                        4.96128,
+                        5.25312,
+                        5.54496
+                    ],
+                    "param6": [
+                        1463.7135,
+                        1610.1051,
+                        1768.6962,
+                        1939.4865,
+                        2122.476,
+                        2317.665,
+                        2525.0532,
+                        2744.6406,
+                        2976.4275,
+                        3220.4138,
+                        3476.599,
+                        3744.984,
+                        4025.568,
+                        4318.3516,
+                        4623.334
+                    ],
+                    "param7": [
+                        0.73672,
+                        0.791974,
+                        0.847228,
+                        0.9209,
+                        0.976154,
+                        1.031408,
+                        1.10508,
+                        1.178752,
+                        1.252424,
+                        1.326096,
+                        1.399768,
+                        1.47344,
+                        1.56553,
+                        1.65762,
+                        1.74971
+                    ],
+                    "param8": [
+                        0.673944,
+                        0.72449,
+                        0.775036,
+                        0.84243,
+                        0.892976,
+                        0.943522,
+                        1.010916,
+                        1.07831,
+                        1.145705,
+                        1.213099,
+                        1.280494,
+                        1.347888,
+                        1.432131,
+                        1.516374,
+                        1.600617
+                    ],
+                    "param9": [
+                        0.439492,
+                        0.472454,
+                        0.505416,
+                        0.549365,
+                        0.582327,
+                        0.615289,
+                        0.659238,
+                        0.703187,
+                        0.747136,
+                        0.791086,
+                        0.835035,
+                        0.878984,
+                        0.93392,
+                        0.988857,
+                        1.043794
+                    ]
+                }
+            },
+            "descriptionRaw": "Swings her chain and anchor to deal <color=#FFACFFFF>AoE Electro DMG</color> to nearby opponents and summon a <color=#FFD780FF>Storm Anchor</color>, an indispensable tool for any maid.\nThe <color=#FFD780FF>Storm Anchor</color> follows your own active character and assists in combat in different ways depending on whether or not Danica is on the field. If Danica is:\n·<color=#FFD780FF>Off field</color>: The <color=#FFD780FF>Storm Anchor</color> performs a coordinated attack that deals <color=#FFACFFFF>AoE Electro DMG</color> when your active character's <color=#FFACFFFF>Electro</color> or <color=#99FFFFFF>Cryo</color> attacks hit an opponent. This effect can be triggered once every 1.5s;\n·<color=#FFD780FF>On field</color>: Danica uses the <color=#FFD780FF>Storm Anchor</color> for her Normal Attacks, dealing <color=#FFACFFFF>Electro DMG</color> that cannot be overridden by any other elemental infusion. She cannot perform Charged or Plunging Attacks.\n\nAdditionally, Danica can accumulate the special resource {LINK#N11470001}<color=#FFD780FF>Will to Cleanse</color>{/LINK} while the <color=#FFD780FF>Storm Anchor</color> is present. She gains this resource when another active character in your party hits an opponent with an <color=#FFACFFFF>Electro</color> or <color=#99FFFFFF>Cryo</color> attack, or when her own Normal Attacks using the <color=#FFD780FF>Storm Anchor</color> hit an opponent.\nOnce <color=#FFD780FF>Will to Cleanse</color> reaches its maximum, Danica can consume all her <color=#FFD780FF>Will to Cleanse</color> to use a special Elemental Skill based on whether or not she is on the field. If Danica is:\n·<color=#FFD780FF>Off field</color>: Switching to Danica unleashes the special Elemental Skill {LINK#N11470002}<color=#FFD780FF>Will to Protect</color>{/LINK}, creating a Royal Aegis and causing her to enter {LINK#N11470004}<color=#FFD780FF>Maid: Royal Guard</color>{/LINK} form;\n·<color=#FFD780FF>On field</color>: Danica can use the special Elemental Skill {LINK#N11470003}<color=#FFD780FF>Will to Purge</color>{/LINK} and enter {LINK#N11470004}<color=#FFD780FF>Maid: Cleaner</color>{/LINK} form.\n\nUsing Danica's Elemental Skill again while her <color=#FFD780FF>Storm Anchor</color> is active will not refresh the existing <color=#FFD780FF>Storm Anchor</color>'s duration.",
+            "id": 11472,
+            "name": "Scouring Anchor",
+            "proudSkillGroupId": 14732
+        },
+        "combat3": {
+            "attributes": {
+                "labels": [
+                    "1-Hit Electro DMG/Stellar-Conduct DMG|{param1:F1P}/{param2:F1P}",
+                    "2/3/4-Hit Electro DMG|{param3:F1P}",
+                    "5-Hit Electro DMG/Stellar-Conduct DMG|{param4:F1P}/{param5:F1P}",
+                    "ATK Bonus Ratio|{param6:F1P}",
+                    "Max ATK Bonus|{param7:F1}",
+                    "Will to Purge DMG Increase|{param8:F1P}",
+                    "Buff Duration|{param9:F1}s",
+                    "CD|{param10:F1}s",
+                    "Energy Cost|{param11:I}"
+                ],
+                "parameters": {
+                    "param1": [
+                        0.74784,
+                        0.803928,
+                        0.860016,
+                        0.9348,
+                        0.990888,
+                        1.046976,
+                        1.12176,
+                        1.196544,
+                        1.271328,
+                        1.346112,
+                        1.420896,
+                        1.49568,
+                        1.58916,
+                        1.68264,
+                        1.77612
+                    ],
+                    "param10": [
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0,
+                        18.0
+                    ],
+                    "param11": [
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0,
+                        60.0
+                    ],
+                    "param2": [
+                        0.44216,
+                        0.475322,
+                        0.508484,
+                        0.5527,
+                        0.585862,
+                        0.619024,
+                        0.66324,
+                        0.707456,
+                        0.751672,
+                        0.795888,
+                        0.840104,
+                        0.88432,
+                        0.93959,
+                        0.99486,
+                        1.05013
+                    ],
+                    "param3": [
+                        0.11808,
+                        0.126936,
+                        0.135792,
+                        0.1476,
+                        0.156456,
+                        0.165312,
+                        0.17712,
+                        0.188928,
+                        0.200736,
+                        0.212544,
+                        0.224352,
+                        0.23616,
+                        0.25092,
+                        0.26568,
+                        0.28044
+                    ],
+                    "param4": [
+                        0.86592,
+                        0.930864,
+                        0.995808,
+                        1.0824,
+                        1.147344,
+                        1.212288,
+                        1.29888,
+                        1.385472,
+                        1.472064,
+                        1.558656,
+                        1.645248,
+                        1.73184,
+                        1.84008,
+                        1.94832,
+                        2.05656
+                    ],
+                    "param5": [
+                        0.66296,
+                        0.712682,
+                        0.762404,
+                        0.8287,
+                        0.878422,
+                        0.928144,
+                        0.99444,
+                        1.060736,
+                        1.127032,
+                        1.193328,
+                        1.259624,
+                        1.32592,
+                        1.40879,
+                        1.49166,
+                        1.57453
+                    ],
+                    "param6": [
+                        0.055,
+                        0.06,
+                        0.065,
+                        0.07,
+                        0.075,
+                        0.08,
+                        0.085,
+                        0.09,
+                        0.095,
+                        0.1,
+                        0.106,
+                        0.112,
+                        0.118,
+                        0.124,
+                        0.13
+                    ],
+                    "param7": [
+                        220.0,
+                        240.0,
+                        260.0,
+                        280.0,
+                        300.0,
+                        320.0,
+                        340.0,
+                        360.0,
+                        380.0,
+                        400.0,
+                        424.0,
+                        448.0,
+                        472.0,
+                        496.0,
+                        520.0
+                    ],
+                    "param8": [
+                        0.3904,
+                        0.41968,
+                        0.44896,
+                        0.488,
+                        0.51728,
+                        0.54656,
+                        0.5856,
+                        0.62464,
+                        0.66368,
+                        0.70272,
+                        0.74176,
+                        0.7808,
+                        0.8296,
+                        0.8784,
+                        0.9272
+                    ],
+                    "param9": [
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0
+                    ]
+                }
+            },
+            "descriptionRaw": "Takes command of the battlefield as befits the Tsaritsa's trusted retainer, unleashing 5 consecutive attacks that each deal <color=#FFACFFFF>AoE Electro DMG</color>.\n\n<color=#FFD780FF>Radiance: Stellar-Conduct</color>:\n·The first and fifth attacks deal additional <color=#FFACFFFF>AoE Electro DMG</color> that is considered Stellar-Conduct reaction DMG;\n·For 20s after using her Elemental Burst, Danica also gains additional enhancements while in an {LINK#N11470004}<color=#FFD780FF>Attendant Form</color>{/LINK}, depending on the form she is in. If Danica is in:\n<color=#FFD780FF>Maid: Royal Guard</color> form: Increases the ATK of all party members based on Danica's ATK;\n<color=#FFD780FF>Maid: Cleaner</color> form: Fills Danica's {LINK#N11470001}<color=#FFD780FF>Will to Cleanse</color>{/LINK} to its maximum and increases the DMG dealt by the special Elemental Skill {LINK#N11470003}<color=#FFD780FF>Will to Purge</color>{/LINK}.\nThe corresponding enhancements are removed when Danica leaves her <color=#FFD780FF>Attendant Form</color>.",
+            "id": 11475,
+            "name": "Rite to Cleanse the World",
+            "proudSkillGroupId": 14739
+        },
+        "costs": {
+            "lvl10": [
+                {
+                    "count": 700000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 16,
+                    "id": 104373,
+                    "name": "Philosophies of Glory"
+                },
+                {
+                    "count": 12,
+                    "id": 112148,
+                    "name": "Ethereal Crystalscale Stone"
+                },
+                {
+                    "count": 2,
+                    "id": 113088,
+                    "name": "Twisted Withered Branch"
+                },
+                {
+                    "count": 1,
+                    "id": 104319,
+                    "name": "Crown of Insight"
+                }
+            ],
+            "lvl2": [
+                {
+                    "count": 12500,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 3,
+                    "id": 104371,
+                    "name": "Teachings of Glory"
+                },
+                {
+                    "count": 6,
+                    "id": 112146,
+                    "name": "Ethereal Glimmershard"
+                }
+            ],
+            "lvl3": [
+                {
+                    "count": 17500,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 2,
+                    "id": 104372,
+                    "name": "Guide to Glory"
+                },
+                {
+                    "count": 3,
+                    "id": 112147,
+                    "name": "Ethereal Crystal"
+                }
+            ],
+            "lvl4": [
+                {
+                    "count": 25000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 4,
+                    "id": 104372,
+                    "name": "Guide to Glory"
+                },
+                {
+                    "count": 4,
+                    "id": 112147,
+                    "name": "Ethereal Crystal"
+                }
+            ],
+            "lvl5": [
+                {
+                    "count": 30000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 6,
+                    "id": 104372,
+                    "name": "Guide to Glory"
+                },
+                {
+                    "count": 6,
+                    "id": 112147,
+                    "name": "Ethereal Crystal"
+                }
+            ],
+            "lvl6": [
+                {
+                    "count": 37500,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 9,
+                    "id": 104372,
+                    "name": "Guide to Glory"
+                },
+                {
+                    "count": 9,
+                    "id": 112147,
+                    "name": "Ethereal Crystal"
+                }
+            ],
+            "lvl7": [
+                {
+                    "count": 120000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 4,
+                    "id": 104373,
+                    "name": "Philosophies of Glory"
+                },
+                {
+                    "count": 4,
+                    "id": 112148,
+                    "name": "Ethereal Crystalscale Stone"
+                },
+                {
+                    "count": 1,
+                    "id": 113088,
+                    "name": "Twisted Withered Branch"
+                }
+            ],
+            "lvl8": [
+                {
+                    "count": 260000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 6,
+                    "id": 104373,
+                    "name": "Philosophies of Glory"
+                },
+                {
+                    "count": 6,
+                    "id": 112148,
+                    "name": "Ethereal Crystalscale Stone"
+                },
+                {
+                    "count": 1,
+                    "id": 113088,
+                    "name": "Twisted Withered Branch"
+                }
+            ],
+            "lvl9": [
+                {
+                    "count": 450000,
+                    "id": 202,
+                    "name": "Mora"
+                },
+                {
+                    "count": 12,
+                    "id": 104373,
+                    "name": "Philosophies of Glory"
+                },
+                {
+                    "count": 9,
+                    "id": 112148,
+                    "name": "Ethereal Crystalscale Stone"
+                },
+                {
+                    "count": 2,
+                    "id": 113088,
+                    "name": "Twisted Withered Branch"
+                }
+            ]
+        },
+        "images": {
+            "filename_combat1": "Skill_A_04",
+            "filename_combat2": "Skill_S_Danica_01",
+            "filename_combat3": "Skill_E_Danica_01",
+            "filename_passive1": "UI_Talent_S_Danica_05",
+            "filename_passive2": "UI_Talent_S_Danica_06",
+            "filename_passive3": "UI_Talent_S_Danica_07",
+            "filename_passive4": "UI_Talent_S_Danica_08"
+        },
+        "passive1": {
+            "attributes": {
+                "labels": [],
+                "parameters": {
+                    "param1": [
+                        0.15
+                    ],
+                    "param2": [
+                        0.15
+                    ],
+                    "param3": [
+                        0.3
+                    ]
+                }
+            },
+            "descriptionRaw": "The <color=#FFD780FF>Storm Anchor</color> also reduces nearby opponents' <color=#FFACFFFF>Electro RES</color> by 15%.\n<color=#FFD780FF>Radiance: Stellar-Conduct</color>: Opponents near the <color=#FFD780FF>Storm Anchor</color> have their <color=#FFACFFFF>Electro RES</color> reduced by an additional 15% and their <color=#99FFFFFF>Cryo RES</color> reduced by 30%.",
+            "id": 1472101,
+            "name": "Hymn of Ancient Waves",
+            "proudSkillGroupId": 14721
+        },
+        "passive2": {
+            "attributes": {
+                "labels": [],
+                "parameters": {
+                    "param1": [
+                        0.2
+                    ]
+                }
+            },
+            "descriptionRaw": "After using {LINK#N11470003}<color=#FFD780FF>Will to Purge</color>{/LINK}, Danica gains 20% ATK SPD, and her Normal Attacks using the <color=#FFD780FF>Storm Anchor</color> grant her an additional 25 {LINK#N11470001}<color=#FFD780FF>Will to Cleanse</color>{/LINK} when they hit an opponent. The above effects can stack up to 3 times.\nDanica gains 20% ATK after using {LINK#N11470002}<color=#FFD780FF>Will to Protect</color>{/LINK}.\nEach of these effects lasts until its corresponding {LINK#N11470004}<color=#FFD780FF>Attendant Form</color>{/LINK} ends.",
+            "id": 1472201,
+            "name": "Time to Clean House",
+            "proudSkillGroupId": 14722
+        },
+        "passive3": {
+            "attributes": {
+                "labels": [],
+                "parameters": {
+                    "param1": [
+                        0.007
+                    ],
+                    "param2": [
+                        0.14
+                    ]
+                }
+            },
+            "descriptionRaw": "When party members trigger Superconduct, it will be changed to Stellar-Conduct, and party members' Base Stellar-Conduct DMG will be increased based on Danica's ATK: Every 100 ATK she has increases the Base Stellar-Conduct DMG by 0.7%. The maximum increase that can be gained this way is 14%.\nAdditionally, when Danica is within a {LINK#N11330003}<color=#FFD780FF>Polestar Field</color>{/LINK}, she will enter the <color=#FFD780FF>Radiance: Stellar-Conduct</color> state.",
+            "id": 1472301,
+            "name": "Stellar Jubilee: Nothing Overlooked",
+            "proudSkillGroupId": 14723
+        },
+        "passive4": {
+            "attributes": {
+                "labels": [],
+                "parameters": {
+                    "param1": [
+                        0.1
+                    ],
+                    "param2": [
+                        0.1
+                    ]
+                }
+            },
+            "descriptionRaw": "Your own party members gain the Swift Stride effect in Sheer Cold environments: Movement SPD is increased by 10% while Stamina Consumption is decreased by 10%. Does not take effect in Domains, Trounce Domains, or Spiral Abyss. Swift Stride does not stack with itself.",
+            "id": 1472501,
+            "name": "Unbothered by Frost and Snow",
+            "proudSkillGroupId": 14725
+        }
+    },
+    "stats": {
+        "1": {
+            "ascension": 0,
+            "attack": 26.2542,
+            "defense": 60.4283,
+            "hp": 1015.2858,
+            "level": 1,
+            "specialized": 0.0
+        },
+        "10": {
+            "ascension": 0,
+            "attack": 45.9711042,
+            "defense": 105.80995329999999,
+            "hp": 1777.7654358,
+            "level": 10,
+            "specialized": 0.0
+        },
+        "100": {
+            "ascension": 6,
+            "attack": 413.1161518,
+            "defense": 831.4109516,
+            "hp": 13968.851041599999,
+            "level": 100,
+            "specialized": 0.288
+        },
+        "11": {
+            "ascension": 0,
+            "attack": 48.176457,
+            "defense": 110.8859305,
+            "hp": 1863.0494429999999,
+            "level": 11,
+            "specialized": 0.0
+        },
+        "12": {
+            "ascension": 0,
+            "attack": 50.3818098,
+            "defense": 115.9619077,
+            "hp": 1948.3334502,
+            "level": 12,
+            "specialized": 0.0
+        },
+        "13": {
+            "ascension": 0,
+            "attack": 52.587162600000006,
+            "defense": 121.03788490000001,
+            "hp": 2033.6174574000001,
+            "level": 13,
+            "specialized": 0.0
+        },
+        "14": {
+            "ascension": 0,
+            "attack": 54.8187696,
+            "defense": 126.1742904,
+            "hp": 2119.9167504,
+            "level": 14,
+            "specialized": 0.0
+        },
+        "15": {
+            "ascension": 0,
+            "attack": 57.0241224,
+            "defense": 131.2502676,
+            "hp": 2205.2007576,
+            "level": 15,
+            "specialized": 0.0
+        },
+        "16": {
+            "ascension": 0,
+            "attack": 59.229475199999996,
+            "defense": 136.32624479999998,
+            "hp": 2290.4847648,
+            "level": 16,
+            "specialized": 0.0
+        },
+        "17": {
+            "ascension": 0,
+            "attack": 61.46108220000001,
+            "defense": 141.4626503,
+            "hp": 2376.7840578,
+            "level": 17,
+            "specialized": 0.0
+        },
+        "18": {
+            "ascension": 0,
+            "attack": 63.666435,
+            "defense": 146.5386275,
+            "hp": 2462.068065,
+            "level": 18,
+            "specialized": 0.0
+        },
+        "19": {
+            "ascension": 0,
+            "attack": 65.89804199999999,
+            "defense": 151.67503299999998,
+            "hp": 2548.367358,
+            "level": 19,
+            "specialized": 0.0
+        },
+        "2": {
+            "ascension": 0,
+            "attack": 28.4332986,
+            "defense": 65.44384889999999,
+            "hp": 1099.5545213999999,
+            "level": 2,
+            "specialized": 0.0
+        },
+        "20": {
+            "ascension": 0,
+            "attack": 68.1033948,
+            "defense": 156.7510102,
+            "hp": 2633.6513652,
+            "level": 20,
+            "specialized": 0.0
+        },
+        "20+": {
+            "ascension": 1,
+            "attack": 90.61235380000001,
+            "defense": 208.56401019999998,
+            "hp": 3504.1671152,
+            "level": 20,
+            "specialized": 0.0
+        },
+        "21": {
+            "ascension": 1,
+            "attack": 92.8439608,
+            "defense": 213.7004157,
+            "hp": 3590.4664082,
+            "level": 21,
+            "specialized": 0.0
+        },
+        "22": {
+            "ascension": 1,
+            "attack": 95.0755678,
+            "defense": 218.83682119999997,
+            "hp": 3676.7657012,
+            "level": 22,
+            "specialized": 0.0
+        },
+        "23": {
+            "ascension": 1,
+            "attack": 97.30717480000001,
+            "defense": 223.9732267,
+            "hp": 3763.0649942,
+            "level": 23,
+            "specialized": 0.0
+        },
+        "24": {
+            "ascension": 1,
+            "attack": 99.53878180000001,
+            "defense": 229.10963220000002,
+            "hp": 3849.3642872,
+            "level": 24,
+            "specialized": 0.0
+        },
+        "25": {
+            "ascension": 1,
+            "attack": 101.7703888,
+            "defense": 234.2460377,
+            "hp": 3935.6635802,
+            "level": 25,
+            "specialized": 0.0
+        },
+        "26": {
+            "ascension": 1,
+            "attack": 104.02825,
+            "defense": 239.44287150000002,
+            "hp": 4022.978159,
+            "level": 26,
+            "specialized": 0.0
+        },
+        "27": {
+            "ascension": 1,
+            "attack": 106.25985700000001,
+            "defense": 244.579277,
+            "hp": 4109.277452,
+            "level": 27,
+            "specialized": 0.0
+        },
+        "28": {
+            "ascension": 1,
+            "attack": 108.49146400000001,
+            "defense": 249.7156825,
+            "hp": 4195.576745,
+            "level": 28,
+            "specialized": 0.0
+        },
+        "29": {
+            "ascension": 1,
+            "attack": 110.74932520000002,
+            "defense": 254.9125163,
+            "hp": 4282.8913238000005,
+            "level": 29,
+            "specialized": 0.0
+        },
+        "3": {
+            "ascension": 0,
+            "attack": 30.6123972,
+            "defense": 70.45939779999999,
+            "hp": 1183.8232428,
+            "level": 3,
+            "specialized": 0.0
+        },
+        "30": {
+            "ascension": 1,
+            "attack": 112.98093220000001,
+            "defense": 260.0489218,
+            "hp": 4369.1906168000005,
+            "level": 30,
+            "specialized": 0.0
+        },
+        "31": {
+            "ascension": 1,
+            "attack": 115.2387934,
+            "defense": 265.2457556,
+            "hp": 4456.505195600001,
+            "level": 31,
+            "specialized": 0.0
+        },
+        "32": {
+            "ascension": 1,
+            "attack": 117.4966546,
+            "defense": 270.4425894,
+            "hp": 4543.8197744,
+            "level": 32,
+            "specialized": 0.0
+        },
+        "33": {
+            "ascension": 1,
+            "attack": 119.75451580000001,
+            "defense": 275.6394232,
+            "hp": 4631.1343532,
+            "level": 33,
+            "specialized": 0.0
+        },
+        "34": {
+            "ascension": 1,
+            "attack": 121.98612280000002,
+            "defense": 280.77582870000003,
+            "hp": 4717.4336462,
+            "level": 34,
+            "specialized": 0.0
+        },
+        "35": {
+            "ascension": 1,
+            "attack": 124.24398400000001,
+            "defense": 285.9726625,
+            "hp": 4804.748224999999,
+            "level": 35,
+            "specialized": 0.0
+        },
+        "36": {
+            "ascension": 1,
+            "attack": 126.52809940000002,
+            "defense": 291.2299246,
+            "hp": 4893.0780896,
+            "level": 36,
+            "specialized": 0.0
+        },
+        "37": {
+            "ascension": 1,
+            "attack": 128.7859606,
+            "defense": 296.4267584,
+            "hp": 4980.3926684,
+            "level": 37,
+            "specialized": 0.0
+        },
+        "38": {
+            "ascension": 1,
+            "attack": 131.04382180000002,
+            "defense": 301.6235922,
+            "hp": 5067.7072472,
+            "level": 38,
+            "specialized": 0.0
+        },
+        "39": {
+            "ascension": 1,
+            "attack": 133.301683,
+            "defense": 306.820426,
+            "hp": 5155.021826,
+            "level": 39,
+            "specialized": 0.0
+        },
+        "4": {
+            "ascension": 0,
+            "attack": 32.817750000000004,
+            "defense": 75.535375,
+            "hp": 1269.10725,
+            "level": 4,
+            "specialized": 0.0
+        },
+        "40": {
+            "ascension": 1,
+            "attack": 135.58579840000002,
+            "defense": 312.0776881,
+            "hp": 5243.3516906,
+            "level": 40,
+            "specialized": 0.0
+        },
+        "40+": {
+            "ascension": 2,
+            "attack": 151.57900640000003,
+            "defense": 348.8921881,
+            "hp": 5861.876140599999,
+            "level": 40,
+            "specialized": 0.072
+        },
+        "41": {
+            "ascension": 2,
+            "attack": 153.8368676,
+            "defense": 354.0890219,
+            "hp": 5949.1907194,
+            "level": 41,
+            "specialized": 0.072
+        },
+        "42": {
+            "ascension": 2,
+            "attack": 156.12098300000002,
+            "defense": 359.346284,
+            "hp": 6037.520584,
+            "level": 42,
+            "specialized": 0.072
+        },
+        "43": {
+            "ascension": 2,
+            "attack": 158.4050984,
+            "defense": 364.6035461,
+            "hp": 6125.8504486,
+            "level": 43,
+            "specialized": 0.072
+        },
+        "44": {
+            "ascension": 2,
+            "attack": 160.6629596,
+            "defense": 369.8003799,
+            "hp": 6213.1650274,
+            "level": 44,
+            "specialized": 0.072
+        },
+        "45": {
+            "ascension": 2,
+            "attack": 162.947075,
+            "defense": 375.057642,
+            "hp": 6301.494892000001,
+            "level": 45,
+            "specialized": 0.072
+        },
+        "46": {
+            "ascension": 2,
+            "attack": 165.2311904,
+            "defense": 380.3149041,
+            "hp": 6389.824756599999,
+            "level": 46,
+            "specialized": 0.072
+        },
+        "47": {
+            "ascension": 2,
+            "attack": 167.51530580000002,
+            "defense": 385.57216619999997,
+            "hp": 6478.154621199999,
+            "level": 47,
+            "specialized": 0.072
+        },
+        "48": {
+            "ascension": 2,
+            "attack": 169.79942120000004,
+            "defense": 390.8294283,
+            "hp": 6566.4844858,
+            "level": 48,
+            "specialized": 0.072
+        },
+        "49": {
+            "ascension": 2,
+            "attack": 172.10979080000004,
+            "defense": 396.1471187,
+            "hp": 6655.8296362,
+            "level": 49,
+            "specialized": 0.072
+        },
+        "5": {
+            "ascension": 0,
+            "attack": 34.9968486,
+            "defense": 80.5509239,
+            "hp": 1353.3759714,
+            "level": 5,
+            "specialized": 0.0
+        },
+        "50": {
+            "ascension": 2,
+            "attack": 174.3939062,
+            "defense": 401.4043808,
+            "hp": 6744.1595008,
+            "level": 50,
+            "specialized": 0.072
+        },
+        "50+": {
+            "ascension": 3,
+            "attack": 195.7181822,
+            "defense": 450.4903808,
+            "hp": 7568.8586008,
+            "level": 50,
+            "specialized": 0.144
+        },
+        "51": {
+            "ascension": 3,
+            "attack": 198.00229760000002,
+            "defense": 455.7476429,
+            "hp": 7657.1884654000005,
+            "level": 51,
+            "specialized": 0.144
+        },
+        "52": {
+            "ascension": 3,
+            "attack": 200.31266720000002,
+            "defense": 461.0653333,
+            "hp": 7746.5336158,
+            "level": 52,
+            "specialized": 0.144
+        },
+        "53": {
+            "ascension": 3,
+            "attack": 202.59678259999998,
+            "defense": 466.3225954,
+            "hp": 7834.8634804,
+            "level": 53,
+            "specialized": 0.144
+        },
+        "54": {
+            "ascension": 3,
+            "attack": 204.90715219999998,
+            "defense": 471.6402858,
+            "hp": 7924.2086308,
+            "level": 54,
+            "specialized": 0.144
+        },
+        "55": {
+            "ascension": 3,
+            "attack": 207.2175218,
+            "defense": 476.9579762,
+            "hp": 8013.5537812,
+            "level": 55,
+            "specialized": 0.144
+        },
+        "56": {
+            "ascension": 3,
+            "attack": 209.5278914,
+            "defense": 482.2756666,
+            "hp": 8102.8989316,
+            "level": 56,
+            "specialized": 0.144
+        },
+        "57": {
+            "ascension": 3,
+            "attack": 211.838261,
+            "defense": 487.593357,
+            "hp": 8192.244082000001,
+            "level": 57,
+            "specialized": 0.144
+        },
+        "58": {
+            "ascension": 3,
+            "attack": 214.1486306,
+            "defense": 492.91104740000003,
+            "hp": 8281.589232400001,
+            "level": 58,
+            "specialized": 0.144
+        },
+        "59": {
+            "ascension": 3,
+            "attack": 216.4590002,
+            "defense": 498.22873780000003,
+            "hp": 8370.9343828,
+            "level": 59,
+            "specialized": 0.144
+        },
+        "6": {
+            "ascension": 0,
+            "attack": 37.2022014,
+            "defense": 85.6269011,
+            "hp": 1438.6599786,
+            "level": 6,
+            "specialized": 0.0
+        },
+        "60": {
+            "ascension": 3,
+            "attack": 218.7693698,
+            "defense": 503.54642820000004,
+            "hp": 8460.2795332,
+            "level": 60,
+            "specialized": 0.144
+        },
+        "60+": {
+            "ascension": 4,
+            "attack": 234.7625768,
+            "defense": 540.3609282,
+            "hp": 9078.8039332,
+            "level": 60,
+            "specialized": 0.144
+        },
+        "61": {
+            "ascension": 4,
+            "attack": 237.0729464,
+            "defense": 545.6786186,
+            "hp": 9168.149083600001,
+            "level": 61,
+            "specialized": 0.144
+        },
+        "62": {
+            "ascension": 4,
+            "attack": 239.383316,
+            "defense": 550.996309,
+            "hp": 9257.494234,
+            "level": 62,
+            "specialized": 0.144
+        },
+        "63": {
+            "ascension": 4,
+            "attack": 241.7199398,
+            "defense": 556.3744277,
+            "hp": 9347.8546702,
+            "level": 63,
+            "specialized": 0.144
+        },
+        "64": {
+            "ascension": 4,
+            "attack": 244.0303094,
+            "defense": 561.6921181,
+            "hp": 9437.1998206,
+            "level": 64,
+            "specialized": 0.144
+        },
+        "65": {
+            "ascension": 4,
+            "attack": 246.3669332,
+            "defense": 567.0702368,
+            "hp": 9527.5602568,
+            "level": 65,
+            "specialized": 0.144
+        },
+        "66": {
+            "ascension": 4,
+            "attack": 248.703557,
+            "defense": 572.4483554999999,
+            "hp": 9617.920693,
+            "level": 66,
+            "specialized": 0.144
+        },
+        "67": {
+            "ascension": 4,
+            "attack": 251.0139266,
+            "defense": 577.7660459,
+            "hp": 9707.2658434,
+            "level": 67,
+            "specialized": 0.144
+        },
+        "68": {
+            "ascension": 4,
+            "attack": 253.3505504,
+            "defense": 583.1441646,
+            "hp": 9797.6262796,
+            "level": 68,
+            "specialized": 0.144
+        },
+        "69": {
+            "ascension": 4,
+            "attack": 255.6871742,
+            "defense": 588.5222833,
+            "hp": 9887.9867158,
+            "level": 69,
+            "specialized": 0.144
+        },
+        "7": {
+            "ascension": 0,
+            "attack": 39.3813,
+            "defense": 90.64245,
+            "hp": 1522.9287,
+            "level": 7,
+            "specialized": 0.0
+        },
+        "70": {
+            "ascension": 4,
+            "attack": 258.023798,
+            "defense": 593.900402,
+            "hp": 9978.347152,
+            "level": 70,
+            "specialized": 0.144
+        },
+        "70+": {
+            "ascension": 5,
+            "attack": 274.01700800000003,
+            "defense": 630.714902,
+            "hp": 10596.871452000001,
+            "level": 70,
+            "specialized": 0.216
+        },
+        "71": {
+            "ascension": 5,
+            "attack": 276.3536318,
+            "defense": 636.0930207,
+            "hp": 10687.2318882,
+            "level": 71,
+            "specialized": 0.216
+        },
+        "72": {
+            "ascension": 5,
+            "attack": 278.71650980000004,
+            "defense": 641.5315677,
+            "hp": 10778.6076102,
+            "level": 72,
+            "specialized": 0.216
+        },
+        "73": {
+            "ascension": 5,
+            "attack": 281.0531336,
+            "defense": 646.9096864,
+            "hp": 10868.9680464,
+            "level": 73,
+            "specialized": 0.216
+        },
+        "74": {
+            "ascension": 5,
+            "attack": 283.3897574,
+            "defense": 652.2878051,
+            "hp": 10959.3284826,
+            "level": 74,
+            "specialized": 0.216
+        },
+        "75": {
+            "ascension": 5,
+            "attack": 285.75263540000003,
+            "defense": 657.7263521,
+            "hp": 11050.704204599999,
+            "level": 75,
+            "specialized": 0.216
+        },
+        "76": {
+            "ascension": 5,
+            "attack": 288.0892592,
+            "defense": 663.1044708,
+            "hp": 11141.0646408,
+            "level": 76,
+            "specialized": 0.216
+        },
+        "77": {
+            "ascension": 5,
+            "attack": 290.45213720000004,
+            "defense": 668.5430178,
+            "hp": 11232.4403628,
+            "level": 77,
+            "specialized": 0.216
+        },
+        "78": {
+            "ascension": 5,
+            "attack": 292.8150152,
+            "defense": 673.9815648,
+            "hp": 11323.816084799999,
+            "level": 78,
+            "specialized": 0.216
+        },
+        "79": {
+            "ascension": 5,
+            "attack": 295.1778932,
+            "defense": 679.4201118,
+            "hp": 11415.1918068,
+            "level": 79,
+            "specialized": 0.216
+        },
+        "8": {
+            "ascension": 0,
+            "attack": 41.5866528,
+            "defense": 95.71842720000001,
+            "hp": 1608.2127072,
+            "level": 8,
+            "specialized": 0.0
+        },
+        "80": {
+            "ascension": 5,
+            "attack": 297.5407712,
+            "defense": 684.8586588000001,
+            "hp": 11506.5675288,
+            "level": 80,
+            "specialized": 0.216
+        },
+        "80+": {
+            "ascension": 6,
+            "attack": 313.5339712,
+            "defense": 721.6731588,
+            "hp": 12125.092028800002,
+            "level": 80,
+            "specialized": 0.288
+        },
+        "81": {
+            "ascension": 6,
+            "attack": 315.8968492,
+            "defense": 727.1117058,
+            "hp": 12216.4677508,
+            "level": 81,
+            "specialized": 0.288
+        },
+        "82": {
+            "ascension": 6,
+            "attack": 318.25972720000004,
+            "defense": 732.5502528000001,
+            "hp": 12307.8434728,
+            "level": 82,
+            "specialized": 0.288
+        },
+        "83": {
+            "ascension": 6,
+            "attack": 320.6226052,
+            "defense": 737.9887998,
+            "hp": 12399.2191948,
+            "level": 83,
+            "specialized": 0.288
+        },
+        "84": {
+            "ascension": 6,
+            "attack": 322.9854832,
+            "defense": 743.4273468,
+            "hp": 12490.594916799999,
+            "level": 84,
+            "specialized": 0.288
+        },
+        "85": {
+            "ascension": 6,
+            "attack": 325.3483612,
+            "defense": 748.8658938,
+            "hp": 12581.9706388,
+            "level": 85,
+            "specialized": 0.288
+        },
+        "86": {
+            "ascension": 6,
+            "attack": 327.73749340000006,
+            "defense": 754.3648691000001,
+            "hp": 12674.3616466,
+            "level": 86,
+            "specialized": 0.288
+        },
+        "87": {
+            "ascension": 6,
+            "attack": 330.10037140000003,
+            "defense": 759.8034161,
+            "hp": 12765.737368600001,
+            "level": 87,
+            "specialized": 0.288
+        },
+        "88": {
+            "ascension": 6,
+            "attack": 332.48950360000003,
+            "defense": 765.3023914,
+            "hp": 12858.1283764,
+            "level": 88,
+            "specialized": 0.288
+        },
+        "89": {
+            "ascension": 6,
+            "attack": 334.8786358,
+            "defense": 770.8013667,
+            "hp": 12950.519384199999,
+            "level": 89,
+            "specialized": 0.288
+        },
+        "9": {
+            "ascension": 0,
+            "attack": 43.7920056,
+            "defense": 100.79440439999999,
+            "hp": 1693.4967144,
+            "level": 9,
+            "specialized": 0.0
+        },
+        "90": {
+            "ascension": 6,
+            "attack": 337.2415138,
+            "defense": 776.2399137000001,
+            "hp": 13041.895106200001,
+            "level": 90,
+            "specialized": 0.288
+        },
+        "95": {
+            "ascension": 6,
+            "attack": 375.1788328,
+            "defense": 803.7952185,
+            "hp": 13504.865431,
+            "level": 95,
+            "specialized": 0.288
+        }
+    }
+}
