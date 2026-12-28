@@ -106,7 +106,9 @@ function validateMember(member: MemberSetup, data: GameData, at: string, errors:
   validateArtifacts(member.artifacts, at, errors);
 }
 
-function validateActions(setup: Setup, errors: string[]): void {
+/** Actions that are out of order or could not be done in game */
+export function validateActions(setup: Setup): string[] {
+  const errors: string[] = [];
   const isMember = (index: number) => isIntegerIn(index, 0, setup.team.length - 1);
   let activeMember = 0;
   let previousFrame = 0;
@@ -144,6 +146,7 @@ function validateActions(setup: Setup, errors: string[]): void {
       errors.push(`${at}: member ${action.member} is not on the field, swap first`);
     }
   });
+  return errors;
 }
 
 /** Problems that make a setup impossible to simulate, empty when it is valid */
@@ -165,6 +168,6 @@ export function validateSetup(setup: Setup, data: GameData): string[] {
   if (!Number.isInteger(setup.duration) || setup.duration <= 0) {
     errors.push('duration: must be a positive number of frames');
   }
-  validateActions(setup, errors);
+  errors.push(...validateActions(setup));
   return errors;
 }
