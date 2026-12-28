@@ -78,7 +78,7 @@ export const STELLAR_SWIRL_STAGE: Record<SwirlStage, { coefficient: number; elem
 /** Share of the indirect reaction damage by contributor rank, ranked by damage (highest first) */
 export const LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS: readonly number[] = [0.6, 0.3, 0.05, 0.05];
 
-/** Hits of one Moondrift Harmony, the damage of a Lunar-Crystallize reaction */
+/** Hits of one Moondrift Harmony, the damage of a Lunar-Crystallize reaction (as gcsim has it) */
 export const MOONDRIFT_HITS = 3;
 
 /** A single instance of damage cannot exceed this */
