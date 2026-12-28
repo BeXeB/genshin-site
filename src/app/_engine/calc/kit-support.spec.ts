@@ -65,7 +65,7 @@ describe('kit support in the engine', () => {
     expect(result.events.map((e) => e.activeEffects)).toEqual([[], ['buff']]);
   });
 
-  it('runs timers and reactions that a listener starts', () => {
+  it('runs timers and Harmonies that a listener starts', () => {
     const def: CharacterDef = {
       abilities: [{ id: 'skill', hits: [], effects: [] }],
       effects: [],
@@ -75,7 +75,7 @@ describe('kit support in the engine', () => {
           run: (_, context) => {
             context.later(30, (later) => {
               later.count('gravity', 2.5);
-              later.queueReaction('lunar-crystallize', [0], 5);
+              later.harmony([0]);
             });
           },
         },
@@ -83,26 +83,47 @@ describe('kit support in the engine', () => {
     };
     const { log, state } = runTimeline(setup([cast(0, 'skill')]), [def, none]);
 
-    expect(log.filter((e) => e.type === 'reaction').map((e) => e.frame)).toEqual([35]);
+    expect(log.filter((e) => e.type === 'harmony').map((e) => e.frame)).toEqual([30]);
     expect(state.members[0].counters['gravity']).toBe(2.5);
   });
 
-  it('adds the chance of extra hits to Lunar-Charged and Moondrift Harmony', () => {
-    const chance: CharacterDef = {
-      abilities: [],
+  it('deals a Moondrift Harmony as three hits, plus the chance of extra ones', () => {
+    const harmony: CharacterDef = {
+      abilities: [{ id: 'skill', hits: [], effects: [] }],
       effects: [effect('extra', { modifiers: [{ stat: 'extraHitChance', value: 0.33 }] })],
-      permanent: ['extra'],
+      listeners: [{ on: 'ability', run: (_, context) => context.harmony([0]) }],
     };
-    const damage = (def: CharacterDef, reaction: 'lunar-charged' | 'lunar-crystallize') =>
-      simulate(setup([{ frame: 0, type: 'reaction', reaction, contributors: [0] }]), data, [
-        def,
-        none,
-      ]).totalDamage;
+    const run = (def: CharacterDef) => simulate(setup([cast(0, 'skill')]), data, [def, none]);
+    const plain = run(harmony);
 
-    expect(damage(chance, 'lunar-charged')).toBeCloseTo(damage(none, 'lunar-charged') * 1.33, 6);
-    expect(damage(chance, 'lunar-crystallize')).toBeCloseTo(
-      damage(none, 'lunar-crystallize') * 1.33,
+    expect(plain.events.map((e) => [e.frame, e.label])).toEqual([
+      [23, 'lunar-crystallize'],
+      [35, 'lunar-crystallize'],
+      [47, 'lunar-crystallize'],
+    ]);
+    expect(run({ ...harmony, permanent: ['extra'] }).totalDamage).toBeCloseTo(
+      plain.totalDamage * 1.33,
       6
     );
+  });
+
+  it('gives Lunar-Charged the chance of extra hits too', () => {
+    const charged: CharacterDef = {
+      abilities: [
+        { id: 'hydro', hits: [hit({ element: 'hydro', gauge: 1 })], effects: [] },
+        { id: 'electro', hits: [hit({ element: 'electro', gauge: 1 })], effects: [] },
+      ],
+      effects: [effect('extra', { modifiers: [{ stat: 'extraHitChance', value: 0.33 }] })],
+      enables: ['lunar-charged'],
+    };
+    const run = (def: CharacterDef) =>
+      simulate(setup([cast(0, 'hydro'), cast(100, 'electro')]), data, [def, none]);
+    const lunarCharged = (def: CharacterDef) =>
+      run(def).events.find((e) => e.label === 'lunar-charged');
+    const plain = lunarCharged(charged);
+    const boosted = lunarCharged({ ...charged, permanent: ['extra'] });
+
+    expect(plain).toBeDefined();
+    expect(boosted!.damage[0].nonCrit).toBeCloseTo(plain!.damage[0].nonCrit * 1.33, 6);
   });
 });

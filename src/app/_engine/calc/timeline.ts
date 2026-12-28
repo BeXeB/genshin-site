@@ -1,7 +1,10 @@
 /**
- * Runs the action list: swaps, casts, effects, pending hits and listeners, in frame order. It does
- * no damage math, the damage layer plugs into the hooks.
+ * Runs the action list: swaps, casts, effects, pending hits and listeners, in frame order. Hits
+ * apply elements to the enemy, which causes the reactions. It does no damage math, the damage
+ * layer plugs into the hooks.
  */
+import { Icd } from './icd';
+import { REACTION_EFFECTS, ReactionHost, Reactions } from './reactions';
 import {
   AbilityAction,
   AbilityDef,
@@ -15,13 +18,16 @@ import {
   GameEvent,
   GameState,
   HitDef,
+  HitReaction,
+  IcdGroup,
   ListenerContext,
   Modifier,
   PassiveDef,
   PendingEvent,
   PendingHit,
+  PendingReaction,
   Reaction,
-  ReactionAction,
+  ReactionHit,
   Setup,
 } from './types';
 
@@ -40,10 +46,13 @@ export type LogEntry = { frame: Frame } & (
       reaction?: Reaction;
       /** Effects that change this hit */
       effects: string[];
+      /** Elements left on the enemy */
+      aura: string;
     }
   /** Swapped out before it landed */
   | { type: 'hitLost'; member: number; label: string }
   | { type: 'reaction'; reaction: Reaction; contributors: number[] }
+  | { type: 'harmony'; contributors: number[] }
   | ({ type: 'effectStart' } & AppliedEffect)
   | ({ type: 'effectRefresh' } & AppliedEffect)
   | { type: 'effectEnd'; effectId: string; source: number; reason: EndReason }
@@ -52,9 +61,9 @@ export type LogEntry = { frame: Frame } & (
 
 export type TimelineHooks = {
   /** A hit lands. `state` holds the effects active for it */
-  hit?(hit: PendingHit, state: Readonly<GameState>): void;
-  /** A reaction listed as an action */
-  reaction?(action: ReactionAction, state: Readonly<GameState>): void;
+  hit?(hit: PendingHit, reaction: HitReaction | undefined, state: Readonly<GameState>): void;
+  /** Reaction damage lands */
+  reaction?(hit: ReactionHit, state: Readonly<GameState>): void;
   /** An effect is applied, returns the values of its snapshot modifiers */
   snapshot?(
     effect: EffectDef,
@@ -126,28 +135,47 @@ export function combineDefs(character: CharacterDef, ...passives: PassiveDef[]):
   const all = [character, ...passives];
   return {
     abilities: character.abilities,
+    enables: character.enables,
     effects: all.flatMap((def) => def.effects),
     permanent: all.flatMap((def) => def.permanent ?? []),
     listeners: all.flatMap((def) => def.listeners ?? []),
   };
 }
 
+/** Adds the effects reactions put up, so any member can be their source */
+export function withReactionEffects(defs: CharacterDef[]): CharacterDef[] {
+  return defs.map((def) => ({
+    ...def,
+    effects: [
+      ...def.effects,
+      ...REACTION_EFFECTS.filter((effect) => !def.effects.some((e) => e.id === effect.id)),
+    ],
+  }));
+}
+
 class Timeline {
   private readonly state: GameState;
   private readonly log: LogEntry[] = [];
   private readonly warnings: string[] = [];
+  private readonly reactions: Reactions;
+  private readonly icd: Icd;
   private lastCast?: { def: AbilityDef; frame: Frame };
 
   constructor(
     private readonly defs: CharacterDef[],
-    private readonly hooks: TimelineHooks
+    private readonly hooks: TimelineHooks,
+    icdGroups: Record<string, IcdGroup>
   ) {
+    const enables = new Set<Reaction>(defs.flatMap((def) => def.enables ?? []));
+    this.reactions = new Reactions(this.reactionHost(), enables, defs.length);
+    this.icd = new Icd(icdGroups);
     this.state = {
       frame: 0,
       activeMember: 0,
       effects: [],
       pending: [],
       members: defs.map(() => ({ counters: {}, cooldowns: {} })),
+      aura: this.reactions.aura,
     };
   }
 
@@ -158,17 +186,15 @@ class Timeline {
       this.advance(action.frame);
       if (action.type === 'swap') {
         this.swap(action.member, index);
-      } else if (action.type === 'ability') {
-        this.cast(action, index);
       } else {
-        this.react(action);
+        this.cast(action, index);
       }
       // hits and effects without a delay happen before the next action
       this.advance(action.frame);
     });
     this.advance(setup.duration - 1);
 
-    const late = this.state.pending.filter((event) => 'hit' in event).length;
+    const late = this.state.pending.filter((event) => 'hit' in event || 'reaction' in event).length;
     if (late) {
       this.warnings.push(`Hits after the duration, not counted: ${late}`);
     }
@@ -187,7 +213,7 @@ class Timeline {
       if (frame > until) {
         break;
       }
-      this.state.frame = frame;
+      this.passTime(frame);
       // an effect is already gone on its end frame
       if (expiry <= next) {
         this.end(expiring!, 'expired');
@@ -195,7 +221,14 @@ class Timeline {
         this.process(this.state.pending.shift()!);
       }
     }
-    this.state.frame = until;
+    this.passTime(until);
+  }
+
+  private passTime(until: Frame): void {
+    while (this.state.frame < until) {
+      this.state.frame += 1;
+      this.reactions.tick();
+    }
   }
 
   /** Keeps the queue sorted by frame, events of the same frame in the order they were queued */
@@ -205,25 +238,37 @@ class Timeline {
   }
 
   private process(event: PendingEvent): void {
-    if (!('hit' in event)) {
-      if ('run' in event) {
-        event.run(this.context(event.member));
-      } else if ('reaction' in event) {
-        this.react(event.reaction);
-      } else {
-        this.apply(event.member, event.effectId);
-      }
-      return;
+    if ('run' in event) {
+      event.run(this.context(event.member));
+    } else if ('reaction' in event) {
+      this.reactionDamage(event);
+    } else if ('hit' in event) {
+      this.hit(event);
+    } else {
+      this.apply(event.member, event.effectId);
     }
-    const { member, hit, label, reaction } = event;
+  }
+
+  private hit(event: PendingHit): void {
+    const { member, hit, label } = event;
     const { frame } = this.state;
     if (hit.onFieldOnly && member !== this.state.activeMember) {
       this.log.push({ frame, type: 'hitLost', member, label });
       return;
     }
-    if (reaction) {
-      this.emit({ type: 'reaction', reaction, contributors: [member], element: hit.element });
-    }
+    const gauge = hit.gauge ?? 0;
+    const share =
+      gauge && hit.icd
+        ? this.icd.share('element', `${member}:${hit.icd.tag}`, hit.icd.group, frame)
+        : 1;
+    const outcome = this.reactions.apply({
+      element: hit.element,
+      gauge,
+      share,
+      member,
+      blunt: hit.blunt,
+    });
+    const reaction = hit.direct ? undefined : (outcome.amplify ?? outcome.catalyze);
     this.emit({ type: 'hit', member, hit, reaction });
 
     const info: HitInfo = {
@@ -233,17 +278,63 @@ class Timeline {
       tag: hit.tag,
     };
     const affecting = effectsOnHit(this.defs, this.state, member, info);
-    this.log.push({
+    const entry: LogEntry = {
       frame,
       type: 'hit',
       member,
       label,
       reaction,
       effects: affecting.map((effect) => effect.effectId),
-    });
-    this.hooks.hit?.(event, this.state);
+      aura: '',
+    };
+    this.log.push(entry);
+    this.hooks.hit?.(event, reaction, this.state);
     this.useCharges(affecting, member);
+    outcome.attach?.();
+    entry.aura = this.reactions.aura.describe();
     this.emit({ type: 'damage', member, hit, reaction });
+  }
+
+  private reactionDamage({ reaction: hit, options }: PendingReaction): void {
+    const { icd, apply, onLand } = options;
+    const { frame } = this.state;
+    const [member] = hit.contributors;
+    const key = `${member}:${icd?.tag}`;
+    const wiped = !!icd && !this.icd.share('damage', key, icd.group, frame);
+    const outcome = apply
+      ? this.reactions.apply({
+          ...apply,
+          share: icd ? this.icd.share('element', key, icd.group, frame) : 1,
+          member,
+        })
+      : {};
+    if (!wiped) {
+      this.emit({ type: 'reactionDamage', reaction: hit.reaction, contributors: hit.contributors });
+      this.hooks.reaction?.({ ...hit, chain: outcome.amplify ?? outcome.catalyze }, this.state);
+      onLand?.();
+    }
+    outcome.attach?.();
+  }
+
+  private reactionHost(): ReactionHost {
+    const currentFrame = () => this.state.frame;
+    return {
+      get frame() {
+        return currentFrame();
+      },
+      later: (delay, run) => this.queue({ frame: this.state.frame + delay, member: 0, run }),
+      trigger: (reaction, contributors, element) => {
+        this.log.push({ frame: this.state.frame, type: 'reaction', reaction, contributors });
+        this.emit({ type: 'reaction', reaction, contributors, element });
+      },
+      harmony: (contributors) => {
+        this.log.push({ frame: this.state.frame, type: 'harmony', contributors });
+        this.emit({ type: 'harmony', contributors });
+      },
+      damage: (reaction, delay, options = {}) =>
+        this.queue({ frame: this.state.frame + delay, reaction, options }),
+      applyEffect: (member, effectId, stacks) => this.apply(member, effectId, stacks),
+    };
   }
 
   private definition(source: number, effectId: string): EffectDef {
@@ -374,10 +465,7 @@ class Timeline {
       isActive: (effectId) => !!own(effectId),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
-      queueReaction: (reaction, contributors, delay) => {
-        const frame = this.state.frame + delay;
-        this.queue({ frame, reaction: { frame, type: 'reaction', reaction, contributors } });
-      },
+      harmony: (contributors) => this.reactions.harmony(contributors),
       // at least a frame later, so a repeating task cannot loop forever
       later: (delay, run) =>
         this.queue({ frame: this.state.frame + Math.max(delay, 1), member: owner, run }),
@@ -447,16 +535,13 @@ class Timeline {
   }
 
   private cast(action: AbilityAction, index: number): void {
-    const { member, ability, reactions } = action;
+    const { member, ability } = action;
     const versions = this.defs[member].abilities.filter((a) => a.id === ability);
     const def =
       versions.find((a) => a.requires && this.isActive(a.requires, member)) ??
       versions.find((a) => !a.requires);
     if (!def) {
       throw new Error(`actions[${index}]: member ${member} cannot use '${ability}' now`);
-    }
-    if (reactions && reactions.length > def.hits.length) {
-      throw new Error(`actions[${index}]: ${ability} only has ${def.hits.length} hits`);
     }
     const { frame } = this.state;
     this.checkTiming(ability, index);
@@ -472,17 +557,9 @@ class Timeline {
         member,
         hit,
         label: hitLabel(ability, i, def.hits),
-        reaction: reactions?.[i] ?? undefined,
       })
     );
     this.emit({ type: 'ability', member, ability });
-  }
-
-  private react(action: ReactionAction): void {
-    const { reaction, contributors, element } = action;
-    this.log.push({ frame: this.state.frame, type: 'reaction', reaction, contributors });
-    this.emit({ type: 'reaction', reaction, contributors, element });
-    this.hooks.reaction?.(action, this.state);
   }
 }
 
@@ -491,13 +568,14 @@ function hitLabel(name: string, index: number, hits: HitDef[]): string {
 }
 
 /**
- * `defs` has one entry per team member. Expects actions that passed `validateActions`; reactions
- * listed as actions do not use charges.
+ * `defs` has one entry per team member. Expects actions that passed `validateActions`; reaction
+ * damage does not use charges. `icdGroups` is needed for hits with an ICD.
  */
 export function runTimeline(
   setup: Setup,
   defs: CharacterDef[],
-  hooks: TimelineHooks = {}
+  hooks: TimelineHooks = {},
+  icdGroups: Record<string, IcdGroup> = {}
 ): TimelineResult {
-  return new Timeline(defs, hooks).run(setup);
+  return new Timeline(withReactionEffects(defs), hooks, icdGroups).run(setup);
 }

@@ -63,7 +63,7 @@ describe('hitDamage', () => {
 describe('reactionDamage', () => {
   it('ranks Lunar contributors by damage and weights them', () => {
     const shares = reactionDamage(
-      { frame: 0, type: 'reaction', reaction: 'lunar-charged', contributors: [0, 1] },
+      { reaction: 'lunar-charged', contributors: [0, 1] },
       [90, 90],
       resolve([[], stats({ reactionBonus: 1 })]),
       enemy

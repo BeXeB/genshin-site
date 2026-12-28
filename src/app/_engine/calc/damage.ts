@@ -6,7 +6,6 @@ import {
   INDIRECT_REACTION,
   LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS,
   MAX_DAMAGE_PER_INSTANCE,
-  MOONDRIFT_HITS,
   STELLAR_SWIRL_STAGE,
   TRANSFORMATIVE,
 } from './constants';
@@ -31,7 +30,7 @@ import {
   HitDef,
   HitReaction,
   Reaction,
-  ReactionAction,
+  ReactionHit,
   TransformativeReaction,
 } from './types';
 
@@ -162,7 +161,7 @@ export function hitDamage(
  */
 function transformativeDamage(
   reaction: TransformativeReaction,
-  action: ReactionAction,
+  action: ReactionHit,
   level: number,
   resolve: Resolve,
   enemy: Enemy
@@ -206,7 +205,7 @@ function transformativeDamage(
  */
 function rankedDamage(
   reaction: 'lunar-charged' | 'lunar-crystallize' | 'stellar-swirl',
-  action: ReactionAction,
+  action: ReactionHit,
   levels: number[],
   resolve: Resolve,
   enemy: Enemy
@@ -240,14 +239,13 @@ function rankedDamage(
     return { member, damage };
   });
 
-  // each hit has a chance of an extra one from any contributor; a Moondrift Harmony hits three times
+  // a chance of one extra hit from each contributor, summed
   const extraHitStats = resolve({ element, attackType: 'other', reaction });
   const extraHitChance = action.contributors.reduce(
     (total, member) => total + extraHitStats.stat(member, 'extraHitChance'),
     0
   );
-  const baseHits = reaction === 'lunar-crystallize' ? MOONDRIFT_HITS : 1;
-  const hits = reaction === 'stellar-swirl' ? 1 : baseHits * (1 + extraHitChance);
+  const hits = reaction === 'stellar-swirl' ? 1 : 1 + extraHitChance;
 
   return contributions
     .sort((a, b) => b.damage.expected - a.damage.expected)
@@ -265,32 +263,15 @@ function rankedDamage(
     });
 }
 
-/** The element of the damage a reaction action deals. Fixed for Overloaded, Burgeon and the like */
-export function reactionElement(action: ReactionAction): Element {
-  switch (action.reaction) {
-    case 'lunar-charged':
-    case 'lunar-crystallize':
-      return INDIRECT_REACTION[action.reaction].element;
-    case 'stellar-swirl':
-      return STELLAR_SWIRL_STAGE[action.stage!].element;
-    default:
-      return TRANSFORMATIVE[action.reaction as TransformativeReaction].element ?? action.element!;
-  }
-}
-
-/** Damage of a reaction listed as an action, empty for reactions that deal none */
+/** Damage of one instance of reaction damage */
 export function reactionDamage(
-  action: ReactionAction,
+  action: ReactionHit,
   levels: number[],
   resolve: Resolve,
   enemy: Enemy
 ): { member: number; damage: Damage }[] {
   const { reaction } = action;
   switch (reaction) {
-    case 'crystallize':
-    case 'frozen':
-    case 'quicken':
-      return [];
     case 'lunar-charged':
     case 'lunar-crystallize':
     case 'stellar-swirl':

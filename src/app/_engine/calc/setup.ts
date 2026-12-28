@@ -4,18 +4,7 @@ import { AETHER_ID, getAscensionRange, TRAVELER_ID } from '../../_models/calcula
 import { Character } from '../../_models/character';
 import { StatType } from '../../_models/enum';
 import { Weapon } from '../../_models/weapons';
-import {
-  ArtifactSetup,
-  Element,
-  CharacterAttackData,
-  IcdGroup,
-  MemberSetup,
-  ReactionAction,
-  Setup,
-} from './types';
-
-/** Elements an ordinary Swirl can spread */
-const SWIRL_ELEMENTS: Element[] = ['pyro', 'hydro', 'electro', 'cryo'];
+import { ArtifactSetup, CharacterAttackData, IcdGroup, MemberSetup, Setup } from './types';
 
 export type GameData = {
   /** By character id */
@@ -33,12 +22,6 @@ export type GameData = {
 };
 
 export const MAX_ARTIFACT_LEVEL: Record<number, number> = { 1: 4, 2: 4, 3: 12, 4: 16, 5: 20 };
-
-const RANKED_REACTIONS: ReactionAction['reaction'][] = [
-  'lunar-charged',
-  'lunar-crystallize',
-  'stellar-swirl',
-];
 
 function isIntegerIn(value: number, min: number, max: number): boolean {
   return Number.isInteger(value) && value >= min && value <= max;
@@ -141,22 +124,7 @@ export function validateActions(setup: Setup): string[] {
       previousFrame = action.frame;
     }
 
-    if (action.type === 'reaction') {
-      const { reaction, contributors } = action;
-      if (!contributors.length || !contributors.every(isMember)) {
-        errors.push(`${at}: contributors must be team members`);
-      } else if (new Set(contributors).size !== contributors.length) {
-        errors.push(`${at}: contributors must be different members`);
-      } else if (!RANKED_REACTIONS.includes(reaction) && contributors.length !== 1) {
-        errors.push(`${at}: ${reaction} has exactly one contributor`);
-      }
-      if (reaction === 'swirl' && !SWIRL_ELEMENTS.includes(action.element!)) {
-        errors.push(`${at}: swirl needs pyro, hydro, electro or cryo to spread`);
-      }
-      if (reaction === 'stellar-swirl' && !action.stage) {
-        errors.push(`${at}: stellar-swirl needs a stage`);
-      }
-    } else if (!isMember(action.member)) {
+    if (!isMember(action.member)) {
       errors.push(`${at}: there is no member ${action.member}`);
     } else if (action.type === 'swap') {
       activeMember = action.member;

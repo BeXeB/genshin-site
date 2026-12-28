@@ -5,6 +5,7 @@
 import { ArtifactProgressEntry } from '../../_models/calculator';
 import { Character } from '../../_models/character';
 import { Weapon } from '../../_models/weapons';
+import type { Aura } from './aura';
 
 export type Frame = number;
 export const FRAMES_PER_SECOND = 60;
@@ -178,26 +179,33 @@ export type AbilityAction = {
   type: 'ability';
   member: number;
   ability: string;
-  /** One per hit, in hit order */
-  reactions?: (HitReaction | null)[];
 };
 
-export type ReactionAction = {
-  frame: Frame;
-  type: 'reaction';
-  /** A `lunar-crystallize` action is one Moondrift Harmony, which hits three times */
-  reaction: StandaloneReaction | NonDamagingReaction;
+/** Reactions come from the auras, so they are not listed */
+export type Action = SwapAction | AbilityAction;
+
+// Reaction damage
+
+/** One instance of damage that a reaction deals on its own */
+export type ReactionHit = {
+  reaction: StandaloneReaction;
   /** Lunar and Stellar reactions rank several members, the others have one */
   contributors: number[];
-  /** The element a swirl spreads or a crystallize absorbs */
+  /** The element a swirl spreads */
   element?: Element;
   /** Stellar Swirl only */
   stage?: SwirlStage;
-  /** Swirl and burning can chain into these, Stellar Swirl into melt */
+  /** Burning can trigger these with its own Pyro, Stellar Swirl melt with its Cryo */
   chain?: HitReaction;
 };
 
-export type Action = SwapAction | AbilityAction | ReactionAction;
+/** How reaction damage hits: its ICD and the element it applies itself */
+export type ReactionDamageOptions = {
+  icd?: { tag: string; group: string };
+  apply?: { element: Element; gauge: number };
+  /** Runs when the damage lands and is not wiped out by the ICD */
+  onLand?: () => void;
+};
 
 // Definitions
 
@@ -209,7 +217,11 @@ export type PassiveDef = {
   listeners?: Listener[];
 };
 
-export type CharacterDef = PassiveDef & { abilities: AbilityDef[] };
+export type CharacterDef = PassiveDef & {
+  abilities: AbilityDef[];
+  /** Lunar and Stellar reactions this character turns the normal ones into */
+  enables?: (LunarReaction | StellarReaction)[];
+};
 
 // Kits: the hand-written code that turns a build into definitions
 
@@ -258,6 +270,10 @@ export type GameEvent =
   /** After the damage is calculated, so effects applied now miss this hit */
   | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction }
   | { type: 'reaction'; reaction: Reaction; contributors: number[]; element?: Element }
+  /** Three Lunar-Crystallize hits are on their way */
+  | { type: 'harmony'; contributors: number[] }
+  /** Before reaction damage is calculated */
+  | { type: 'reactionDamage'; reaction: StandaloneReaction; contributors: number[] }
   | { type: 'ability'; member: number; ability: string }
   | { type: 'swap'; from: number; to: number }
   /** A hit of `member` used a charge of an effect that `source` provides */
@@ -280,8 +296,8 @@ export type ListenerContext = {
   extend(effectId: string, duration: Frame): void;
   isActive(effectId: string): boolean;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
-  /** A reaction the kit causes by itself, as if it was listed as an action */
-  queueReaction(reaction: ReactionAction['reaction'], contributors: number[], delay: Frame): void;
+  /** A Moondrift Harmony the kit causes by itself */
+  harmony(contributors: number[]): void;
   /** Runs `run` after `delay` frames */
   later(delay: Frame, run: (context: ListenerContext) => void): void;
   /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */
@@ -378,6 +394,8 @@ export type GameState = {
   pending: PendingEvent[];
   /** By member */
   members: MemberState[];
+  /** The elements on the enemy */
+  aura: Aura;
 };
 
 /** What the listeners of a member remember, by a key they choose */
@@ -405,15 +423,17 @@ export type PendingHit = {
   member: number;
   hit: HitDef;
   label: string;
-  reaction?: HitReaction;
   /** Set for the hits of an effect */
   effectId?: string;
 };
 
 export type PendingEffect = { frame: Frame; member: number; effectId: string };
 
-/** A reaction caused by a kit */
-export type PendingReaction = { frame: Frame; reaction: ReactionAction };
+export type PendingReaction = {
+  frame: Frame;
+  reaction: ReactionHit;
+  options: ReactionDamageOptions;
+};
 
 export type PendingCallback = {
   frame: Frame;
@@ -428,6 +448,8 @@ export type PendingEvent = PendingHit | PendingEffect | PendingReaction | Pendin
 export type DamageEvent = {
   frame: Frame;
   label: string;
+  /** The amplifying or catalyze reaction of the hit */
+  reaction?: HitReaction;
   /**
    * Several members share some reactions. `nonCrit` and `crit` are the two numbers the game can
    * show, `expected` averages them by CRIT Rate
