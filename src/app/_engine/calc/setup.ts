@@ -2,6 +2,7 @@
 import { MAIN_STATS_BY_SLOT, SUBSTAT_STATS } from '../../_models/artifacts';
 import { getAscensionRange } from '../../_models/calculator';
 import { Character } from '../../_models/character';
+import { StatType } from '../../_models/enum';
 import { Weapon } from '../../_models/weapons';
 import { ArtifactSetup, MemberSetup, ReactionAction, Setup } from './types';
 
@@ -10,6 +11,8 @@ export type GameData = {
   characters: Record<number, Character>;
   /** By weapon id */
   weapons: Record<number, Weapon>;
+  /** `assets/json/artifact-main-stats.json`: values by rarity and stat, indexed by level */
+  artifactMainStats: Record<number, Partial<Record<StatType, number[]>>>;
 };
 
 const MAX_ARTIFACT_LEVEL: Record<number, number> = { 1: 4, 2: 4, 3: 12, 4: 16, 5: 20 };

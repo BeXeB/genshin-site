@@ -1,7 +1,10 @@
 /** Real game data and a small valid setup for the calculator specs */
+import mainStats from '../../../assets/json/artifact-main-stats.json';
 import columbina from '../../../assets/json/characters/columbina.json';
 import illuga from '../../../assets/json/characters/illuga.json';
+import linnea from '../../../assets/json/characters/linnea.json';
 import dragonsBane from '../../../assets/json/weapons/dragonsbane.json';
+import favoniusWarbow from '../../../assets/json/weapons/favoniuswarbow.json';
 import prototypeAmber from '../../../assets/json/weapons/prototypeamber.json';
 import { Character } from '../../_models/character';
 import { ArtifactType, StatType } from '../../_models/enum';
@@ -11,19 +14,24 @@ import { MemberSetup, Setup } from './types';
 
 export const ILLUGA = 10000127;
 export const COLUMBINA = 10000125;
+export const LINNEA = 10000130;
 export const DRAGONS_BANE = 13401;
 export const PROTOTYPE_AMBER = 14406;
+export const FAVONIUS_WARBOW = 15401;
 
 export function testData(): GameData {
   return {
     characters: {
       [ILLUGA]: illuga as unknown as Character,
       [COLUMBINA]: columbina as unknown as Character,
+      [LINNEA]: linnea as unknown as Character,
     },
     weapons: {
       [DRAGONS_BANE]: dragonsBane as unknown as Weapon,
       [PROTOTYPE_AMBER]: prototypeAmber as unknown as Weapon,
+      [FAVONIUS_WARBOW]: favoniusWarbow as unknown as Weapon,
     },
+    artifactMainStats: mainStats as GameData['artifactMainStats'],
   };
 }
 
