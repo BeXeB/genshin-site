@@ -349,6 +349,7 @@ export type PendingHit = {
   frame: Frame;
   member: number;
   hit: HitDef;
+  label: string;
   reaction?: HitReaction;
   /** Set for the hits of an effect */
   effectId?: string;
