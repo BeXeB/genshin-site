@@ -3,7 +3,8 @@
 ## gcsim
 
 The character, weapon and artifact set kits in `src/app/_kits/` take frame data
-(hitmarks and cancel frames) and in-game behaviour from [gcsim](https://github.com/genshinsim/gcsim).
+(hitmarks and cancel frames) and in-game behaviour from [gcsim](https://github.com/genshinsim/gcsim),
+including the Favonius proc rules from its `internal/weapons/common/favonius.go`.
 The aura, ICD and reaction rules in `aura.ts`, `icd.ts` and `reactions.ts` in
 `src/app/_engine/calc/combat/` are ported from its `pkg/reactable`, `pkg/target/icd.go` and
 `internal/template/dendrocore`, and the particle rules in `timeline.ts` from

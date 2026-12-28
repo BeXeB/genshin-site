@@ -199,6 +199,35 @@ function transformativeDamage(
 }
 
 /**
+ * The chance that the highest of the contributions, each rolling its own CRIT, is a CRIT. The
+ * reaction damage counts as a CRIT then
+ */
+function topCritRate(contributions: { damage: Damage; critRate: number }[]): number {
+  let total = 0;
+  for (let crits = 0; crits < 1 << contributions.length; crits++) {
+    let probability = 1;
+    let top = { damage: 0, crit: false };
+    contributions.forEach(({ damage, critRate }, i) => {
+      const crit = !!(crits & (1 << i));
+      const rate = Math.min(Math.max(critRate, 0), 1);
+      probability *= crit ? rate : 1 - rate;
+      const dealt = crit ? damage.crit : damage.nonCrit;
+      if (dealt > top.damage) {
+        top = { damage: dealt, crit };
+      }
+    });
+    total += top.crit ? probability : 0;
+  }
+  return total;
+}
+
+/** The damage of every member in it, and the chance the reaction damage is a CRIT */
+export type ReactionDamage = {
+  shares: { member: number; damage: Damage }[];
+  critRate: number;
+};
+
+/**
  * Lunar-Charged, Lunar-Crystallize and Stellar Swirl: every contributor is calculated with their
  * own stats, ranked by damage and weighted 60% / 30% / 5% / 5%. A Stellar Swirl chaining into
  * melt uses the best amplifying multiplier among them.
@@ -209,7 +238,7 @@ function rankedDamage(
   levels: number[],
   resolve: Resolve,
   enemy: Enemy
-): { member: number; damage: Damage }[] {
+): ReactionDamage {
   const { coefficient, element } =
     reaction === 'stellar-swirl' ? STELLAR_SWIRL_STAGE[action.stage!] : INDIRECT_REACTION[reaction];
   const { chain } = action;
@@ -220,6 +249,7 @@ function rankedDamage(
   let amplify = 1;
   const contributions = action.contributors.map((member) => {
     const stats = resolve({ element, attackType: 'other', reaction });
+    const critRate = stats.stat(member, 'cr');
     const damage = withCrit(
       lunarStellarDamage(
         coefficient * reactionLevelBase(levels[member]),
@@ -229,14 +259,14 @@ function rankedDamage(
         stats.stat(member, 'reactionAdditive'),
         stats.stat(member, 'elevation')
       ) * resMultiplier(enemy, stats, element),
-      stats.stat(member, 'cr'),
+      critRate,
       stats.stat(member, 'cd')
     );
     if (isAmplifying(chain)) {
       const chainStats = resolve({ element, attackType: 'other', reaction: chain });
       amplify = Math.max(amplify, amplifyingMultiplier(chainStats, member, chain, element));
     }
-    return { member, damage };
+    return { member, damage, critRate };
   });
 
   // a chance of one extra hit from each contributor, summed
@@ -247,7 +277,8 @@ function rankedDamage(
   );
   const hits = reaction === 'stellar-swirl' ? 1 : 1 + extraHitChance;
 
-  return contributions
+  const critRate = topCritRate(contributions);
+  const shares = contributions
     .sort((a, b) => b.damage.expected - a.damage.expected)
     .slice(0, LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS.length)
     .map(({ member, damage }, rank) => {
@@ -261,6 +292,7 @@ function rankedDamage(
         },
       };
     });
+  return { shares, critRate };
 }
 
 /** Damage of one instance of reaction damage */
@@ -269,7 +301,7 @@ export function reactionDamage(
   levels: number[],
   resolve: Resolve,
   enemy: Enemy
-): { member: number; damage: Damage }[] {
+): ReactionDamage {
   const { reaction } = action;
   switch (reaction) {
     case 'lunar-charged':
@@ -279,7 +311,12 @@ export function reactionDamage(
     default: {
       const [member] = action.contributors;
       const damage = transformativeDamage(reaction, action, levels[member], resolve, enemy);
-      return [{ member, damage }];
+      const stats = resolve({
+        element: TRANSFORMATIVE[reaction].element ?? action.element!,
+        attackType: 'other',
+        reaction,
+      });
+      return { shares: [{ member, damage }], critRate: stats.stat(member, 'reactionCr') };
     }
   }
 }

@@ -111,9 +111,10 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
           damage: [toEventDamage(member, damage)],
           activeEffects: boosting(state, [member], info),
         });
+        return damage.expected > 0 ? resolver(state)(info).stat(member, 'cr') : 0;
       },
       reaction: (hit, state) => {
-        const shares = reactionDamage(hit, levels, resolver(state), setup.enemy);
+        const { shares, critRate } = reactionDamage(hit, levels, resolver(state), setup.enemy);
         const info: HitInfo = {
           element: reactionElement(hit),
           attackType: 'other',
@@ -126,6 +127,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
           damage: shares.map(({ member, damage }) => toEventDamage(member, damage)),
           activeEffects: boosting(state, hit.contributors, info),
         });
+        return critRate;
       },
     },
     data.icdGroups

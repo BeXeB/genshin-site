@@ -87,10 +87,11 @@ describe('energy', () => {
     };
     const empty = run([{ ...linnea, energy: 0 }]);
 
-    // 3 neutral particles give 6, times the bow's 161.3% ER, and a bow hit averages a bit under
-    // 0.2 flat energy
-    expect(empty.received).toBeGreaterThan(6 * 1.613);
-    expect(empty.received).toBeLessThan(6 * 1.613 + 0.2);
+    // 3 neutral particles give 6, times the bow's 161.3% ER, on 60% of the CRITs (24.2% CRIT
+    // Rate), and a bow hit averages a bit under 0.2 flat energy
+    const favonius = 6 * 1.613 * 0.6 * 0.242;
+    expect(empty.received).toBeGreaterThan(favonius);
+    expect(empty.received).toBeLessThan(favonius + 0.2);
     expect(run([linnea]).start).toBe(60);
   });
 });

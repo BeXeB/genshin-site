@@ -62,7 +62,7 @@ describe('hitDamage', () => {
 
 describe('reactionDamage', () => {
   it('ranks Lunar contributors by damage and weights them', () => {
-    const shares = reactionDamage(
+    const { shares } = reactionDamage(
       { reaction: 'lunar-charged', contributors: [0, 1] },
       [90, 90],
       resolve([[], stats({ reactionBonus: 1 })]),
@@ -73,6 +73,18 @@ describe('reactionDamage', () => {
     expect(shares.map((s) => s.member)).toEqual([1, 0]);
     expect(shares[0].damage.nonCrit).toBeCloseTo(base * 2 * 0.6, 4);
     expect(shares[1].damage.nonCrit).toBeCloseTo(base * 0.3, 4);
+  });
+
+  it('counts as a CRIT when the highest contribution does', () => {
+    // as multiples of the base: 2 or 3 on a CRIT, and 1 or 2.5 on a CRIT
+    const { critRate } = reactionDamage(
+      { reaction: 'lunar-charged', contributors: [0, 1] },
+      [90, 90],
+      resolve([stats({ reactionBonus: 1, cr: 0.2, cd: 0.5 }), stats({ cr: 0.7, cd: 1.5 })]),
+      enemy
+    );
+
+    expect(critRate).toBeCloseTo(0.2 + 0.8 * 0.7, 6);
   });
 });
 

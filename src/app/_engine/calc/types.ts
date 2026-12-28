@@ -193,6 +193,8 @@ export type ReactionHit = {
   reaction: StandaloneReaction;
   /** Lunar and Stellar reactions rank several members, the others have one */
   contributors: number[];
+  /** The member whose hit it counts as, the first contributor without it */
+  owner?: number;
   /** The element a swirl spreads */
   element?: Element;
   /** Stellar Swirl only */
@@ -274,13 +276,18 @@ export type KitRegistry = {
 export type GameEvent =
   /** Before the damage is calculated, so effects applied now count for this hit */
   | { type: 'hit'; member: number; hit: HitDef; reaction?: HitReaction }
-  /** After the damage is calculated, so effects applied now miss this hit */
-  | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction }
+  /**
+   * After the damage is calculated, so effects applied now miss this hit. `critRate` is the
+   * chance the hit was a CRIT, 0 when it dealt no damage
+   */
+  | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction; critRate: number }
   | { type: 'reaction'; reaction: Reaction; contributors: number[]; element?: Element }
   /** Three Lunar-Crystallize hits are on their way */
   | { type: 'harmony'; contributors: number[] }
   /** Before reaction damage is calculated */
   | { type: 'reactionDamage'; reaction: StandaloneReaction; contributors: number[] }
+  /** After reaction damage is calculated. It is one hit of its owner, `member` */
+  | { type: 'reactionDamaged'; member: number; reaction: StandaloneReaction; critRate: number }
   | { type: 'ability'; member: number; ability: string }
   | { type: 'swap'; from: number; to: number }
   /** A hit of `member` used a charge of an effect that `source` provides */
@@ -316,12 +323,17 @@ export type ListenerContext = {
   resetCount(key: string): void;
   /** True when the cooldown of the owner is ready, which also starts it */
   offCooldown(key: string, duration: Frame): boolean;
+  /**
+   * A cooldown that only starts when a `chance` of it succeeds. Returns the probability that it
+   * triggers now, so multiply what it grants by that
+   */
+  chanceCooldown(key: string, duration: Frame, chance: number): number;
   warn(message: string): void;
 };
 
 /**
  * Code that runs when something happens. Nothing is random: chance and crit conditions count as
- * met whenever the cooldown is ready.
+ * met whenever the cooldown is ready, unless the listener weighs them with `chanceCooldown`.
  */
 export type Listener = {
   [Type in GameEvent['type']]: {
@@ -416,6 +428,8 @@ export type MemberState = {
   counters: Record<string, number>;
   /** Frame each cooldown is ready again */
   cooldowns: Record<string, Frame>;
+  /** By key, the probability of each started cooldown still running */
+  chanceCooldowns: Record<string, { until: Frame; mass: number }[]>;
   energy: number;
   /** All energy received, including what did not fit */
   received: number;

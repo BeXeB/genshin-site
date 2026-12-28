@@ -66,10 +66,16 @@ export type LogEntry = { frame: Frame } & (
 );
 
 export type TimelineHooks = {
-  /** A hit lands. `state` holds the effects active for it */
-  hit?(hit: PendingHit, reaction: HitReaction | undefined, state: Readonly<GameState>): void;
-  /** Reaction damage lands */
-  reaction?(hit: ReactionHit, state: Readonly<GameState>): void;
+  /**
+   * A hit lands. `state` holds the effects active for it. Returns its CRIT chance, 1 without it
+   */
+  hit?(
+    hit: PendingHit,
+    reaction: HitReaction | undefined,
+    state: Readonly<GameState>
+  ): number | void;
+  /** Reaction damage lands. Returns its CRIT chance, 0 without it */
+  reaction?(hit: ReactionHit, state: Readonly<GameState>): number | void;
   /** An effect is applied, returns the values of its snapshot modifiers */
   snapshot?(
     effect: EffectDef,
@@ -193,7 +199,13 @@ class Timeline {
       activeMember: 0,
       effects: [],
       pending: [],
-      members: defs.map(() => ({ counters: {}, cooldowns: {}, energy: 0, received: 0 })),
+      members: defs.map(() => ({
+        counters: {},
+        cooldowns: {},
+        chanceCooldowns: {},
+        energy: 0,
+        received: 0,
+      })),
       aura: this.reactions.aura,
     };
   }
@@ -312,11 +324,11 @@ class Timeline {
       aura: '',
     };
     this.log.push(entry);
-    this.hooks.hit?.(event, reaction, this.state);
+    const critRate = this.hooks.hit?.(event, reaction, this.state) ?? 1;
     this.useCharges(affecting, member);
     outcome.attach?.();
     entry.aura = this.reactions.aura.describe();
-    this.emit({ type: 'damage', member, hit, reaction });
+    this.emit({ type: 'damage', member, hit, reaction, critRate });
   }
 
   private reactionDamage({ reaction: hit, options }: PendingReaction): void {
@@ -334,7 +346,14 @@ class Timeline {
       : {};
     if (!wiped) {
       this.emit({ type: 'reactionDamage', reaction: hit.reaction, contributors: hit.contributors });
-      this.hooks.reaction?.({ ...hit, chain: outcome.amplify ?? outcome.catalyze }, this.state);
+      const chain = outcome.amplify ?? outcome.catalyze;
+      const critRate = this.hooks.reaction?.({ ...hit, chain }, this.state) ?? 0;
+      this.emit({
+        type: 'reactionDamaged',
+        member: hit.owner ?? member,
+        reaction: hit.reaction,
+        critRate,
+      });
       onLand?.();
     }
     outcome.attach?.();
@@ -489,7 +508,7 @@ class Timeline {
       isActive: (effectId) => !!own(effectId),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
-      harmony: (contributors) => this.reactions.harmony(contributors),
+      harmony: (contributors) => this.reactions.harmony(contributors, owner),
       particles: (count, element, delay = PARTICLE_DELAY) =>
         this.queue({
           frame: this.state.frame + delay,
@@ -508,6 +527,19 @@ class Timeline {
         }
         memory.cooldowns[key] = this.state.frame + duration;
         return true;
+      },
+      chanceCooldown: (key, duration, chance) => {
+        const { frame } = this.state;
+        const running = (memory.chanceCooldowns[key] ?? []).filter((c) => c.until > frame);
+        const ready = 1 - running.reduce((sum, c) => sum + c.mass, 0);
+        let proc = Math.max(ready, 0) * Math.min(Math.max(chance, 0), 1);
+        // float leftovers of a certain trigger
+        proc = proc < 1e-9 ? 0 : proc;
+        if (proc) {
+          running.push({ until: frame + duration, mass: proc });
+        }
+        memory.chanceCooldowns[key] = running;
+        return proc;
       },
       warn: (message) => this.warnings.push(`frame ${this.state.frame}: ${message}`),
     };
