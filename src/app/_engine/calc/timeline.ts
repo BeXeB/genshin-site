@@ -78,6 +78,8 @@ export type TimelineHooks = {
   ): (number | undefined)[] | undefined;
   /** The member's Energy Recharge, 1 is 100% */
   recharge?(member: number, state: Readonly<GameState>): number;
+  /** A frame has passed, before anything happens on the new one */
+  frame?(state: Readonly<GameState>): void;
 };
 
 /** Frames until particles reach the team, as gcsim has it */
@@ -249,6 +251,7 @@ class Timeline {
     while (this.state.frame < until) {
       this.state.frame += 1;
       this.reactions.tick();
+      this.hooks.frame?.(this.state);
     }
   }
 
