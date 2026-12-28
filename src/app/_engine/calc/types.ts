@@ -258,8 +258,11 @@ export type WeaponKit = (input: KitInput & { data: Weapon; refinement: number })
 export type SetKit = (input: KitInput & { pieces: number }) => PassiveDef;
 
 export type KitRegistry = {
-  /** By character id */
-  characters: Record<number, { kit: CharacterKit; moonsign?: boolean; hexerei?: boolean }>;
+  /** By character id. `constellations` is the highest one the kit models, 6 by default */
+  characters: Record<
+    number,
+    { kit: CharacterKit; moonsign?: boolean; hexerei?: boolean; constellations?: number }
+  >;
   /** By weapon id */
   weapons: Record<number, WeaponKit>;
   /** By artifact set id */

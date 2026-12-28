@@ -102,6 +102,10 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
     if (!entry) {
       throw new Error(`There is no kit for ${name}`);
     }
+    const modelled = entry.constellations ?? 6;
+    if (member.constellation > modelled) {
+      warnings.push(`${name}: constellations above C${modelled} are not modelled`);
+    }
     const input = { party, toggles: member.toggles ?? {} };
 
     const passives: PassiveDef[] = [normalAttackEnergy(character.profile.weaponType)];
