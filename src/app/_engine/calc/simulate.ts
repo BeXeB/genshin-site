@@ -74,6 +74,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
         element: hit.element,
         attackType: hit.attackType,
         reaction: hit.direct ?? reaction,
+        tag: hit.tag,
       };
       events.push({
         frame: state.frame,
@@ -88,7 +89,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
         return;
       }
       const info: HitInfo = {
-        element: action.element ?? 'physical',
+        element: action.element ?? (action.reaction === 'lunar-crystallize' ? 'geo' : 'physical'),
         attackType: 'other',
         reaction: action.reaction,
       };

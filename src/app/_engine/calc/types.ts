@@ -77,6 +77,8 @@ export type HitStat =
   | 'reactionAdditive'
   /** Lunar and Stellar only: (1 + sum) factor outside the EM bracket */
   | 'baseDmgBonus'
+  /** Chance of one extra hit per hit of a Moondrift Harmony */
+  | 'extraHitChance'
   /** Final (1 + sum) factor of direct, amplifying, catalyze, Lunar and Stellar damage */
   | 'elevation'
   /** Transformative reactions only crit through these */
@@ -150,6 +152,7 @@ export type AbilityAction = {
 export type ReactionAction = {
   frame: Frame;
   type: 'reaction';
+  /** A `lunar-crystallize` action is one Moondrift Harmony, which hits three times */
   reaction: StandaloneReaction | NonDamagingReaction;
   /** Lunar and Stellar reactions rank several members, the others have one */
   contributors: number[];
@@ -232,16 +235,27 @@ export type ListenerContext = {
   /** Member whose passive, weapon or set is listening */
   owner: number;
   state: Readonly<GameState>;
-  /** Applies one of the effects defined next to the listener */
-  apply(effectId: string): void;
+  /**
+   * Applies one of the effects defined next to the listener. With `stacks` the effect gets
+   * exactly that many, fractions included
+   */
+  apply(effectId: string, stacks?: number): void;
   /** Ends an effect of the owner, along with its hits that have not landed */
   remove(effectId: string): void;
+  /** Makes an active effect of the owner last longer */
+  extend(effectId: string, duration: Frame): void;
+  isActive(effectId: string): boolean;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
-  /** Adds one to a counter of the owner and returns the new total */
-  count(key: string): number;
+  /** A reaction the kit causes by itself, as if it was listed as an action */
+  queueReaction(reaction: ReactionAction['reaction'], contributors: number[], delay: Frame): void;
+  /** Runs `run` after `delay` frames */
+  later(delay: Frame, run: (context: ListenerContext) => void): void;
+  /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */
+  count(key: string, amount?: number): number;
   resetCount(key: string): void;
   /** True when the cooldown of the owner is ready, which also starts it */
   offCooldown(key: string, duration: Frame): boolean;
+  warn(message: string): void;
 };
 
 /**
@@ -277,13 +291,15 @@ export type HitDef = {
   direct?: LunarStellarReaction;
   /** Lost if the member is swapped out before it lands */
   onFieldOnly?: boolean;
+  /** Names a particular hit, so modifiers and listeners can pick it out */
+  tag?: string;
   /** Elemental gauge units, for the aura layer */
   gauge?: number;
   /** For the aura layer */
   icd?: { tag: string; group: string };
 };
 
-export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'enemy';
+export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
 
 export type EffectDef = {
   /** The same id is the same effect, so it refreshes instead of doubling */
@@ -310,7 +326,12 @@ export type Modifier = {
   /** The value is fixed when the effect is applied */
   snapshot?: boolean;
   /** Restricts the modifier to some hits, every given field has to match */
-  only?: { elements?: Element[]; attackTypes?: AttackType[]; reactions?: Reaction[] };
+  only?: {
+    elements?: Element[];
+    attackTypes?: AttackType[];
+    reactions?: Reaction[];
+    tags?: string[];
+  };
 };
 
 // State
@@ -357,7 +378,16 @@ export type PendingHit = {
 
 export type PendingEffect = { frame: Frame; member: number; effectId: string };
 
-export type PendingEvent = PendingHit | PendingEffect;
+/** A reaction caused by a kit */
+export type PendingReaction = { frame: Frame; reaction: ReactionAction };
+
+export type PendingCallback = {
+  frame: Frame;
+  member: number;
+  run: (context: ListenerContext) => void;
+};
+
+export type PendingEvent = PendingHit | PendingEffect | PendingReaction | PendingCallback;
 
 // Output
 

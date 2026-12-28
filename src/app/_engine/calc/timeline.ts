@@ -66,7 +66,12 @@ export type TimelineHooks = {
 export type TimelineResult = { log: LogEntry[]; warnings: string[]; state: GameState };
 
 /** The parts of a hit that modifiers can filter on */
-export type HitInfo = { element: Element; attackType: AttackType; reaction?: Reaction };
+export type HitInfo = {
+  element: Element;
+  attackType: AttackType;
+  reaction?: Reaction;
+  tag?: string;
+};
 
 /** Whether an effect of `source` counts for `member`. Enemy debuffs count for everyone's hits */
 export function appliesTo(
@@ -82,6 +87,8 @@ export function appliesTo(
       return source !== member;
     case 'onField':
       return activeMember === member;
+    case 'offField':
+      return source === member && activeMember !== member;
     case 'team':
     case 'enemy':
       return true;
@@ -93,7 +100,8 @@ export function matchesHit(only: Modifier['only'], hit: HitInfo): boolean {
     !only ||
     ((!only.elements || only.elements.includes(hit.element)) &&
       (!only.attackTypes || only.attackTypes.includes(hit.attackType)) &&
-      (!only.reactions || (!!hit.reaction && only.reactions.includes(hit.reaction))))
+      (!only.reactions || (!!hit.reaction && only.reactions.includes(hit.reaction))) &&
+      (!only.tags || (!!hit.tag && only.tags.includes(hit.tag))))
   );
 }
 
@@ -198,7 +206,13 @@ class Timeline {
 
   private process(event: PendingEvent): void {
     if (!('hit' in event)) {
-      this.apply(event.member, event.effectId);
+      if ('run' in event) {
+        event.run(this.context(event.member));
+      } else if ('reaction' in event) {
+        this.react(event.reaction);
+      } else {
+        this.apply(event.member, event.effectId);
+      }
       return;
     }
     const { member, hit, label, reaction } = event;
@@ -216,6 +230,7 @@ class Timeline {
       element: hit.element,
       attackType: hit.attackType,
       reaction: hit.direct ?? reaction,
+      tag: hit.tag,
     };
     const affecting = effectsOnHit(this.defs, this.state, member, info);
     this.log.push({
@@ -252,21 +267,29 @@ class Timeline {
     );
   }
 
-  private apply(source: number, effectId: string): void {
+  private apply(source: number, effectId: string, stacks?: number): void {
     const def = this.definition(source, effectId);
     const { frame } = this.state;
     const end = def.duration === undefined ? Infinity : frame + def.duration;
     // every member has their own copy of a self effect, the others are shared by id
+    const personal = def.appliesTo === 'self' || def.appliesTo === 'offField';
     let effect = this.state.effects.find(
-      (e) => e.effectId === effectId && (def.appliesTo !== 'self' || e.source === source)
+      (e) => e.effectId === effectId && (!personal || e.source === source)
     );
     const refresh = !!effect;
     if (effect) {
       this.dropHits(effect);
-      effect.stacks = Math.min(effect.stacks + 1, def.maxStacks ?? 1);
+      effect.stacks = stacks ?? Math.min(effect.stacks + 1, def.maxStacks ?? 1);
       Object.assign(effect, { source, end, chargesLeft: def.charges });
     } else {
-      effect = { effectId, source, start: frame, end, stacks: 1, chargesLeft: def.charges };
+      effect = {
+        effectId,
+        source,
+        start: frame,
+        end,
+        stacks: stacks ?? 1,
+        chargesLeft: def.charges,
+      };
       this.state.effects.push(effect);
     }
     effect.snapshot = this.hooks.snapshot?.(def, source, this.state);
@@ -321,21 +344,35 @@ class Timeline {
 
   private context(owner: number): ListenerContext {
     const memory = this.state.members[owner];
+    const own = (effectId: string) =>
+      this.state.effects.find((e) => e.effectId === effectId && e.source === owner);
     return {
       owner,
       state: this.state,
-      apply: (effectId) => this.apply(owner, effectId),
+      apply: (effectId, stacks) => this.apply(owner, effectId, stacks),
       remove: (effectId) => {
-        const effect = this.state.effects.find(
-          (e) => e.effectId === effectId && e.source === owner
-        );
+        const effect = own(effectId);
         if (effect) {
           this.end(effect, 'removed');
         }
       },
+      extend: (effectId, duration) => {
+        const effect = own(effectId);
+        if (effect) {
+          effect.end += duration;
+        }
+      },
+      isActive: (effectId) => !!own(effectId),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
-      count: (key) => (memory.counters[key] = (memory.counters[key] ?? 0) + 1),
+      queueReaction: (reaction, contributors, delay) => {
+        const frame = this.state.frame + delay;
+        this.queue({ frame, reaction: { frame, type: 'reaction', reaction, contributors } });
+      },
+      // at least a frame later, so a repeating task cannot loop forever
+      later: (delay, run) =>
+        this.queue({ frame: this.state.frame + Math.max(delay, 1), member: owner, run }),
+      count: (key, amount = 1) => (memory.counters[key] = (memory.counters[key] ?? 0) + amount),
       resetCount: (key) => (memory.counters[key] = 0),
       offCooldown: (key, duration) => {
         if ((memory.cooldowns[key] ?? 0) > this.state.frame) {
@@ -344,6 +381,7 @@ class Timeline {
         memory.cooldowns[key] = this.state.frame + duration;
         return true;
       },
+      warn: (message) => this.warnings.push(`frame ${this.state.frame}: ${message}`),
     };
   }
 

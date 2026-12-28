@@ -6,6 +6,7 @@ import {
   INDIRECT_REACTION,
   LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS,
   MAX_DAMAGE_PER_INSTANCE,
+  MOONDRIFT_HITS,
   STELLAR_SWIRL_STAGE,
   TRANSFORMATIVE,
 } from './constants';
@@ -109,8 +110,8 @@ export function hitDamage(
   if (reaction && hit.direct) {
     throw new Error(`A direct ${hit.direct} hit cannot trigger ${reaction}`);
   }
-  const { element, attackType } = hit;
-  const stats = resolve({ element, attackType, reaction: hit.direct ?? reaction });
+  const { element, attackType, tag } = hit;
+  const stats = resolve({ element, attackType, reaction: hit.direct ?? reaction, tag });
 
   const baseMultiplier = 1 + stats.stat(member, 'baseMultiplier');
   let base = hit.scaling.reduce(
@@ -239,11 +240,22 @@ function rankedDamage(
     return { member, damage };
   });
 
+  // a Moondrift Harmony hits three times, each with a chance of an extra hit
+  const hits =
+    reaction === 'lunar-crystallize'
+      ? MOONDRIFT_HITS *
+        (1 +
+          resolve({ element, attackType: 'other', reaction }).stat(
+            action.contributors[0],
+            'extraHitChance'
+          ))
+      : 1;
+
   return contributions
     .sort((a, b) => b.damage.expected - a.damage.expected)
     .slice(0, LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS.length)
     .map(({ member, damage }, rank) => {
-      const weight = LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS[rank] * amplify;
+      const weight = LUNAR_STELLAR_CONTRIBUTOR_WEIGHTS[rank] * amplify * hits;
       return {
         member,
         damage: {
