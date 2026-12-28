@@ -28,11 +28,12 @@ export type TransformativeReaction =
   | 'burgeon';
 export type LunarReaction = 'lunar-charged' | 'lunar-crystallize' | 'lunar-bloom';
 export type StellarReaction = 'stellar-conduct' | 'stellar-swirl';
-/** Lunar and Stellar Glimmer reactions share one damage formula */
-export type GlimmerReaction = LunarReaction | StellarReaction;
+/** Lunar and Stellar reactions share one damage formula. Only the Stellar ones are Glimmer */
+export type LunarStellarReaction = LunarReaction | StellarReaction;
 /** Reactions listed only because passives can react to them */
 export type NonDamagingReaction = 'crystallize' | 'frozen' | 'quicken';
-export type Reaction = HitReaction | TransformativeReaction | GlimmerReaction | NonDamagingReaction;
+export type Reaction =
+  HitReaction | TransformativeReaction | LunarStellarReaction | NonDamagingReaction;
 /** Reactions that deal damage on their own, without a character hit */
 export type StandaloneReaction =
   TransformativeReaction | 'lunar-charged' | 'lunar-crystallize' | 'stellar-swirl';
@@ -221,7 +222,7 @@ export type HitDef = {
   element: Element;
   scaling: { stat: ScalingStat; multiplier: number }[];
   /** Damage dealt directly as a Lunar or Stellar reaction: ignores DEF and the DMG Bonus */
-  direct?: GlimmerReaction;
+  direct?: LunarStellarReaction;
   /** Lost if the member is swapped out before it lands */
   onFieldOnly?: boolean;
 };
