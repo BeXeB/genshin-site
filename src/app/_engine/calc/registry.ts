@@ -1,9 +1,9 @@
 /** Turns a setup into definitions through the kits, and runs it */
 import { WeaponType } from '../../_models/enum';
-import { buildMember } from './build-stats';
+import { buildMember } from './stats/build-stats';
 import { GameData, validateSetup } from './setup';
 import { simulate } from './simulate';
-import { combineDefs } from './timeline';
+import { combineDefs } from './combat/timeline';
 import { CharacterDef, KitRegistry, Party, PassiveDef, Setup, SimulationResult } from './types';
 
 /**

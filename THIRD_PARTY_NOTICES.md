@@ -2,10 +2,10 @@
 
 ## gcsim
 
-The character, weapon and artifact set kits in `src/app/_engine/calc/kits/` take frame data
+The character, weapon and artifact set kits in `src/app/_kits/` take frame data
 (hitmarks and cancel frames) and in-game behaviour from [gcsim](https://github.com/genshinsim/gcsim).
 The aura, ICD and reaction rules in `aura.ts`, `icd.ts` and `reactions.ts` in
-`src/app/_engine/calc/` are ported from its `pkg/reactable`, `pkg/target/icd.go` and
+`src/app/_engine/calc/combat/` are ported from its `pkg/reactable`, `pkg/target/icd.go` and
 `internal/template/dendrocore`, and the particle rules in `timeline.ts` from
 `pkg/core/player/character/energy.go`. All read at commit
 `f9fe5f2da083fcf4f6af957a79c309483349f3ca`.

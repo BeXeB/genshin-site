@@ -3,6 +3,9 @@ import angularEslintPlugin from '@angular-eslint/eslint-plugin';
 import angularTemplateParser from '@angular-eslint/template-parser';
 import angularTemplatePlugin from '@angular-eslint/eslint-plugin-template';
 
+/** What only the Angular app may import */
+const APP_ONLY = ['@angular/*', 'rxjs*', '**/_services/**', '**/_components/**', '**/pages/**'];
+
 export default [
   {
     ignores: [
@@ -56,6 +59,27 @@ export default [
       'no-constant-condition': 'off',
       'no-empty-pattern': 'off',
       'no-prototype-builtins': 'off',
+    },
+  },
+  {
+    // the engine and the kits stay plain TypeScript, so they can move out of the app later
+    files: ['src/app/_kits/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [{ group: APP_ONLY }] }],
+    },
+  },
+  {
+    files: ['src/app/_engine/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: APP_ONLY },
+            { group: ['**/_kits', '**/_kits/**'], message: 'The engine gets kits passed in.' },
+          ],
+        },
+      ],
     },
   },
   {

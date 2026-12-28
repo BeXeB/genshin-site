@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { PageTitleComponent } from '../../_components/page-title/page-title.component';
-import { compareWeapons, HIDDEN_WEAPON_ID, WeaponService } from '../../_services/weapon.service';
+import { compareWeapons, WeaponService } from '../../_services/weapon.service';
 import { ImageService } from '../../_services/image.service';
-import { WeaponResolved } from '../../_models/weapons';
+import { HIDDEN_WEAPON_ID, WeaponResolved } from '../../_models/weapons';
 import { FormsModule } from '@angular/forms';
 import { ResolverService } from '../../_services/resolver.service';
 import { map, switchMap, Observable } from 'rxjs';

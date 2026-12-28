@@ -1,0 +1,321 @@
+/**
+ * Linnea.
+ *
+ * Frame data and behaviour adapted from gcsim (https://github.com/genshinsim/gcsim),
+ * internal/characters/linnea at commit f9fe5f2d. Copyright (c) 2021 The gcsim contributors,
+ * AGPL-3.0-or-later. Rewritten in TypeScript, see THIRD_PARTY_NOTICES.md.
+ *
+ * Toggle `moondrifts` (on by default): Moondrifts are near Lumi, so it uses Heavy Overdrive Hammer.
+ * Turns Crystallize into Lunar-Crystallize.
+ * Not modelled: aimed shots, plunges, the burst's healing.
+ */
+import {
+  AbilityDef,
+  CharacterKit,
+  EffectDef,
+  Frame,
+  HitDef,
+  ListenerContext,
+  Listener,
+  Modifier,
+} from '../../../_engine/calc/types';
+import {
+  attackReader,
+  hit,
+  normalFrames,
+  particleCounts,
+  particleDrop,
+  talentReader,
+} from '../../helpers';
+
+const LUMI = 'linnea.lumi';
+const LUMI_STANDARD = 'linnea.lumi.standard';
+const LUMI_BURST_STANDARD = 'linnea.lumi.standard.burst';
+const STANDARD_FORM = 'linnea.standardForm';
+const SHRED = 'linnea.shred';
+const C1_WINDOW = 'linnea.c1';
+const C1_MAX = 18;
+/** Recasts until the Ultimate Power Form, then Million Ton Crush hits */
+const ULTIMATE_SUMMON = 92;
+const MILLION_HITMARK = ULTIMATE_SUMMON + 31;
+
+export const linnea: CharacterKit = (input) => {
+  const { constellation, ascension, party, toggles } = input;
+  const talent = talentReader(input);
+  const attack = attackReader(input);
+  const gleam = party.moonsign >= 2;
+  const c6 = constellation >= 6;
+  const moondrifts = toggles['moondrifts'] !== false;
+  const duration = talent('combat2', 'param4') * 60;
+  const geoAndHydro = party.elements.flatMap((element, member) =>
+    element === 'geo' || element === 'hydro' ? [member] : []
+  );
+
+  const physical = (offset: Frame, param: string) =>
+    hit(offset, 'normal', 'physical', [['atk', talent('combat1', param)]]);
+  const pound = (offset: Frame) =>
+    [offset, offset + 21].map((at, i) =>
+      hit(
+        at,
+        'skill',
+        attack(`Linnea_Partner_AttackSkill_01_Damage_0${i + 1}`),
+        [['def', talent('combat2', 'param1')]],
+        { tag: 'linnea.pound' }
+      )
+    );
+  const heavy = (offset: Frame) =>
+    hit(offset, 'skill', 'geo', [['def', talent('combat2', 'param2')]], {
+      direct: 'lunar-crystallize',
+      tag: 'linnea.heavy',
+    });
+  const million = hit(MILLION_HITMARK, 'skill', 'geo', [['def', talent('combat2', 'param3')]], {
+    direct: 'lunar-crystallize',
+    tag: 'linnea.million',
+  });
+
+  // Super Power Form: heavy, pound, pound while there are Moondrifts, else only pounds
+  const superHits: HitDef[] = [];
+  const pattern = moondrifts ? [122, 62, 122, 90] : [122, 122];
+  for (let at = pattern[0], i = 0; at < duration; i++) {
+    const heavyTurn = moondrifts && i % 3 === 0;
+    superHits.push(...(heavyTurn ? [heavy(at)] : pound(at)));
+    at += moondrifts ? pattern[1 + (i % 3)] : pattern[1];
+  }
+  const standardHits = (first: Frame): HitDef[] => {
+    const hits: HitDef[] = [];
+    for (let at = first; at < duration; at += 120) {
+      hits.push(...pound(at));
+    }
+    return hits;
+  };
+
+  const shred = 0.15 + (gleam ? talent('passive1', 'param1') : 0);
+  const c1Bonus: Modifier = {
+    stat: 'reactionAdditive',
+    value: { fromStat: 'def', ratio: 1 },
+    only: { reactions: ['lunar-crystallize'] },
+  };
+
+  const summon = (id: string, hits: HitDef[]): EffectDef => ({
+    id,
+    appliesTo: 'self',
+    duration,
+    modifiers: [],
+    hits,
+  });
+  const effects: EffectDef[] = [
+    summon(LUMI, superHits),
+    summon(LUMI_STANDARD, standardHits(31 + 48)),
+    summon(LUMI_BURST_STANDARD, standardHits(48)),
+    { id: STANDARD_FORM, appliesTo: 'self', duration, modifiers: [] },
+    {
+      id: SHRED,
+      appliesTo: 'enemy',
+      duration,
+      modifiers:
+        ascension >= 1 ? [{ stat: 'resReduction', value: shred, only: { elements: ['geo'] } }] : [],
+    },
+    {
+      // Universal Naturalist Archive: EM for the Moonsign character on the field
+      id: 'linnea.a4',
+      appliesTo: 'onField',
+      modifiers:
+        ascension >= 4
+          ? [{ stat: 'em', value: { fromStat: 'def', ratio: talent('passive2', 'param1') } }]
+          : [],
+    },
+    {
+      id: 'linnea.moonsign',
+      appliesTo: 'team',
+      modifiers: [
+        {
+          stat: 'baseDmgBonus',
+          value: {
+            fromStat: 'def',
+            ratio: talent('passive3', 'param1') / 100,
+            cap: talent('passive3', 'param2'),
+          },
+          only: { reactions: ['lunar-crystallize'] },
+        },
+      ],
+    },
+    { id: C1_WINDOW, appliesTo: 'self', duration: 10 * 60, modifiers: [] },
+    // the flat damage of Field Catalog stacks, its stacks are multiples of Linnea's DEF
+    { id: 'linnea.c1.bonus', appliesTo: 'team', duration: 1, charges: 1, modifiers: [c1Bonus] },
+    { id: 'linnea.c1.reaction', appliesTo: 'team', duration: 1, modifiers: [c1Bonus] },
+    {
+      // only Geo and Hydro members get it, the pilot team has no others
+      id: 'linnea.c2',
+      appliesTo: 'team',
+      duration: 8 * 60,
+      modifiers: [{ stat: 'cd', value: 0.4 }],
+    },
+    {
+      id: 'linnea.c2.million',
+      appliesTo: 'self',
+      modifiers: [{ stat: 'cd', value: 1.5, only: { tags: ['linnea.million'] } }],
+    },
+    {
+      id: 'linnea.c4.active',
+      appliesTo: 'onField',
+      duration: 5 * 60,
+      modifiers: [{ stat: 'defPct', value: 0.25 }],
+    },
+    {
+      id: 'linnea.c4.self',
+      appliesTo: 'self',
+      duration: 5 * 60,
+      modifiers: [{ stat: 'defPct', value: 0.25 }],
+    },
+    {
+      id: 'linnea.c6',
+      appliesTo: 'team',
+      modifiers: [{ stat: 'elevation', value: 0.25, only: { reactions: ['lunar-crystallize'] } }],
+    },
+  ];
+
+  const grantStacks = (context: ListenerContext) => {
+    if (!context.isActive(C1_WINDOW)) {
+      context.resetCount('c1');
+    }
+    if (context.count('c1', c6 ? C1_MAX : 6) > C1_MAX) {
+      context.resetCount('c1');
+      context.count('c1', C1_MAX);
+    }
+    context.apply(C1_WINDOW);
+  };
+  const takeStacks = (context: ListenerContext, wanted: number): number => {
+    if (!context.isActive(C1_WINDOW)) {
+      return 0;
+    }
+    const taken = Math.min(context.count('c1', 0), wanted);
+    context.count('c1', -taken);
+    return taken;
+  };
+  const perUse = c6 ? 2 : 1;
+  const scale = c6 ? 1.5 : 1;
+
+  const listeners: Listener[] = [
+    particleDrop('geo', particleCounts(input, 'UNIQUE_Linnea_GenerateElemBall')[0], 9 * 60, (hit) =>
+      ['linnea.pound', 'linnea.heavy', 'linnea.million'].includes(hit.tag ?? '')
+    ),
+    {
+      // a new cast replaces Lumi
+      on: 'ability',
+      run: (event, context) => {
+        const casts = ['skill', 'skill.ultimate', 'burst'];
+        if (event.member !== context.owner || !casts.includes(event.ability)) {
+          return;
+        }
+        [LUMI, LUMI_STANDARD, LUMI_BURST_STANDARD, STANDARD_FORM, SHRED].forEach(context.remove);
+        if (constellation >= 1 && event.ability !== 'burst') {
+          grantStacks(context);
+        }
+      },
+    },
+    {
+      on: 'hit',
+      run: (event, context) => {
+        if (constellation < 1 || event.hit.direct !== 'lunar-crystallize') {
+          return;
+        }
+        const isMillion = event.member === context.owner && event.hit.tag === 'linnea.million';
+        const taken = takeStacks(context, (isMillion ? 5 : 1) * perUse);
+        if (taken) {
+          context.apply('linnea.c1.bonus', taken * (isMillion ? 1.5 : 0.75) * scale);
+        }
+      },
+    },
+    {
+      // each hit of a Moondrift Harmony can use Field Catalog stacks too
+      on: 'reactionDamage',
+      run: (event, context) => {
+        if (constellation < 1 || event.reaction !== 'lunar-crystallize') {
+          return;
+        }
+        const taken = takeStacks(context, perUse);
+        if (taken) {
+          context.apply('linnea.c1.reaction', taken * 0.75 * scale);
+        }
+      },
+    },
+    {
+      on: 'harmony',
+      run: (_, context) => {
+        if (constellation >= 1) {
+          grantStacks(context);
+        }
+        if (constellation >= 2) {
+          context.apply('linnea.c2');
+        }
+        if (constellation >= 4) {
+          context.apply('linnea.c4.active');
+          context.apply('linnea.c4.self');
+        }
+      },
+    },
+    {
+      // C2: her Lunar hits cause a Moondrift Harmony of the Geo and Hydro members
+      on: 'damage',
+      run: (event, context) => {
+        const lunarHit = event.hit.tag === 'linnea.heavy' || event.hit.tag === 'linnea.million';
+        if (constellation >= 2 && gleam && event.member === context.owner && lunarHit) {
+          context.harmony(geoAndHydro);
+        }
+      },
+    },
+  ];
+
+  const cost = talent('combat3', 'param7');
+  const lumi = (offset: Frame, ...ids: string[]) =>
+    [...ids, SHRED].map((effectId) => ({ offset, effectId }));
+  const burstFrames = {
+    default: 151,
+    n1: 147,
+    skill: 95,
+    'skill.ultimate': 95,
+    swap: 97,
+  };
+  const abilities: AbilityDef[] = [
+    { id: 'n1', hits: [physical(25, 'param1')], effects: [], frames: normalFrames(15, 21, {}) },
+    { id: 'n2', hits: [physical(22, 'param2')], effects: [], frames: normalFrames(12, 26, {}) },
+    { id: 'n3', hits: [physical(57, 'param3')], effects: [], frames: normalFrames(47, 47, {}) },
+    {
+      // one press, Lumi enters the Super Power Form
+      id: 'skill',
+      hits: [],
+      effects: lumi(62, LUMI),
+      frames: { default: 44, n1: 33, burst: 15, swap: 13 },
+    },
+    {
+      // repeated presses: Million Ton Crush, then the Standard Power Form
+      id: 'skill.ultimate',
+      hits: [million],
+      effects: lumi(ULTIMATE_SUMMON, LUMI_STANDARD, STANDARD_FORM),
+      frames: { default: ULTIMATE_SUMMON + 124 },
+    },
+    { id: 'burst', energyCost: cost, hits: [], effects: lumi(92, LUMI), frames: burstFrames },
+    {
+      // the burst summons Lumi again in the form it is in
+      id: 'burst',
+      requires: STANDARD_FORM,
+      energyCost: cost,
+      hits: [],
+      effects: lumi(92, LUMI_BURST_STANDARD, STANDARD_FORM),
+      frames: burstFrames,
+    },
+  ];
+
+  return {
+    abilities,
+    effects,
+    enables: ['lunar-crystallize'],
+    permanent: [
+      'linnea.a4',
+      'linnea.moonsign',
+      ...(constellation >= 2 ? ['linnea.c2.million'] : []),
+      ...(c6 && gleam ? ['linnea.c6'] : []),
+    ],
+    listeners,
+  };
+};

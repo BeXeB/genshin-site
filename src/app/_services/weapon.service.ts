@@ -3,8 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { forkJoin, Observable, of, shareReplay, switchMap } from 'rxjs';
 import { Weapon } from '../_models/weapons';
 
-export const HIDDEN_WEAPON_ID = 11419;
-
 /** Weapon list order: rarity (high to low), weapon type (A-Z), then sortOrder (high to low) */
 export function compareWeapons(
   a: Pick<Weapon, 'rarity' | 'weaponType' | 'sortOrder'>,

@@ -5,7 +5,7 @@
 import { ArtifactProgressEntry } from '../../_models/calculator';
 import { Character } from '../../_models/character';
 import { Weapon } from '../../_models/weapons';
-import type { Aura } from './aura';
+import type { Aura } from './combat/aura';
 
 export type Frame = number;
 export const FRAMES_PER_SECOND = 60;

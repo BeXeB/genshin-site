@@ -1,4 +1,4 @@
-import { KITS } from './kits';
+import { KITS } from '../../_kits';
 import { buildDefs } from './registry';
 import { simulate } from './simulate';
 import { columbinaSetup, FAVONIUS_WARBOW, illugaSetup, LINNEA, testData } from './test-data';

@@ -3,13 +3,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ParamMap } from '@angular/router';
 import { combineLatest, map, shareReplay, take } from 'rxjs';
-import { compareWeapons, HIDDEN_WEAPON_ID, WeaponService } from '../../../_services/weapon.service';
+import { compareWeapons, WeaponService } from '../../../_services/weapon.service';
 import {
   createDefaultWeaponProgress,
   LEVEL_CAP_BY_ASCENSION,
   WeaponProgressEntry,
 } from '../../../_models/calculator';
-import { getMaxAscension, MAX_ASCENSION, Weapon } from '../../../_models/weapons';
+import { getMaxAscension, HIDDEN_WEAPON_ID, MAX_ASCENSION, Weapon } from '../../../_models/weapons';
 import { PageFilters } from '../../../_models/filters';
 import { FilterService } from '../../../_services/filter.service';
 import {

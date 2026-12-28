@@ -39,8 +39,7 @@ import {
   GoodWeapon,
 } from '../_models/good';
 import { Material } from '../_models/materials';
-import { getMaxAscension, Weapon } from '../_models/weapons';
-import { HIDDEN_WEAPON_ID } from '../_services/weapon.service';
+import { getMaxAscension, HIDDEN_WEAPON_ID, Weapon } from '../_models/weapons';
 
 export type GoodCatalog = {
   characters: CharacterProfile[];

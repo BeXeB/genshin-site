@@ -1,6 +1,6 @@
 import { simulate } from './simulate';
 import { teamSetup, testData } from './test-data';
-import { runTimeline } from './timeline';
+import { runTimeline } from './combat/timeline';
 import { Action, CharacterDef, EffectDef, HitDef, Setup } from './types';
 
 const hit = (extra: Partial<HitDef> = {}): HitDef => ({

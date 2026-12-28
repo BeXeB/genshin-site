@@ -1,10 +1,10 @@
 /** Puts it together: validate, build the members, run the timeline and calculate its damage */
-import { buildMember } from './build-stats';
+import { buildMember } from './stats/build-stats';
 import { INDIRECT_REACTION, STELLAR_SWIRL_STAGE, TRANSFORMATIVE } from './constants';
-import { Damage, hitDamage, reactionDamage, Resolve } from './damage';
+import { Damage, hitDamage, reactionDamage, Resolve } from './stats/damage';
 import { GameData, validateSetup } from './setup';
-import { StatResolver, statSources } from './stats';
-import { effectsOnHit, HitInfo, runTimeline, withReactionEffects } from './timeline';
+import { StatResolver, statSources } from './stats/stats';
+import { effectsOnHit, HitInfo, runTimeline, withReactionEffects } from './combat/timeline';
 import {
   CharacterDef,
   DamageEvent,
