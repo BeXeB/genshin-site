@@ -364,8 +364,11 @@ export type PendingEvent = PendingHit | PendingEffect;
 export type DamageEvent = {
   frame: Frame;
   label: string;
-  /** Several members share some reactions */
-  damage: { member: number; expected: number }[];
+  /**
+   * Several members share some reactions. `nonCrit` and `crit` are the two numbers the game can
+   * show, `expected` averages them by CRIT Rate
+   */
+  damage: { member: number; nonCrit: number; crit: number; expected: number }[];
   /** Ids of the effects active at the time, for uptime tracking */
   activeEffects: string[];
 };

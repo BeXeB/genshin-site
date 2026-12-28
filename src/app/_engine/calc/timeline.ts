@@ -97,6 +97,22 @@ export function matchesHit(only: Modifier['only'], hit: HitInfo): boolean {
   );
 }
 
+/** The active effects that change a hit of `member` */
+export function effectsOnHit(
+  defs: CharacterDef[],
+  state: Readonly<GameState>,
+  member: number,
+  hit: HitInfo
+): ActiveEffect[] {
+  return state.effects.filter((effect) => {
+    const def = defs[effect.source].effects.find((e) => e.id === effect.effectId)!;
+    return (
+      appliesTo(def.appliesTo, effect.source, member, state.activeMember) &&
+      def.modifiers.some((modifier) => matchesHit(modifier.only, hit))
+    );
+  });
+}
+
 /** One member's character, weapon and artifact set definitions together */
 export function combineDefs(character: CharacterDef, ...passives: PassiveDef[]): CharacterDef {
   const all = [character, ...passives];
@@ -201,7 +217,7 @@ class Timeline {
       attackType: hit.attackType,
       reaction: hit.direct ?? reaction,
     };
-    const affecting = this.state.effects.filter((effect) => this.affects(effect, member, info));
+    const affecting = effectsOnHit(this.defs, this.state, member, info);
     this.log.push({
       frame,
       type: 'hit',
@@ -221,14 +237,6 @@ class Timeline {
       throw new Error(`Member ${source} has no effect ${effectId}`);
     }
     return def;
-  }
-
-  private affects(effect: ActiveEffect, member: number, hit: HitInfo): boolean {
-    const def = this.definition(effect.source, effect.effectId);
-    return (
-      appliesTo(def.appliesTo, effect.source, member, this.state.activeMember) &&
-      def.modifiers.some((modifier) => matchesHit(modifier.only, hit))
-    );
   }
 
   private isActive(effectId: string, member: number): boolean {
