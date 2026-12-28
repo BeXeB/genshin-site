@@ -2,7 +2,7 @@
 import { getAscensionFromLevel } from '../../_models/calculator';
 import { Character } from '../../_models/character';
 import { ElementType, StatType } from '../../_models/enum';
-import { GameData } from './setup';
+import { GameData, MAX_ARTIFACT_LEVEL } from './setup';
 import { ArtifactSetup, Element, MemberSetup, Modifier, Stat, TalentLevels } from './types';
 
 const BASE_CRIT_RATE = 0.05;
@@ -167,12 +167,60 @@ function weaponModifiers(member: MemberSetup, data: GameData): Modifier[] {
   return modifiers;
 }
 
+/**
+ * The inventory stores substats rounded as the game shows them, but the game adds up the exact
+ * roll values. This finds the sums of 1 to `maxRolls` rolls that show as `shown`. A few roll
+ * combinations show the same number while differing by up to 0.03, their average is used then.
+ * A value no combination makes is kept as it is.
+ */
+export function exactSubstat(
+  shown: number,
+  tiers: number[],
+  maxRolls: number,
+  decimals: number
+): number {
+  // both neighbours of an exact half count
+  const tolerance = 0.5 / 10 ** decimals + 1e-6;
+  const sums = new Set<number>();
+  const roll = (sum: number, count: number, from: number) => {
+    if (count && Math.abs(sum - shown) <= tolerance) {
+      sums.add(Math.round(sum * 1e4) / 1e4);
+    }
+    if (count < maxRolls) {
+      for (let tier = from; tier < tiers.length; tier++) {
+        roll(sum + tiers[tier], count + 1, tier);
+      }
+    }
+  };
+  roll(0, 0, 0);
+  return sums.size ? [...sums].reduce((a, b) => a + b) / sums.size : shown;
+}
+
+function substatValue(
+  rarity: number,
+  { stat, value }: ArtifactSetup['substats'][number],
+  data: GameData
+): number {
+  const percent = PERCENT_SUBSTATS.includes(stat);
+  const scale = percent ? 100 : 1;
+  const tiers = data.artifactSubstatRolls[rarity]?.[stat] ?? [];
+  const maxRolls = MAX_ARTIFACT_LEVEL[rarity] / 4 + 1;
+  return (
+    exactSubstat(
+      value,
+      tiers.map((tier) => tier * scale),
+      maxRolls,
+      percent ? 1 : 0
+    ) / scale
+  );
+}
+
 function artifactModifiers(artifact: ArtifactSetup, data: GameData): Modifier[] {
   const mainValue = data.artifactMainStats[artifact.rarity][artifact.mainStat]![artifact.level];
   return [
     statModifier(artifact.mainStat, mainValue),
-    ...artifact.substats.map(({ stat, value }) =>
-      statModifier(stat, PERCENT_SUBSTATS.includes(stat) ? value / 100 : value)
+    ...artifact.substats.map((substat) =>
+      statModifier(substat.stat, substatValue(artifact.rarity, substat, data))
     ),
   ];
 }

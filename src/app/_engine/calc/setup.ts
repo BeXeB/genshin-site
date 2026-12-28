@@ -13,9 +13,11 @@ export type GameData = {
   weapons: Record<number, Weapon>;
   /** `assets/json/artifact-main-stats.json`: values by rarity and stat, indexed by level */
   artifactMainStats: Record<number, Partial<Record<StatType, number[]>>>;
+  /** `assets/json/artifact-substat-rolls.json`: the values one substat roll can have */
+  artifactSubstatRolls: Record<number, Partial<Record<StatType, number[]>>>;
 };
 
-const MAX_ARTIFACT_LEVEL: Record<number, number> = { 1: 4, 2: 4, 3: 12, 4: 16, 5: 20 };
+export const MAX_ARTIFACT_LEVEL: Record<number, number> = { 1: 4, 2: 4, 3: 12, 4: 16, 5: 20 };
 
 const RANKED_REACTIONS: ReactionAction['reaction'][] = [
   'lunar-charged',

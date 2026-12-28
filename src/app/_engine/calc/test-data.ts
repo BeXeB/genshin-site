@@ -1,5 +1,6 @@
 /** Real game data and a small valid setup for the calculator specs */
 import mainStats from '../../../assets/json/artifact-main-stats.json';
+import substatRolls from '../../../assets/json/artifact-substat-rolls.json';
 import columbina from '../../../assets/json/characters/columbina.json';
 import illuga from '../../../assets/json/characters/illuga.json';
 import linnea from '../../../assets/json/characters/linnea.json';
@@ -32,6 +33,7 @@ export function testData(): GameData {
       [FAVONIUS_WARBOW]: favoniusWarbow as unknown as Weapon,
     },
     artifactMainStats: mainStats as GameData['artifactMainStats'],
+    artifactSubstatRolls: substatRolls as GameData['artifactSubstatRolls'],
   };
 }
 
