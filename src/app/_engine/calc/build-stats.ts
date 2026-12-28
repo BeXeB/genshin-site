@@ -35,7 +35,7 @@ const DMG_BONUS_ELEMENTS: Partial<Record<StatType, Element>> = {
   [StatType.DENDRO_P]: 'dendro',
 };
 
-const ELEMENT_TYPES: Record<Element, ElementType> = {
+export const ELEMENT_TYPES: Record<Element, ElementType> = {
   physical: ElementType.NONE,
   pyro: ElementType.PYRO,
   hydro: ElementType.HYDRO,
