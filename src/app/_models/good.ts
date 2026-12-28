@@ -40,7 +40,7 @@ export type GoodSubstat = {
 
 export type GoodCharacter = {
   key: string;
-  level: number; // 1-90
+  level: number; // 1-90, 95 or 100
   constellation: number; // 0-6
   ascension: number; // 0-6
   talent: {

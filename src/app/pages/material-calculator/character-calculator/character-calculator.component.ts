@@ -6,11 +6,13 @@ import { catchError, combineLatest, map, Observable, of, shareReplay, switchMap 
 import { CharacterService } from '../../../_services/character.service';
 import {
   AETHER_ID,
+  CHARACTER_LEVELS_ABOVE_90,
   CharacterEntryKey,
   CharacterProgressEntry as CharacterProgress,
   createDefaultCharacterProgress,
   includesSharedLeveling,
   isSameEntry,
+  MAX_GOAL_LEVEL,
   TRAVELER_ID,
 } from '../../../_models/calculator';
 import { Character, CharacterProfile } from '../../../_models/character';
@@ -53,7 +55,8 @@ type CombatColumn = {
   goal: 'goalNormalSkillLevel' | 'goalElementalSkillLevel' | 'goalBurstLevel';
 };
 
-const LEVEL_OPTIONS = buildLevelOptions(90);
+const GOAL_LEVEL_OPTIONS = buildLevelOptions(MAX_GOAL_LEVEL);
+const CURRENT_LEVEL_OPTIONS = [...GOAL_LEVEL_OPTIONS, ...CHARACTER_LEVELS_ABOVE_90];
 const TALENT_LEVEL_OPTIONS = Array.from({ length: 10 }, (_, i) => i + 1);
 const COMBAT_COLUMNS: CombatColumn[] = [
   { label: 'Normal Attack', current: 'normalSkillLevel', goal: 'goalNormalSkillLevel' },
@@ -145,7 +148,8 @@ export class CharacterCalculatorComponent extends CalculatorTableBase implements
   private selectedCharacterProgress: CharacterProgress | null = null;
   private selectedCharacter: SelectedCharacter | null = null;
 
-  readonly levelOptions = LEVEL_OPTIONS;
+  readonly currentLevelOptions = CURRENT_LEVEL_OPTIONS;
+  readonly goalLevelOptions = GOAL_LEVEL_OPTIONS;
   readonly levelValue = getLevelOptionValue;
   readonly talentLevelOptions = TALENT_LEVEL_OPTIONS;
   readonly combatColumns = COMBAT_COLUMNS;

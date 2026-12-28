@@ -56,7 +56,7 @@
         <div class="cell">
           <app-select-dropdown
             [label]="row.name + ' szint'"
-            [options]="levelOptions"
+            [options]="currentLevelOptions"
             [value]="levelValue(row.progress.currentLevel, row.progress.currentAscension)"
             (valueChange)="onLevelChange(row.progress, 'currentLevel', $event)"
           />
@@ -70,7 +70,7 @@
               (levelGoalReached(row.progress) ? 'Teljesítve' : 'Hiányzik')
             "
             [goalReached]="levelGoalReached(row.progress)"
-            [options]="levelOptions"
+            [options]="goalLevelOptions"
             [value]="levelValue(row.progress.goalLevel, row.progress.goalAscension)"
             (valueChange)="onLevelChange(row.progress, 'goalLevel', $event)"
           />
