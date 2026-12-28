@@ -249,6 +249,30 @@ describe('good-mapper', () => {
     expect(warnings.length).toBe(1);
   });
 
+  it('keeps character levels above 90 with a goal of 90', () => {
+    const imported = [95, 100, 93].map((level) => {
+      const { data } = fromGood(
+        goodDoc({
+          characters: [
+            {
+              key: 'HuTao',
+              level,
+              constellation: 0,
+              ascension: 6,
+              talent: { auto: 1, skill: 1, burst: 1 },
+            },
+          ],
+        }),
+        catalog
+      );
+      return data.characters[0];
+    });
+
+    expect(imported.map((c) => c.currentLevel)).toEqual([95, 100, 90]);
+    expect(imported.map((c) => c.currentAscension)).toEqual([6, 6, 6]);
+    expect(imported.map((c) => c.goalLevel)).toEqual([90, 90, 90]);
+  });
+
   it('exports owned materials by GOOD key and skips empty counts', () => {
     const { data, warnings } = toGood(
       inventory({ ownedMaterials: { [HERO_WIT_ID]: 12, [MORA_ID]: 0 } }),

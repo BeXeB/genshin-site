@@ -35,6 +35,22 @@ describe('getLevelUpdates', () => {
 
     expect(updates).toEqual({ goalLevel: 40, goalAscension: 1 });
   });
+
+  it('keeps the goal at 90 for a current level above it', () => {
+    const progress = { currentLevel: 80, currentAscension: 6, goalLevel: 90, goalAscension: 6 };
+
+    expect(getLevelUpdates(progress, 'currentLevel', '95')).toEqual({
+      currentLevel: 95,
+      currentAscension: 6,
+    });
+    expect(
+      getLevelUpdates({ ...progress, goalLevel: 80, goalAscension: 5 }, 'currentLevel', '100')
+    ).toEqual({ currentLevel: 100, currentAscension: 6, goalLevel: 90, goalAscension: 6 });
+    expect(getLevelUpdates({ ...progress, currentLevel: 95 }, 'goalLevel', '50')).toEqual({
+      goalLevel: 90,
+      goalAscension: 6,
+    });
+  });
 });
 
 describe('getLevelOptionValue', () => {

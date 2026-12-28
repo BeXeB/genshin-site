@@ -5,6 +5,7 @@ import {
   clampAscension,
   CraftableProgressEntry,
   isSameEntry,
+  MAX_GOAL_LEVEL,
   WeaponProgressEntry,
 } from '../_models/calculator';
 import { ImportedInventory } from './good-mapper';
@@ -41,7 +42,7 @@ function mergeCharacters(
       added.push(entry);
       continue;
     }
-    const goalLevel = Math.max(old.goalLevel, entry.currentLevel);
+    const goalLevel = Math.min(Math.max(old.goalLevel, entry.currentLevel), MAX_GOAL_LEVEL);
     updated.set(old, {
       ...old,
       constellation: entry.constellation,

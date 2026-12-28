@@ -99,6 +99,24 @@ describe('mergeImportedInventory', () => {
     expect(merged.goalBurstLevel).toBe(10);
   });
 
+  it('never raises a goal above level 90', () => {
+    const [merged] = mergeImportedInventory(
+      { ...EMPTY, characters: [createDefaultCharacterProgress(HU_TAO_ID)] },
+      imported({
+        characters: [
+          {
+            ...createDefaultCharacterProgress(HU_TAO_ID),
+            currentLevel: 95,
+            currentAscension: 6,
+          },
+        ],
+      })
+    ).characters;
+
+    expect(merged.currentLevel).toBe(95);
+    expect(merged.goalLevel).toBe(90);
+  });
+
   it('keeps characters missing from the import and adds new ones', () => {
     const kept = createDefaultCharacterProgress(OTHER_ID);
     const added = createDefaultCharacterProgress(HU_TAO_ID);

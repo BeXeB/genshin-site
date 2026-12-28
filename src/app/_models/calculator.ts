@@ -12,12 +12,26 @@ export const TRAVELER_ID = 10000007;
 export const AETHER_ID = 10000005;
 /** Level cap for each ascension (index = ascension), e.g. ascension 1 caps at level 40 */
 export const LEVEL_CAP_BY_ASCENSION = [20, 40, 50, 60, 70, 80, 90];
+/** Highest level that can be set as a goal */
+export const MAX_GOAL_LEVEL = 90;
+/** Levels a character (not a weapon) can be raised to above 90; there is nothing in between */
+export const CHARACTER_LEVELS_ABOVE_90 = [95, 100];
+
+/** The closest level a character can actually have, rounding down above 90 */
+export function clampCharacterLevel(level: number): number {
+  const rounded = Math.max(Math.round(level), 1);
+  if (rounded <= MAX_GOAL_LEVEL) {
+    return rounded;
+  }
+  const reached = CHARACTER_LEVELS_ABOVE_90.filter((above) => above <= rounded);
+  return reached.at(-1) ?? MAX_GOAL_LEVEL;
+}
 
 export type CharacterProgressEntry = {
   characterId: number;
   element?: ElementType; // Travelers only: one entry per element
   constellation: number; // 0-6
-  currentLevel: number; // 1-90
+  currentLevel: number; // 1-90, 95 or 100
   currentAscension: number; // 0-6
   goalLevel: number; // 1-90
   goalAscension: number; // 0-6

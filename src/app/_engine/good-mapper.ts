@@ -13,6 +13,7 @@ import {
   CharacterEntryKey,
   CharacterProgressEntry,
   CraftableProgressEntry,
+  clampCharacterLevel,
   createDefaultCharacterProgress,
   createDefaultCraftableProgress,
   createDefaultWeaponProgress,
@@ -61,7 +62,6 @@ export type ImportedInventory = Pick<
   craftables: CraftableProgressEntry[];
 };
 
-const MAX_CHARACTER_LEVEL = 90;
 const MAX_TALENT = 10;
 const MAX_CONSTELLATION = 6;
 const MAX_ARTIFACT_LEVEL = 20;
@@ -425,7 +425,7 @@ function importCharacters(
     }
     seen.add(identity);
 
-    const level = clampInt(readNumber(item.level) ?? 1, 1, MAX_CHARACTER_LEVEL);
+    const level = clampCharacterLevel(readNumber(item.level) ?? 1);
     const talent: RawTalent = isRecord(item.talent) ? item.talent : {};
     const normal = clampInt(readNumber(talent.auto) ?? 1, 1, MAX_TALENT);
     const elemental = clampInt(readNumber(talent.skill) ?? 1, 1, MAX_TALENT);
