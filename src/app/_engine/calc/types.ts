@@ -307,8 +307,8 @@ export type ListenerContext = {
   harmony(contributors: number[]): void;
   /** Particles that reach the team after `delay` frames (100 by default) */
   particles(count: number, element: ParticleElement, delay?: Frame): void;
-  /** Flat energy for the owner, which Energy Recharge does not change */
-  energy(amount: number): void;
+  /** Flat energy for the owner or `member`, which Energy Recharge does not change */
+  energy(amount: number, member?: number): void;
   /** Runs `run` after `delay` frames */
   later(delay: Frame, run: (context: ListenerContext) => void): void;
   /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */

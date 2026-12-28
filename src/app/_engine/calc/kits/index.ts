@@ -8,7 +8,7 @@ import { favonius, goldenFrostboundOath } from './weapons';
 
 export const KITS: KitRegistry = {
   characters: {
-    10000125: { kit: columbina, moonsign: true, constellations: 0 },
+    10000125: { kit: columbina, moonsign: true },
     10000127: { kit: illuga, moonsign: true },
     10000130: { kit: linnea, moonsign: true },
   },

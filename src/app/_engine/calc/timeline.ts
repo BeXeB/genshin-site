@@ -493,7 +493,7 @@ class Timeline {
           member: owner,
           run: () => this.collect(count, element),
         }),
-      energy: (amount) => this.gain(owner, amount),
+      energy: (amount, member = owner) => this.gain(member, amount),
       // at least a frame later, so a repeating task cannot loop forever
       later: (delay, run) =>
         this.queue({ frame: this.state.frame + Math.max(delay, 1), member: owner, run }),
