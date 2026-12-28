@@ -126,8 +126,8 @@ describe('simulate', () => {
     };
   }
 
-  // Illuga's build: EM 356.512, DEF 813.566, CRIT 15% / 50%, level 90 against level 100
-  const EM = 356.512;
+  // Illuga's build: EM 356.142, DEF 813.566, CRIT 15% / 50%, level 90 against level 100
+  const EM = 356.142;
   const BASE = EM + 813.566;
   const DEF_AND_RES = (190 / 390) * 0.9;
 
