@@ -30,7 +30,9 @@ export type LunarReaction = 'lunar-charged' | 'lunar-crystallize' | 'lunar-bloom
 export type StellarReaction = 'stellar-conduct' | 'stellar-swirl';
 /** Lunar and Stellar Glimmer reactions share one damage formula */
 export type GlimmerReaction = LunarReaction | StellarReaction;
-export type Reaction = HitReaction | TransformativeReaction | GlimmerReaction;
+/** Reactions listed only because passives can react to them */
+export type NonDamagingReaction = 'crystallize' | 'frozen' | 'quicken';
+export type Reaction = HitReaction | TransformativeReaction | GlimmerReaction | NonDamagingReaction;
 /** Reactions that deal damage on their own, without a character hit */
 export type StandaloneReaction =
   TransformativeReaction | 'lunar-charged' | 'lunar-crystallize' | 'stellar-swirl';
@@ -143,10 +145,10 @@ export type AbilityAction = {
 export type ReactionAction = {
   frame: Frame;
   type: 'reaction';
-  reaction: StandaloneReaction;
+  reaction: StandaloneReaction | NonDamagingReaction;
   /** Lunar and Stellar reactions rank several members, the others have one */
   contributors: number[];
-  /** The element a swirl spreads */
+  /** The element a swirl spreads or a crystallize absorbs */
   element?: Element;
   /** Stellar Swirl only */
   stage?: SwirlStage;
@@ -158,12 +160,51 @@ export type Action = SwapAction | AbilityAction | ReactionAction;
 
 // Definitions
 
-export type CharacterDef = {
-  abilities: AbilityDef[];
+/** What a character's passives and constellations, a weapon or an artifact set bring */
+export type PassiveDef = {
   effects: EffectDef[];
   /** Effects that are on from the start */
   permanent?: string[];
+  listeners?: Listener[];
 };
+
+export type CharacterDef = PassiveDef & { abilities: AbilityDef[] };
+
+export type GameEvent =
+  /** Before the damage is calculated, so effects applied now count for this hit */
+  | { type: 'hit'; member: number; hit: HitDef; reaction?: HitReaction }
+  /** After the damage is calculated, so effects applied now miss this hit */
+  | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction }
+  | { type: 'reaction'; reaction: Reaction; contributors: number[]; element?: Element }
+  | { type: 'ability'; member: number; ability: string }
+  | { type: 'swap'; from: number; to: number }
+  /** A hit of `member` used a charge of an effect that `source` provides */
+  | { type: 'chargeUsed'; effectId: string; source: number; member: number };
+
+export type ListenerContext = {
+  /** Member whose passive, weapon or set is listening */
+  owner: number;
+  state: Readonly<GameState>;
+  /** Applies one of the effects defined next to the listener */
+  apply(effectId: string): void;
+  queueHit(hit: HitDef, delay: Frame, label: string): void;
+  /** Adds one to a counter of the owner and returns the new total */
+  count(key: string): number;
+  resetCount(key: string): void;
+  /** True when the cooldown of the owner is ready, which also starts it */
+  offCooldown(key: string, duration: Frame): boolean;
+};
+
+/**
+ * Code that runs when something happens. Nothing is random: chance and crit conditions count as
+ * met whenever the cooldown is ready.
+ */
+export type Listener = {
+  [Type in GameEvent['type']]: {
+    on: Type;
+    run(event: Extract<GameEvent, { type: Type }>, context: ListenerContext): void;
+  };
+}[GameEvent['type']];
 
 export type AbilityDef = {
   id: string;
@@ -218,6 +259,15 @@ export type GameState = {
   effects: ActiveEffect[];
   /** Hits and effects still to happen */
   pending: PendingEvent[];
+  /** By member */
+  members: MemberState[];
+};
+
+/** What the listeners of a member remember, by a key they choose */
+export type MemberState = {
+  counters: Record<string, number>;
+  /** Frame each cooldown is ready again */
+  cooldowns: Record<string, Frame>;
 };
 
 export type ActiveEffect = {
