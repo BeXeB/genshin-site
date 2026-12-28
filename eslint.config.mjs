@@ -5,7 +5,15 @@ import angularTemplatePlugin from '@angular-eslint/eslint-plugin-template';
 
 export default [
   {
-    ignores: ['node_modules/', 'dist/', '.angular/', 'build/', '**/*.spec.ts', 'src/**/*.module.ts'],
+    ignores: [
+      'node_modules/',
+      'dist/',
+      '.angular/',
+      'build/',
+      '.github/agent/',
+      '**/*.spec.ts',
+      'src/**/*.module.ts',
+    ],
   },
   {
     files: ['**/*.ts'],
