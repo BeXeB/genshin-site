@@ -283,6 +283,7 @@ export const linnea: CharacterKit = (input) => {
     {
       // one press, Lumi enters the Super Power Form
       id: 'skill',
+      kind: 'skill',
       hits: [],
       effects: lumi(62, LUMI),
       frames: { default: 44, n1: 33, burst: 15, swap: 13 },
@@ -290,14 +291,23 @@ export const linnea: CharacterKit = (input) => {
     {
       // repeated presses: Million Ton Crush, then the Standard Power Form
       id: 'skill.ultimate',
+      kind: 'skill',
       hits: [million],
       effects: lumi(ULTIMATE_SUMMON, LUMI_STANDARD, STANDARD_FORM),
       frames: { default: ULTIMATE_SUMMON + 124 },
     },
-    { id: 'burst', energyCost: cost, hits: [], effects: lumi(92, LUMI), frames: burstFrames },
+    {
+      id: 'burst',
+      kind: 'burst',
+      energyCost: cost,
+      hits: [],
+      effects: lumi(92, LUMI),
+      frames: burstFrames,
+    },
     {
       // the burst summons Lumi again in the form it is in
       id: 'burst',
+      kind: 'burst',
       requires: STANDARD_FORM,
       energyCost: cost,
       hits: [],

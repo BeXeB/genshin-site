@@ -332,6 +332,7 @@ export const zibai: CharacterKit = (input) => {
     {
       // enters the Lunar Phase Shift
       id: 'skill',
+      kind: 'skill',
       hits: [],
       effects: [],
       frames: { default: 52, n1: 28, skill: 28, burst: 29 },
@@ -339,6 +340,7 @@ export const zibai: CharacterKit = (input) => {
     {
       // Spirit Steed's Stride
       id: 'skill',
+      kind: 'skill',
       requires: STANCE,
       hits: stride,
       effects: [],
@@ -346,6 +348,7 @@ export const zibai: CharacterKit = (input) => {
     },
     {
       id: 'burst',
+      kind: 'burst',
       energyCost: talent('combat3', 'param4'),
       hits: burst,
       effects: [],

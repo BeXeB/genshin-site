@@ -47,6 +47,33 @@ describe('kit support in the engine', () => {
     expect(second.damage[0].nonCrit).toBeCloseTo(first.damage[0].nonCrit * 2, 6);
   });
 
+  it('reads the kind of an ability, not its id', () => {
+    const def: CharacterDef = {
+      abilities: [
+        { id: 'strike', kind: 'skill', hits: [hit()], effects: [] },
+        { id: 'skillful', hits: [hit()], effects: [] },
+        { id: 'nova', kind: 'burst', hits: [hit()], effects: [] },
+      ],
+      effects: [effect('mark', { duration: 600 })],
+      listeners: [
+        {
+          on: 'ability',
+          run: (event, context) => {
+            if (event.member === context.owner && event.kind === 'skill') {
+              context.apply('mark');
+            }
+          },
+        },
+      ],
+    };
+    const markedBy = (ability: string) =>
+      simulate(setup([cast(0, ability)]), data, [def, none]).events[0].activeEffects;
+
+    expect(markedBy('strike')).toContain('mark');
+    expect(markedBy('skillful')).not.toContain('mark');
+    expect(markedBy('nova')).not.toContain('mark');
+  });
+
   it('counts an off-field effect only while the member is off the field', () => {
     const def: CharacterDef = {
       abilities: [{ id: 'summon', hits: [], effects: [{ offset: 0, effectId: 'lumi' }] }],

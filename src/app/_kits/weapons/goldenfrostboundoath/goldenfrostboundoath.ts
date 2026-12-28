@@ -5,7 +5,7 @@
  * f9fe5f2d. Copyright (c) 2021 The gcsim contributors, AGPL-3.0-or-later. Rewritten in
  * TypeScript, see THIRD_PARTY_NOTICES.md.
  */
-import { WeaponKit } from '../../../_engine/calc/types';
+import { ListenerContext, WeaponKit } from '../../../_engine/calc/types';
 
 export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
   const geo = (value: number) => [
@@ -18,6 +18,12 @@ export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
   ];
   // the others get their share while there are Moondrifts around
   const moondrifts = toggles['moondrifts'] !== false;
+  const favor = (context: ListenerContext) => {
+    context.apply('oath.self');
+    if (moondrifts) {
+      context.apply('oath.others');
+    }
+  };
   return {
     effects: [
       {
@@ -46,10 +52,16 @@ export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
           const triggers =
             event.hit.attackType === 'skill' || event.hit.direct === 'lunar-crystallize';
           if (event.member === context.owner && triggers) {
-            context.apply('oath.self');
-            if (moondrifts) {
-              context.apply('oath.others');
-            }
+            favor(context);
+          }
+        },
+      },
+      {
+        // a Moondrift Harmony the wearer triggered
+        on: 'reactionDamaged',
+        run: (event, context) => {
+          if (event.member === context.owner && event.reaction === 'lunar-crystallize') {
+            favor(context);
           }
         },
       },

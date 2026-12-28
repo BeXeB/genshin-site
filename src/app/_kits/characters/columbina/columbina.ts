@@ -456,6 +456,7 @@ export const columbina: CharacterKit = (input) => {
     },
     {
       id: 'skill',
+      kind: 'skill',
       hits: [
         {
           ...hydro(21, 'skill', 'Avatar_Columbina_ElementalArt_Strike', 'param1'),
@@ -467,6 +468,7 @@ export const columbina: CharacterKit = (input) => {
     },
     {
       id: 'burst',
+      kind: 'burst',
       energyCost: talent('combat3', 'param5'),
       hits: [hydro(110, 'burst', 'Avatar_Columbina_ElementalBurst_Trigger', 'param1', 'combat3')],
       effects: [{ offset: 86, effectId: DOMAIN }],

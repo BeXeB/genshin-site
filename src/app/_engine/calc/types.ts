@@ -288,7 +288,7 @@ export type GameEvent =
   | { type: 'reactionDamage'; reaction: StandaloneReaction; contributors: number[] }
   /** After reaction damage is calculated. It is one hit of its owner, `member` */
   | { type: 'reactionDamaged'; member: number; reaction: StandaloneReaction; critRate: number }
-  | { type: 'ability'; member: number; ability: string }
+  | { type: 'ability'; member: number; ability: string; kind?: AbilityKind }
   | { type: 'swap'; from: number; to: number }
   /** A hit of `member` used a charge of an effect that `source` provides */
   | { type: 'chargeUsed'; effectId: string; source: number; member: number }
@@ -342,8 +342,13 @@ export type Listener = {
   };
 }[GameEvent['type']];
 
+/** What an ability is in the game, whatever its id is */
+export type AbilityKind = 'skill' | 'burst';
+
 export type AbilityDef = {
   id: string;
+  /** Set on the skill and burst, so listeners need not match ids */
+  kind?: AbilityKind;
   /** Effect that must be active on the caster. An ability id can have a version with and without */
   requires?: string;
   hits: HitDef[];

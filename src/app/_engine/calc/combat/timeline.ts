@@ -652,7 +652,7 @@ class Timeline {
         label: hitLabel(ability, i, def.hits),
       })
     );
-    this.emit({ type: 'ability', member, ability });
+    this.emit({ type: 'ability', member, ability, kind: def.kind });
   }
 
   private spend(member: number, cost: number, index: number): void {

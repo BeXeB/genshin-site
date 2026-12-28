@@ -32,7 +32,7 @@ export const lightbearingMoonshard: WeaponKit = ({ refinement }) => ({
     {
       on: 'ability',
       run: (event, context) => {
-        if (event.member === context.owner && event.ability.startsWith('skill')) {
+        if (event.member === context.owner && event.kind === 'skill') {
           context.apply('moonshard.lunar');
         }
       },
