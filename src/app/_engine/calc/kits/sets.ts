@@ -44,6 +44,40 @@ export const aubadeOfMorningstarAndMoon: SetKit = ({ pieces, party }) => {
   };
 };
 
+export const nightOfTheSkysUnveiling: SetKit = ({ pieces, party }) => ({
+  effects: [
+    { id: 'sky.2pc', appliesTo: 'self', modifiers: [{ stat: 'em', value: 80 }] },
+    {
+      id: 'sky.cr',
+      appliesTo: 'self',
+      duration: 4 * 60,
+      modifiers: [{ stat: 'cr', value: party.moonsign >= 2 ? 0.3 : 0.15 }],
+    },
+    {
+      // Gleaming Moon: Intent, the same id for every wearer so it does not stack
+      id: 'gleamingMoon.intent',
+      appliesTo: 'team',
+      duration: 4 * 60,
+      modifiers: [{ stat: 'reactionBonus', value: 0.1, only: { reactions: LUNAR } }],
+    },
+  ],
+  permanent: pieces >= 2 ? ['sky.2pc'] : [],
+  listeners:
+    pieces < 4 || party.moonsign === 0
+      ? []
+      : [
+          {
+            on: 'reaction',
+            run: (event, context) => {
+              if (LUNAR.includes(event.reaction) && context.state.activeMember === context.owner) {
+                context.apply('sky.cr');
+                context.apply('gleamingMoon.intent');
+              }
+            },
+          },
+        ],
+});
+
 export const silkenMoonsSerenade: SetKit = ({ pieces, party }) => ({
   effects: [
     { id: 'serenade.2pc', appliesTo: 'self', modifiers: [{ stat: 'er', value: 0.2 }] },
