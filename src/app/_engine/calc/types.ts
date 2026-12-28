@@ -3,6 +3,8 @@
  * changes while the actions run and the result is what comes out. Time is in frames.
  */
 import { ArtifactProgressEntry } from '../../_models/calculator';
+import { Character } from '../../_models/character';
+import { Weapon } from '../../_models/weapons';
 
 export type Frame = number;
 export const FRAMES_PER_SECOND = 60;
@@ -119,6 +121,8 @@ export type MemberSetup = {
   weapon: { weaponId: number; level: number; ascension: number; refinement: number };
   /** At most one per slot */
   artifacts: ArtifactSetup[];
+  /** Answers to conditions the calculator cannot work out, by the ids the kits read */
+  toggles?: Record<string, boolean>;
 };
 
 /**
@@ -171,6 +175,46 @@ export type PassiveDef = {
 
 export type CharacterDef = PassiveDef & { abilities: AbilityDef[] };
 
+// Kits: the hand-written code that turns a build into definitions
+
+export type Party = {
+  elements: Element[];
+  /** Number of Moonsign members */
+  moonsign: number;
+  /** Number of Hexerei members */
+  hexerei: number;
+};
+
+export type KitInput = {
+  party: Party;
+  /** `MemberSetup.toggles`, a missing condition counts as met */
+  toggles: Readonly<Record<string, boolean>>;
+};
+
+export type CharacterKitInput = KitInput & {
+  data: Character;
+  element: Element;
+  /** With the bonuses from constellations */
+  talents: TalentLevels;
+  constellation: number;
+  ascension: number;
+};
+
+export type CharacterKit = (input: CharacterKitInput) => CharacterDef;
+export type WeaponKit = (input: KitInput & { data: Weapon; refinement: number }) => PassiveDef;
+export type SetKit = (input: KitInput & { pieces: number }) => PassiveDef;
+
+export type KitRegistry = {
+  /** By character id */
+  characters: Record<number, { kit: CharacterKit; moonsign?: boolean; hexerei?: boolean }>;
+  /** By weapon id */
+  weapons: Record<number, WeaponKit>;
+  /** By artifact set id */
+  sets: Record<number, SetKit>;
+};
+
+// Events
+
 export type GameEvent =
   /** Before the damage is calculated, so effects applied now count for this hit */
   | { type: 'hit'; member: number; hit: HitDef; reaction?: HitReaction }
@@ -180,7 +224,9 @@ export type GameEvent =
   | { type: 'ability'; member: number; ability: string }
   | { type: 'swap'; from: number; to: number }
   /** A hit of `member` used a charge of an effect that `source` provides */
-  | { type: 'chargeUsed'; effectId: string; source: number; member: number };
+  | { type: 'chargeUsed'; effectId: string; source: number; member: number }
+  /** An effect ran out, used its last charge or was removed. A refresh does not end it */
+  | { type: 'effectEnd'; effectId: string; source: number };
 
 export type ListenerContext = {
   /** Member whose passive, weapon or set is listening */
@@ -188,6 +234,8 @@ export type ListenerContext = {
   state: Readonly<GameState>;
   /** Applies one of the effects defined next to the listener */
   apply(effectId: string): void;
+  /** Ends an effect of the owner, along with its hits that have not landed */
+  remove(effectId: string): void;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
   /** Adds one to a counter of the owner and returns the new total */
   count(key: string): number;
@@ -213,10 +261,14 @@ export type AbilityDef = {
   requires?: string;
   hits: HitDef[];
   effects: { offset: Frame; effectId: string }[];
+  /**
+   * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
+   */
+  frames?: { default: Frame; [next: string]: Frame };
 };
 
 export type HitDef = {
-  /** Frames after the cast */
+  /** The hitmark: frames after the cast, or after the effect is applied */
   offset: Frame;
   attackType: AttackType;
   element: Element;
@@ -225,6 +277,10 @@ export type HitDef = {
   direct?: LunarStellarReaction;
   /** Lost if the member is swapped out before it lands */
   onFieldOnly?: boolean;
+  /** Elemental gauge units, for the aura layer */
+  gauge?: number;
+  /** For the aura layer */
+  icd?: { tag: string; group: string };
 };
 
 export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'enemy';
@@ -240,6 +296,11 @@ export type EffectDef = {
   /** Number of hits it boosts before it ends */
   charges?: number;
   modifiers: Modifier[];
+  /**
+   * Hits that belong to the effect, such as a summon's. Applying it again replaces the ones that
+   * have not landed
+   */
+  hits?: HitDef[];
 };
 
 export type Modifier = {
@@ -288,8 +349,9 @@ export type PendingHit = {
   frame: Frame;
   member: number;
   hit: HitDef;
-  label: string;
   reaction?: HitReaction;
+  /** Set for the hits of an effect */
+  effectId?: string;
 };
 
 export type PendingEffect = { frame: Frame; member: number; effectId: string };
