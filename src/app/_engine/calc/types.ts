@@ -159,6 +159,8 @@ export type MemberSetup = {
   artifacts: ArtifactSetup[];
   /** Answers to conditions the calculator cannot work out, by the ids the kits read */
   toggles?: Record<string, boolean>;
+  /** Energy at the start of the rotation, a full burst without it */
+  energy?: number;
 };
 
 /**
@@ -221,6 +223,8 @@ export type CharacterDef = PassiveDef & {
   abilities: AbilityDef[];
   /** Lunar and Stellar reactions this character turns the normal ones into */
   enables?: (LunarReaction | StellarReaction)[];
+  /** For the energy from particles, another element without it */
+  element?: Element;
 };
 
 // Kits: the hand-written code that turns a build into definitions
@@ -298,6 +302,10 @@ export type ListenerContext = {
   queueHit(hit: HitDef, delay: Frame, label: string): void;
   /** A Moondrift Harmony the kit causes by itself */
   harmony(contributors: number[]): void;
+  /** Particles that reach the team after `delay` frames (100 by default) */
+  particles(count: number, element: ParticleElement, delay?: Frame): void;
+  /** Flat energy for the owner, which Energy Recharge does not change */
+  energy(amount: number): void;
   /** Runs `run` after `delay` frames */
   later(delay: Frame, run: (context: ListenerContext) => void): void;
   /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */
@@ -329,6 +337,8 @@ export type AbilityDef = {
    * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
    */
   frames?: { default: Frame; [next: string]: Frame };
+  /** Energy the ability uses, the highest cost is also the most a member can hold */
+  energyCost?: number;
 };
 
 export type HitDef = {
@@ -403,6 +413,9 @@ export type MemberState = {
   counters: Record<string, number>;
   /** Frame each cooldown is ready again */
   cooldowns: Record<string, Frame>;
+  energy: number;
+  /** All energy received, including what did not fit */
+  received: number;
 };
 
 export type ActiveEffect = {
@@ -463,6 +476,13 @@ export type SimulationResult = {
   events: DamageEvent[];
   totalDamage: number;
   dps: number;
-  perMember: { characterId: number; damage: number; dps: number; share: number }[];
+  perMember: {
+    characterId: number;
+    damage: number;
+    dps: number;
+    share: number;
+    /** `received` includes what did not fit, so compare it with the bursts used */
+    energy: { start: number; received: number; end: number };
+  }[];
   warnings: string[];
 };

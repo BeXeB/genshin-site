@@ -1,7 +1,10 @@
 /**
  * Runs the action list: swaps, casts, effects, pending hits and listeners, in frame order. Hits
- * apply elements to the enemy, which causes the reactions. It does no damage math, the damage
- * layer plugs into the hooks.
+ * apply elements to the enemy, which causes the reactions, and particles fill energy. It does no
+ * damage math, the damage layer plugs into the hooks.
+ *
+ * Particle values and the off-field penalty from gcsim (https://github.com/genshinsim/gcsim),
+ * pkg/core/player/character/energy.go at commit f9fe5f2d, AGPL-3.0-or-later.
  */
 import { Icd } from './icd';
 import { REACTION_EFFECTS, ReactionHost, Reactions } from './reactions';
@@ -22,6 +25,7 @@ import {
   IcdGroup,
   ListenerContext,
   Modifier,
+  ParticleElement,
   PassiveDef,
   PendingEvent,
   PendingHit,
@@ -53,6 +57,8 @@ export type LogEntry = { frame: Frame } & (
   | { type: 'hitLost'; member: number; label: string }
   | { type: 'reaction'; reaction: Reaction; contributors: number[] }
   | { type: 'harmony'; contributors: number[] }
+  /** Particles or flat energy, `energy` is what the member holds after it */
+  | { type: 'energy'; member: number; amount: number; energy: number }
   | ({ type: 'effectStart' } & AppliedEffect)
   | ({ type: 'effectRefresh' } & AppliedEffect)
   | { type: 'effectEnd'; effectId: string; source: number; reason: EndReason }
@@ -70,7 +76,12 @@ export type TimelineHooks = {
     source: number,
     state: Readonly<GameState>
   ): (number | undefined)[] | undefined;
+  /** The member's Energy Recharge, 1 is 100% */
+  recharge?(member: number, state: Readonly<GameState>): number;
 };
+
+/** Frames until particles reach the team, as gcsim has it */
+const PARTICLE_DELAY = 100;
 
 export type TimelineResult = { log: LogEntry[]; warnings: string[]; state: GameState };
 
@@ -136,6 +147,7 @@ export function combineDefs(character: CharacterDef, ...passives: PassiveDef[]):
   return {
     abilities: character.abilities,
     enables: character.enables,
+    element: character.element,
     effects: all.flatMap((def) => def.effects),
     permanent: all.flatMap((def) => def.permanent ?? []),
     listeners: all.flatMap((def) => def.listeners ?? []),
@@ -159,6 +171,8 @@ class Timeline {
   private readonly warnings: string[] = [];
   private readonly reactions: Reactions;
   private readonly icd: Icd;
+  /** The most energy each member can hold, the cost of their burst */
+  private readonly maxEnergy: number[];
   private lastCast?: { def: AbilityDef; frame: Frame };
 
   constructor(
@@ -169,17 +183,24 @@ class Timeline {
     const enables = new Set<Reaction>(defs.flatMap((def) => def.enables ?? []));
     this.reactions = new Reactions(this.reactionHost(), enables, defs.length);
     this.icd = new Icd(icdGroups);
+    this.maxEnergy = defs.map((def) =>
+      Math.max(0, ...def.abilities.map((ability) => ability.energyCost ?? 0))
+    );
     this.state = {
       frame: 0,
       activeMember: 0,
       effects: [],
       pending: [],
-      members: defs.map(() => ({ counters: {}, cooldowns: {} })),
+      members: defs.map(() => ({ counters: {}, cooldowns: {}, energy: 0, received: 0 })),
       aura: this.reactions.aura,
     };
   }
 
   run(setup: Setup): TimelineResult {
+    this.state.members.forEach((memory, member) => {
+      const max = this.maxEnergy[member];
+      memory.energy = Math.min(setup.team[member]?.energy ?? max, max);
+    });
     this.defs.forEach((def, member) => def.permanent?.forEach((id) => this.apply(member, id)));
 
     setup.actions.forEach((action, index) => {
@@ -466,6 +487,13 @@ class Timeline {
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
       harmony: (contributors) => this.reactions.harmony(contributors),
+      particles: (count, element, delay = PARTICLE_DELAY) =>
+        this.queue({
+          frame: this.state.frame + delay,
+          member: owner,
+          run: () => this.collect(count, element),
+        }),
+      energy: (amount) => this.gain(owner, amount),
       // at least a frame later, so a repeating task cannot loop forever
       later: (delay, run) =>
         this.queue({ frame: this.state.frame + Math.max(delay, 1), member: owner, run }),
@@ -480,6 +508,33 @@ class Timeline {
       },
       warn: (message) => this.warnings.push(`frame ${this.state.frame}: ${message}`),
     };
+  }
+
+  /**
+   * A particle is worth 3 to a member of its element, 2 when neutral and 1 otherwise. Off the
+   * field it is worth 10% less per team member
+   */
+  private collect(count: number, element: ParticleElement): void {
+    const size = this.defs.length;
+    this.defs.forEach((def, member) => {
+      const value = element === 'neutral' ? 2 : def.element === element ? 3 : 1;
+      const offField = member === this.state.activeMember || size === 1 ? 1 : 1 - 0.1 * size;
+      const recharge = this.hooks.recharge?.(member, this.state) ?? 1;
+      this.gain(member, count * value * offField * recharge);
+    });
+  }
+
+  private gain(member: number, amount: number): void {
+    const memory = this.state.members[member];
+    memory.received += amount;
+    memory.energy = Math.min(memory.energy + amount, this.maxEnergy[member]);
+    this.log.push({
+      frame: this.state.frame,
+      type: 'energy',
+      member,
+      amount,
+      energy: memory.energy,
+    });
   }
 
   private emit(event: GameEvent): void {
@@ -547,6 +602,9 @@ class Timeline {
     this.checkTiming(ability, index);
     this.lastCast = { def, frame };
     this.log.push({ frame, type: 'ability', member, ability });
+    if (def.energyCost) {
+      this.spend(member, def.energyCost, index);
+    }
     // effects first, so an effect and a hit on the same frame work together
     for (const { offset, effectId } of def.effects) {
       this.queue({ frame: frame + offset, member, effectId });
@@ -560,6 +618,18 @@ class Timeline {
       })
     );
     this.emit({ type: 'ability', member, ability });
+  }
+
+  private spend(member: number, cost: number, index: number): void {
+    const memory = this.state.members[member];
+    // particles add up in fractions
+    if (memory.energy < cost - 1e-6) {
+      const energy = Math.floor(memory.energy * 10) / 10;
+      this.warnings.push(
+        `actions[${index}]: member ${member} has ${energy} of ${cost} energy for the burst`
+      );
+    }
+    memory.energy = Math.max(memory.energy - cost, 0);
   }
 }
 

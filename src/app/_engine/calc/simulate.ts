@@ -77,10 +77,12 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
     ),
   ];
 
-  const { warnings } = runTimeline(
+  const { warnings, state: end } = runTimeline(
     setup,
     defs,
     {
+      recharge: (member, state) =>
+        resolver(state)({ element: 'physical', attackType: 'other' }).stat(member, 'er'),
       snapshot: (effect, source, state) => {
         // the effect being applied does not count towards its own snapshot
         const others = state.effects.filter((e) => e.effectId !== effect.id || e.source !== source);
@@ -142,12 +144,20 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
     events,
     totalDamage,
     dps: totalDamage / seconds,
-    perMember: setup.team.map(({ characterId }, i) => ({
-      characterId,
-      damage: memberDamage[i],
-      dps: memberDamage[i] / seconds,
-      share: totalDamage ? memberDamage[i] / totalDamage : 0,
-    })),
+    perMember: setup.team.map(({ characterId, energy }, i) => {
+      const max = Math.max(0, ...defs[i].abilities.map((ability) => ability.energyCost ?? 0));
+      return {
+        characterId,
+        damage: memberDamage[i],
+        dps: memberDamage[i] / seconds,
+        share: totalDamage ? memberDamage[i] / totalDamage : 0,
+        energy: {
+          start: Math.min(energy ?? max, max),
+          received: end.members[i].received,
+          end: end.members[i].energy,
+        },
+      };
+    }),
     warnings,
   };
 }

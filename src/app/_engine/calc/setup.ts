@@ -84,6 +84,9 @@ function validateMember(member: MemberSetup, data: GameData, at: string, errors:
       errors.push(`${at}: ${talent} talent level must be between 1 and 10`);
     }
   }
+  if (member.energy !== undefined && !(member.energy >= 0)) {
+    errors.push(`${at}: energy cannot be negative`);
+  }
   if (
     (character.profile.id === TRAVELER_ID || character.profile.id === AETHER_ID) &&
     !member.element
