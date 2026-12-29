@@ -7,7 +7,7 @@
  * pkg/core/player/character/energy.go at commit f9fe5f2d, AGPL-3.0-or-later.
  */
 import { Icd } from './icd';
-import { REACTION_EFFECTS, ReactionHost, Reactions } from './reactions';
+import { MOONDRIFTS, REACTION_EFFECTS, ReactionHost, Reactions } from './reactions';
 import {
   AbilityAction,
   AbilityDef,
@@ -133,6 +133,11 @@ export function matchesHit(only: Modifier['only'], hit: HitInfo): boolean {
   );
 }
 
+/** Whether the `while` condition of an effect holds, given the effects on the field */
+export function conditionHolds(def: EffectDef, effects: readonly ActiveEffect[]): boolean {
+  return !def.while || effects.some((effect) => effect.effectId === def.while);
+}
+
 /** The active effects that change a hit of `member` */
 export function effectsOnHit(
   defs: CharacterDef[],
@@ -143,6 +148,7 @@ export function effectsOnHit(
   return state.effects.filter((effect) => {
     const def = defs[effect.source].effects.find((e) => e.id === effect.effectId)!;
     return (
+      conditionHolds(def, state.effects) &&
       appliesTo(def.appliesTo, effect.source, member, state.activeMember) &&
       def.modifiers.some((modifier) => matchesHit(modifier.only, hit))
     );
@@ -528,6 +534,7 @@ class Timeline {
         }
       },
       isActive: (effectId) => !!own(effectId),
+      moondrifts: () => this.state.effects.some((effect) => effect.effectId === MOONDRIFTS),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
       harmony: (contributors) => this.reactions.harmony(contributors, owner),

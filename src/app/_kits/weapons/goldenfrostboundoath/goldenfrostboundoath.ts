@@ -7,7 +7,7 @@
  */
 import { ListenerContext, WeaponKit } from '../../../_engine/calc/types';
 
-export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
+export const goldenFrostboundOath: WeaponKit = ({ refinement }) => {
   const geo = (value: number) => [
     { stat: 'dmgBonus' as const, value, only: { elements: ['geo' as const] } },
     {
@@ -17,10 +17,9 @@ export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
     },
   ];
   // the others get their share while there are Moondrifts around
-  const moondrifts = toggles['moondrifts'] !== false;
   const favor = (context: ListenerContext) => {
     context.apply('oath.self');
-    if (moondrifts) {
+    if (context.moondrifts()) {
       context.apply('oath.others');
     }
   };

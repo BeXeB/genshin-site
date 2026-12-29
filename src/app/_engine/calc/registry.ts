@@ -4,39 +4,194 @@ import { buildMember } from './stats/build-stats';
 import { GameData, validateSetup } from './setup';
 import { simulate } from './simulate';
 import { combineDefs } from './combat/timeline';
-import { CharacterDef, KitRegistry, Party, PassiveDef, Setup, SimulationResult } from './types';
+import { MOONDRIFTS } from './combat/reactions';
+import {
+  CharacterDef,
+  Element,
+  KitRegistry,
+  Listener,
+  ListenerContext,
+  Party,
+  PassiveDef,
+  Reaction,
+  Setup,
+  SimulationResult,
+  Stat,
+} from './types';
 
-/**
- * Two Geo members: a shielded character deals 15% more damage and their damage lowers enemy Geo
- * RES by 20%. A shield is not tracked, so this needs the member's `shielded` toggle.
- */
-function geoResonance(): PassiveDef {
+/** Frames in a second */
+const SECOND = 60;
+
+/** Team-wide ATK, Max HP or EM bonus, from two members of an element */
+function teamBonus(id: string, stat: Stat, value: number): PassiveDef {
+  return {
+    effects: [{ id, appliesTo: 'team', modifiers: [{ stat, value }] }],
+    permanent: [id],
+  };
+}
+
+/** Shattering Ice: CRIT Rate +15% against Cryo or Frozen enemies, for the hit that checks it */
+function shatteringIce(): PassiveDef {
   return {
     effects: [
       {
-        id: 'resonance.geo.dmg',
-        appliesTo: 'self',
-        modifiers: [{ stat: 'dmgBonus', value: 0.15 }],
-      },
-      {
-        id: 'resonance.geo.shred',
-        appliesTo: 'enemy',
-        duration: 15 * 60,
-        modifiers: [{ stat: 'resReduction', value: 0.2, only: { elements: ['geo'] } }],
+        id: 'elementResonance.cryo.cr',
+        appliesTo: 'team',
+        duration: 1,
+        modifiers: [{ stat: 'cr', value: 0.15 }],
       },
     ],
-    permanent: ['resonance.geo.dmg'],
     listeners: [
       {
-        on: 'damage',
-        run: (event, context) => {
-          if (event.member === context.owner) {
-            context.apply('resonance.geo.shred');
+        on: 'hit',
+        run: (_event, context) => {
+          if (context.state.aura.has('cryo', 'frozen')) {
+            context.apply('elementResonance.cryo.cr');
           }
         },
       },
     ],
   };
+}
+
+/** Runs on every reaction of the team. Standalone reactions come as reaction damage */
+function onReaction(run: (reaction: Reaction, context: ListenerContext) => void): Listener[] {
+  return [
+    { on: 'reaction', run: (event, context) => run(event.reaction, context) },
+    { on: 'reactionDamage', run: (event, context) => run(event.reaction, context) },
+  ];
+}
+
+const GREENERY_STRONG: Reaction[] = ['burning', 'quicken', 'bloom', 'lunar-bloom'];
+const GREENERY_WEAK: Reaction[] = ['aggravate', 'spread', 'hyperbloom', 'burgeon'];
+const HIGH_VOLTAGE: Reaction[] = [
+  'superconduct',
+  'stellar-conduct',
+  'overloaded',
+  'electro-charged',
+  'lunar-charged',
+  'quicken',
+  'aggravate',
+  'hyperbloom',
+];
+
+/** Sprawling Greenery: EM +50 for the team, and 30 or 20 EM for 6s after some reactions */
+function sprawlingGreenery(): PassiveDef {
+  const buff = (id: string, value: number) => ({
+    id,
+    appliesTo: 'team' as const,
+    duration: 6 * SECOND,
+    modifiers: [{ stat: 'em' as const, value }],
+  });
+  return {
+    effects: [
+      {
+        id: 'elementResonance.dendro.em',
+        appliesTo: 'team',
+        modifiers: [{ stat: 'em', value: 50 }],
+      },
+      buff('elementResonance.dendro.em30', 30),
+      buff('elementResonance.dendro.em20', 20),
+    ],
+    permanent: ['elementResonance.dendro.em'],
+    listeners: onReaction((reaction, context) => {
+      if (GREENERY_STRONG.includes(reaction)) {
+        context.apply('elementResonance.dendro.em30');
+      } else if (GREENERY_WEAK.includes(reaction)) {
+        context.apply('elementResonance.dendro.em20');
+      }
+    }),
+  };
+}
+
+/** High Voltage: an Electro particle for some reactions, at most one every 5s */
+function highVoltage(): PassiveDef {
+  return {
+    effects: [],
+    listeners: onReaction((reaction, context) => {
+      if (
+        HIGH_VOLTAGE.includes(reaction) &&
+        context.offCooldown('elementResonance.electro', 5 * SECOND)
+      ) {
+        context.particles(1, 'electro');
+      }
+    }),
+  };
+}
+
+/**
+ * Geo with a shield or Moondrifts: the team deals 15% more. A shield is part of the setup, so
+ * without one the bonus only counts while Moondrifts are on the field
+ */
+function geoBuff(shield: boolean): PassiveDef {
+  return {
+    effects: [
+      {
+        id: 'elementResonance.geo.buff',
+        appliesTo: 'team',
+        ...(shield ? {} : { while: MOONDRIFTS }),
+        modifiers: [{ stat: 'dmgBonus', value: 0.15 }],
+      },
+    ],
+    permanent: ['elementResonance.geo.buff'],
+  };
+}
+
+/** With a shield or Moondrifts, any member's damage lowers the enemy's Geo RES by 20% for 15s */
+function geoShred(shield: boolean): PassiveDef {
+  return {
+    effects: [
+      {
+        id: 'elementResonance.geo.shred',
+        appliesTo: 'enemy',
+        duration: 15 * SECOND,
+        modifiers: [{ stat: 'resReduction', value: 0.2, only: { elements: ['geo'] } }],
+      },
+    ],
+    listeners: [
+      {
+        on: 'damage',
+        run: (_event, context) => {
+          if (shield || context.moondrifts()) {
+            context.apply('elementResonance.geo.shred');
+          }
+        },
+      },
+    ],
+  };
+}
+
+/**
+ * Passives of the team's resonances, by member. A resonance needs two members of an element.
+ * Team-wide effects are hosted once, by the first member of their element.
+ */
+function resonancePassives(elements: Element[], shielded: boolean[]): PassiveDef[][] {
+  const passives: PassiveDef[][] = elements.map(() => []);
+  const count = (element: Element) => elements.filter((e) => e === element).length;
+  const host = (element: Element) => elements.indexOf(element);
+  const add = (element: Element, def: PassiveDef) => passives[host(element)].push(def);
+
+  if (count('pyro') >= 2) {
+    add('pyro', teamBonus('elementResonance.pyro.atk', 'atkPct', 0.25));
+  }
+  if (count('hydro') >= 2) {
+    add('hydro', teamBonus('elementResonance.hydro.hp', 'hpPct', 0.25));
+  }
+  if (count('cryo') >= 2) {
+    add('cryo', shatteringIce());
+  }
+  if (count('dendro') >= 2) {
+    add('dendro', sprawlingGreenery());
+  }
+  if (count('electro') >= 2) {
+    add('electro', highVoltage());
+  }
+  if (count('geo') >= 2) {
+    const geo = elements.flatMap((element, index) => (element === 'geo' ? [index] : []));
+    const shield = shielded.some(Boolean);
+    passives[geo[0]].push(geoBuff(shield), geoShred(shield));
+  }
+  return passives;
 }
 
 /**
@@ -86,12 +241,16 @@ export type BuiltDefs = { defs: CharacterDef[]; warnings: string[] };
 export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): BuiltDefs {
   const warnings: string[] = [];
   const builds = setup.team.map((member) => buildMember(member, data));
+  const elements = builds.map((build) => build.element);
   const party: Party = {
-    elements: builds.map((build) => build.element),
+    elements,
     moonsign: setup.team.filter((m) => registry.characters[m.characterId]?.moonsign).length,
     hexerei: setup.team.filter((m) => registry.characters[m.characterId]?.hexerei).length,
   };
-  const geo = party.elements.filter((element) => element === 'geo').length;
+  const resonances = resonancePassives(
+    elements,
+    setup.team.map((member) => member.toggles?.['shielded'] === true)
+  );
 
   const defs = setup.team.map((member, index) => {
     const { talents, element, sets } = builds[index];
@@ -123,9 +282,7 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
         warnings.push(`${name}: the bonus of artifact set ${setId} is not modelled`);
       }
     }
-    if (geo >= 2 && input.toggles['shielded'] === true) {
-      passives.push(geoResonance());
-    }
+    passives.push(...resonances[index]);
 
     const def: CharacterDef = {
       ...combineDefs(

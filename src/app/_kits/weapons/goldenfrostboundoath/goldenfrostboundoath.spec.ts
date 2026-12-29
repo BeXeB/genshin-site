@@ -1,16 +1,25 @@
 import { combineDefs, runTimeline } from '../../../_engine/calc/combat/timeline';
-import { CharacterDef, Setup, WeaponKit } from '../../../_engine/calc/types';
+import { MOONDRIFTS } from '../../../_engine/calc/combat/reactions';
+import { Action, CharacterDef, Setup, WeaponKit } from '../../../_engine/calc/types';
 import { goldenFrostboundOath } from './goldenfrostboundoath';
 
-/** An ability that causes a Moondrift Harmony without hitting anything itself */
+/** Causes a Moondrift Harmony, and a `moondrifts` ability that puts Moondrifts on the team */
 const harmonist: CharacterDef = {
-  abilities: [{ id: 'harmony', frames: { default: 0 }, hits: [], effects: [] }],
+  abilities: [
+    { id: 'harmony', frames: { default: 0 }, hits: [], effects: [] },
+    {
+      id: 'moondrifts',
+      frames: { default: 0 },
+      hits: [],
+      effects: [{ offset: 0, effectId: MOONDRIFTS }],
+    },
+  ],
   effects: [],
   listeners: [
     {
       on: 'ability',
       run: (event, context) => {
-        if (event.member === context.owner) {
+        if (event.member === context.owner && event.ability === 'harmony') {
           context.harmony([context.owner]);
         }
       },
@@ -20,28 +29,37 @@ const harmonist: CharacterDef = {
 
 const wearer = combineDefs(
   harmonist,
-  goldenFrostboundOath({ refinement: 1, toggles: {} } as unknown as Parameters<WeaponKit>[0])
+  goldenFrostboundOath({ refinement: 1 } as Parameters<WeaponKit>[0])
 );
 
-/** The buffs that start when `member` causes a Harmony, the first member wears the bow */
-function buffs(member: number) {
+/** The oath buffs that start when the actions run, the first member wears the bow */
+function buffs(actions: Action[]) {
   const setup: Setup = {
     team: [],
     enemy: { level: 100, resistance: {} },
     duration: 100,
-    actions: [{ type: 'ability', member, ability: 'harmony' }],
+    actions,
   };
   return runTimeline(setup, [wearer, harmonist]).log.flatMap((e) =>
-    e.type === 'effectStart' && e.effectId !== 'oath.def' ? [[e.frame, e.effectId]] : []
+    e.type === 'effectStart' && e.effectId.startsWith('oath.') && e.effectId !== 'oath.def'
+      ? [[e.frame, e.effectId]]
+      : []
   );
 }
 
+const harmony = (member: number): Action => ({ type: 'ability', member, ability: 'harmony' });
+const moondrifts: Action = { type: 'ability', member: 0, ability: 'moondrifts' };
+
 describe('goldenFrostboundOath', () => {
-  it('triggers from a Harmony hit of the wearer only', () => {
-    expect(buffs(0)).toEqual([
+  it('buffs the wearer on a Harmony, and the others only while Moondrifts are on the field', () => {
+    expect(buffs([moondrifts, harmony(0)])).toEqual([
       [23, 'oath.self'],
       [23, 'oath.others'],
     ]);
-    expect(buffs(1)).toEqual([]);
+    expect(buffs([harmony(0)])).toEqual([[23, 'oath.self']]);
+  });
+
+  it('triggers from a Harmony of the wearer only', () => {
+    expect(buffs([moondrifts, harmony(1)])).toEqual([]);
   });
 });

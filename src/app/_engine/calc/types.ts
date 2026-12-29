@@ -311,6 +311,8 @@ export type ListenerContext = {
   /** Makes an active effect of the owner last longer */
   extend(effectId: string, duration: Frame): void;
   isActive(effectId: string): boolean;
+  /** Whether Moondrifts from Lunar-Crystallize are on the field */
+  moondrifts(): boolean;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
   /** A Moondrift Harmony the kit causes by itself */
   harmony(contributors: number[]): void;
@@ -395,6 +397,8 @@ export type EffectDef = {
   maxStacks?: number;
   /** Number of hits it boosts before it ends */
   charges?: number;
+  /** Only counts while an effect of this id is on the field, from any source */
+  while?: string;
   modifiers: Modifier[];
   /**
    * Hits that belong to the effect, such as a summon's. Applying it again replaces the ones that

@@ -1,5 +1,5 @@
 /** Resolves a member's or the enemy's stats from the builds and the active effects */
-import { appliesTo, HitInfo, matchesHit } from '../combat/timeline';
+import { appliesTo, conditionHolds, HitInfo, matchesHit } from '../combat/timeline';
 import { ActiveEffect, CharacterDef, EffectTarget, Modifier, Stat } from '../types';
 
 /** Modifiers that are on, with the member they come from */
@@ -24,15 +24,19 @@ export function statSources(
       modifiers,
       stacks: 1,
     })),
-    ...effects.map((effect): StatSource => {
+    ...effects.flatMap((effect): StatSource[] => {
       const def = defs[effect.source].effects.find((e) => e.id === effect.effectId)!;
-      return {
-        owner: effect.source,
-        target: def.appliesTo,
-        modifiers: def.modifiers,
-        stacks: effect.stacks,
-        snapshot: effect.snapshot,
-      };
+      return conditionHolds(def, effects)
+        ? [
+            {
+              owner: effect.source,
+              target: def.appliesTo,
+              modifiers: def.modifiers,
+              stacks: effect.stacks,
+              snapshot: effect.snapshot,
+            },
+          ]
+        : [];
     }),
   ];
 }

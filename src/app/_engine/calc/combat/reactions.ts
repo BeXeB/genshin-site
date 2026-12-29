@@ -19,6 +19,8 @@ import {
   ReactionHit,
 } from '../types';
 
+/** Moondrifts from Lunar-Crystallize, on the field for 9s */
+export const MOONDRIFTS = 'reaction.moondrifts';
 /** Frames of the three hits of a Moondrift Harmony after it triggers */
 const HARMONY_HITS = [23, 35, 47];
 const MOONDRIFT_DURATION = 9 * 60;
@@ -38,6 +40,12 @@ const BURNING_GROUP = 'ElementReaction_Burning_Attenuation';
 
 /** Debuffs and buffs that reactions themselves put up, available to every member */
 export const REACTION_EFFECTS: EffectDef[] = [
+  {
+    id: MOONDRIFTS,
+    appliesTo: 'team',
+    duration: MOONDRIFT_DURATION,
+    modifiers: [],
+  },
   {
     id: 'reaction.superconduct',
     appliesTo: 'enemy',
@@ -588,10 +596,12 @@ export class Reactions {
 
     if (frame >= drifts.until) {
       drifts.until = frame + MOONDRIFT_DURATION;
+      this.host.applyEffect(a.member, MOONDRIFTS);
     } else if (drifts.count >= 3 && frame >= drifts.ready) {
       drifts.count -= 3;
       drifts.ready = frame + 37;
       drifts.until = frame + MOONDRIFT_DURATION;
+      this.host.applyEffect(a.member, MOONDRIFTS);
       this.harmony([...drifts.contributors], a.member);
       drifts.contributors.clear();
     }
