@@ -5,8 +5,8 @@
  * internal/characters/linnea at commit f9fe5f2d. Copyright (c) 2021 The gcsim contributors,
  * AGPL-3.0-or-later. Rewritten in TypeScript, see THIRD_PARTY_NOTICES.md.
  *
- * Toggle `moondrifts` (on by default): Moondrifts are near Lumi, so it uses Heavy Overdrive Hammer.
- * Turns Crystallize into Lunar-Crystallize.
+ * Super Power Form attacks follow gcsim's pound, pound, heavy cycle. The heavy only uses Heavy
+ * Overdrive Hammer while Moondrifts are on field, and the cycle only moves on while they are.
  * Not modelled: aimed shots, plunges, the burst's healing.
  */
 import {
@@ -38,14 +38,20 @@ const C1_MAX = 18;
 /** Recasts until the Ultimate Power Form, then Million Ton Crush hits */
 const ULTIMATE_SUMMON = 92;
 const MILLION_HITMARK = ULTIMATE_SUMMON + 31;
+const SKILL_SUMMON = 62;
+const BURST_SUMMON = 92;
+/** Super Power Form: the first attack, then the gap after each attack by its index % 3 (gcsim) */
+const SUPER_FIRST = 122;
+const SUPER_GAP: Frame[] = [62, 122, 90];
+/** Each cast bumps it, so the attacks of an older summon stop */
+const SUPER_GEN = 'lumi.gen';
 
 export const linnea: CharacterKit = (input) => {
-  const { constellation, ascension, party, toggles } = input;
+  const { constellation, ascension, party } = input;
   const talent = talentReader(input);
   const attack = attackReader(input);
   const gleam = party.moonsign >= 2;
   const c6 = constellation >= 6;
-  const moondrifts = toggles['moondrifts'] !== false;
   const duration = talent('combat2', 'param4') * 60;
   const geoAndHydro = party.elements.flatMap((element, member) =>
     element === 'geo' || element === 'hydro' ? [member] : []
@@ -73,14 +79,6 @@ export const linnea: CharacterKit = (input) => {
     tag: 'linnea.million',
   });
 
-  // Super Power Form: heavy, pound, pound while there are Moondrifts, else only pounds
-  const superHits: HitDef[] = [];
-  const pattern = moondrifts ? [122, 62, 122, 90] : [122, 122];
-  for (let at = pattern[0], i = 0; at < duration; i++) {
-    const heavyTurn = moondrifts && i % 3 === 0;
-    superHits.push(...(heavyTurn ? [heavy(at)] : pound(at)));
-    at += moondrifts ? pattern[1 + (i % 3)] : pattern[1];
-  }
   const standardHits = (first: Frame): HitDef[] => {
     const hits: HitDef[] = [];
     for (let at = first; at < duration; at += 120) {
@@ -96,7 +94,7 @@ export const linnea: CharacterKit = (input) => {
     only: { reactions: ['lunar-crystallize'] },
   };
 
-  const summon = (id: string, hits: HitDef[]): EffectDef => ({
+  const summon = (id: string, hits: HitDef[] = []): EffectDef => ({
     id,
     appliesTo: 'self',
     duration,
@@ -104,7 +102,8 @@ export const linnea: CharacterKit = (input) => {
     hits,
   });
   const effects: EffectDef[] = [
-    summon(LUMI, superHits),
+    // Super Power Form attacks are queued by the cast, see superAttack
+    summon(LUMI),
     summon(LUMI_STANDARD, standardHits(31 + 48)),
     summon(LUMI_BURST_STANDARD, standardHits(48)),
     { id: STANDARD_FORM, appliesTo: 'self', duration, modifiers: [] },
@@ -201,6 +200,32 @@ export const linnea: CharacterKit = (input) => {
   const perUse = c6 ? 2 : 1;
   const scale = c6 ? 1.5 : 1;
 
+  const superLive = (context: ListenerContext, gen: number) => context.count(SUPER_GEN, 0) === gen;
+  const strike = (context: ListenerContext, gen: number, hit: HitDef) => {
+    if (superLive(context, gen)) {
+      context.queueHit(hit, 0, LUMI);
+    }
+  };
+  /** Index 2 of the cycle is the heavy, but only while Moondrifts are on field */
+  const superAttack = (context: ListenerContext, gen: number, until: Frame, index: number) => {
+    if (!superLive(context, gen) || context.state.frame >= until) {
+      return;
+    }
+    const [first, second] = index % 3 === 2 && context.moondrifts() ? [heavy(0)] : pound(0);
+    strike(context, gen, first);
+    if (second) {
+      context.later(second.offset, (later) => strike(later, gen, second));
+    }
+    const next = index + (context.moondrifts() ? 1 : 0);
+    context.later(SUPER_GAP[next % 3], (later) => superAttack(later, gen, until, next));
+  };
+  /** `offset` is when Lumi is summoned, from the cast */
+  const startSuper = (context: ListenerContext, gen: number, offset: Frame) => {
+    const until = context.state.frame + offset + duration;
+    const index = 1 + (context.moondrifts() ? 1 : 0);
+    context.later(offset + SUPER_FIRST, (later) => superAttack(later, gen, until, index));
+  };
+
   const listeners: Listener[] = [
     particleDrop('geo', particleCounts(input, 'UNIQUE_Linnea_GenerateElemBall')[0], 9 * 60, (hit) =>
       ['linnea.pound', 'linnea.heavy', 'linnea.million'].includes(hit.tag ?? '')
@@ -213,7 +238,15 @@ export const linnea: CharacterKit = (input) => {
         if (event.member !== context.owner || !casts.includes(event.ability)) {
           return;
         }
+        // read before the removals, the burst is the Standard Form one only while it is on
+        const standard = context.isActive(STANDARD_FORM);
         [LUMI, LUMI_STANDARD, LUMI_BURST_STANDARD, STANDARD_FORM, SHRED].forEach(context.remove);
+        const gen = context.count(SUPER_GEN);
+        if (event.ability === 'skill') {
+          startSuper(context, gen, SKILL_SUMMON);
+        } else if (event.ability === 'burst' && !standard) {
+          startSuper(context, gen, BURST_SUMMON);
+        }
         if (constellation >= 1 && event.ability !== 'burst') {
           grantStacks(context);
         }
@@ -291,7 +324,8 @@ export const linnea: CharacterKit = (input) => {
       id: 'skill',
       kind: 'skill',
       hits: [],
-      effects: lumi(62, LUMI),
+      effects: lumi(SKILL_SUMMON, LUMI),
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 44, n1: 33, burst: 15, swap: 13 },
     },
     {
@@ -305,9 +339,10 @@ export const linnea: CharacterKit = (input) => {
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param6') * 60,
       energyCost: cost,
       hits: [],
-      effects: lumi(92, LUMI),
+      effects: lumi(BURST_SUMMON, LUMI),
       frames: burstFrames,
     },
     {
@@ -315,9 +350,10 @@ export const linnea: CharacterKit = (input) => {
       id: 'burst',
       kind: 'burst',
       requires: STANDARD_FORM,
+      cooldown: talent('combat3', 'param6') * 60,
       energyCost: cost,
       hits: [],
-      effects: lumi(92, LUMI_BURST_STANDARD, STANDARD_FORM),
+      effects: lumi(BURST_SUMMON, LUMI_BURST_STANDARD, STANDARD_FORM),
       frames: burstFrames,
     },
   ];

@@ -1,6 +1,12 @@
 import { buildDefs } from '../../../_engine/calc/registry';
 import { simulate } from '../../../_engine/calc/simulate';
-import { FAVONIUS_WARBOW, LINNEA, illugaSetup, testData } from '../../../_engine/calc/test-data';
+import {
+  FAVONIUS_WARBOW,
+  LINNEA,
+  columbinaSetup,
+  illugaSetup,
+  testData,
+} from '../../../_engine/calc/test-data';
 import { runTimeline } from '../../../_engine/calc/combat/timeline';
 import { Action, ArtifactSetup, MemberSetup, Setup } from '../../../_engine/calc/types';
 import { KITS } from '../../index';
@@ -26,6 +32,8 @@ describe('Linnea', () => {
 
   const wait = (frames: number): Action => ({ type: 'wait', frames });
 
+  const swap = (member: number): Action => ({ type: 'swap', member });
+
   function run(member: MemberSetup, actions: Action[], others: MemberSetup[] = []) {
     const setup: Setup = {
       team: [member, ...others],
@@ -41,11 +49,27 @@ describe('Linnea', () => {
   const frames = (events: { frame: number; label: string }[], label: string) =>
     events.filter((e) => e.label.startsWith(label)).map((e) => e.frame);
 
-  it('attacks with Lumi and replaces it on a new cast', () => {
-    const { events } = run(linneaSetup(0), [cast('skill'), wait(400), cast('skill')]);
+  /** Hits of Lumi's Super Power Form, the pounds and heavies */
+  const superFrames = (events: { frame: number; label: string }[]) =>
+    events.filter((e) => e.label === 'linnea.lumi').map((e) => e.frame);
 
-    // summoned at 62, the first hammer 122 frames later, the old Lumi stops at 400
-    expect(frames(events, 'linnea.lumi').slice(0, 7)).toEqual([184, 246, 267, 368, 389, 584, 646]);
+  it('attacks with Lumi and replaces it on a new cast', () => {
+    // the second cast waits for the 18s cooldown, then summons the new Lumi at 1080 + 62
+    const { events } = run(linneaSetup(0), [cast('skill'), wait(400), cast('skill')]);
+    const lumi = superFrames(events);
+
+    // summoned at 62, the first pound 122 frames later, then pounds every 122 frames
+    expect(lumi.slice(0, 6)).toEqual([184, 205, 306, 327, 428, 449]);
+    expect(lumi.filter((f) => f >= 1080).slice(0, 3)).toEqual([1264, 1285, 1386]);
+  });
+
+  it('follows gcsim: two pounds, then a heavy, while Moondrifts are on the field', () => {
+    // Columbina's Hydro is the Hydro application that makes Lunar-Crystallize and Moondrifts
+    const actions = [swap(2), cast('skill', 2), swap(0), cast('skill.ultimate'), cast('skill')];
+    const { events } = run(linneaSetup(0), actions, [illugaSetup(), columbinaSetup()]);
+
+    // with Moondrifts the first attack is the heavy, then two pounds, then the heavy again
+    expect(superFrames(events).slice(0, 7)).toEqual([426, 488, 509, 610, 631, 700, 762]);
   });
 
   it('keeps the Standard Power Form when the burst follows Million Ton Crush', () => {
