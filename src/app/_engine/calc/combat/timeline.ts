@@ -642,10 +642,24 @@ class Timeline {
 
   private cast(action: AbilityAction, index: number): void {
     const { member, ability } = action;
-    const def = this.pick(member, ability, index);
+    let def = this.pick(member, ability, index);
+    if (def.cooldown !== undefined) {
+      const ready = this.state.members[member].cooldowns[cooldownKey(def)] ?? 0;
+      if (ready > this.state.frame) {
+        this.warnings.push(
+          `actions[${index}]: ${ability} is on cooldown, so it waits ${ready - this.state.frame} frames`
+        );
+        this.advance(ready);
+        // the stance can change while waiting
+        def = this.pick(member, ability, index);
+      }
+    }
     const { frame } = this.state;
     this.lastCast = { def, frame, member };
     this.log.push({ frame, type: 'ability', member, ability });
+    if (def.cooldown !== undefined) {
+      this.state.members[member].cooldowns[cooldownKey(def)] = frame + def.cooldown;
+    }
     if (def.energyCost) {
       this.spend(member, def.energyCost, index);
     }
@@ -691,6 +705,11 @@ class Timeline {
 
 function hitLabel(name: string, index: number, hits: HitDef[]): string {
   return hits.length > 1 ? `${name} #${index + 1}` : name;
+}
+
+/** The versions of one kind, like the skill and its stance version, share a cooldown */
+function cooldownKey(def: AbilityDef): string {
+  return `ability:${def.kind ?? def.id}`;
 }
 
 /**

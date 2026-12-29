@@ -506,11 +506,13 @@ export const columbina: CharacterKit = (input) => {
         },
       ],
       effects: [{ offset: 21, effectId: RIPPLES }],
+      cooldown: talent('combat2', 'param10') * 60,
       frames: { default: 41, charged: 40, skill: 28, burst: 28, swap: 26 },
     },
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param4') * 60,
       energyCost: talent('combat3', 'param5'),
       hits: [hydro(110, 'burst', 'Avatar_Columbina_ElementalBurst_Trigger', 'param1', 'combat3')],
       effects: [{ offset: 86, effectId: DOMAIN }],

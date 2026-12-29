@@ -336,10 +336,11 @@ export const zibai: CharacterKit = (input) => {
       kind: 'skill',
       hits: [],
       effects: [],
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 52, n1: 28, skill: 28, burst: 29 },
     },
     {
-      // Spirit Steed's Stride
+      // Spirit Steed's Stride, the special skills have no cooldown
       id: 'skill',
       kind: 'skill',
       requires: STANCE,
@@ -350,6 +351,7 @@ export const zibai: CharacterKit = (input) => {
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param3') * 60,
       energyCost: talent('combat3', 'param4'),
       hits: burst,
       effects: [],

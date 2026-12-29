@@ -361,6 +361,8 @@ export type AbilityDef = {
   framesWithout?: { effectId: string; frames: { [next: string]: Frame } };
   /** Energy the ability uses, the highest cost is also the most a member can hold */
   energyCost?: number;
+  /** Frames the skill stays on cooldown after a cast. Casts wait for it, and versions of a kind share it */
+  cooldown?: Frame;
 };
 
 export type HitDef = {

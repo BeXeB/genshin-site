@@ -148,6 +148,7 @@ export const illuga: CharacterKit = (input) => {
       kind: 'skill',
       hits: [skillHit(27, 'Illuga_ElementalArt_Click_Bullet', 'param1', 'param2')],
       effects: [oath(24)],
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 47, n1: 38, burst: 38, swap: 36 },
     },
     {
@@ -155,11 +156,13 @@ export const illuga: CharacterKit = (input) => {
       kind: 'skill',
       hits: [skillHit(36, 'Illuga_ElementalArt_Charge_Bullet', 'param3', 'param4')],
       effects: [oath(33)],
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 58, n1: 50, burst: 50, swap: 49 },
     },
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param8') * 60,
       energyCost: talent('combat3', 'param9'),
       hits: [
         geo(

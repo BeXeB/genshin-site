@@ -242,4 +242,58 @@ describe('runTimeline', () => {
     expect(warnings).toEqual(['actions[2]: starts after the duration, not counted']);
     expect(() => run([def], [cast('n1')])).toThrowError(/cannot use 'n1'/);
   });
+
+  it('waits for the cooldown of a skill before casting it again', () => {
+    const def = member({
+      abilities: [
+        { id: 'skill', frames: { default: 0 }, hits: [hit(0)], effects: [], cooldown: 100 },
+      ],
+    });
+    const { log, warnings } = run([def], [cast('skill'), wait(40), cast('skill')]);
+
+    expect(hits(log)).toEqual([
+      [0, 'skill', []],
+      [100, 'skill', []],
+    ]);
+    expect(warnings).toEqual(['actions[2]: skill is on cooldown, so it waits 60 frames']);
+  });
+
+  it('shares the cooldown between the versions of one skill', () => {
+    const def = member({
+      abilities: [
+        {
+          id: 'skill',
+          kind: 'skill',
+          frames: { default: 0 },
+          hits: [],
+          effects: [{ offset: 0, effectId: 'stance' }],
+          cooldown: 100,
+        },
+        {
+          id: 'skill.hold',
+          kind: 'skill',
+          frames: { default: 0 },
+          requires: 'stance',
+          hits: [hit(0)],
+          effects: [],
+          cooldown: 100,
+        },
+      ],
+      effects: [buff('stance', { appliesTo: 'self', duration: 500 })],
+    });
+    const { log, warnings } = run([def], [cast('skill'), wait(40), cast('skill.hold')]);
+
+    expect(hits(log)).toEqual([[100, 'skill.hold', ['stance']]]);
+    expect(warnings).toEqual(['actions[2]: skill.hold is on cooldown, so it waits 60 frames']);
+  });
+
+  it('does not wait for an ability without a cooldown', () => {
+    const def = member({
+      abilities: [{ id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] }],
+    });
+    const { log, warnings } = run([def], [cast('attack'), wait(40), cast('attack')]);
+
+    expect(hits(log).map((h) => h[0])).toEqual([0, 40]);
+    expect(warnings).toEqual([]);
+  });
 });
