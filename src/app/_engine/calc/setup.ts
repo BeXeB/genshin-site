@@ -110,21 +110,19 @@ function validateMember(member: MemberSetup, data: GameData, at: string, errors:
   validateArtifacts(member.artifacts, at, errors);
 }
 
-/** Actions that are out of order or could not be done in game */
+/** Actions that refer to a missing member, or to one that is not on the field */
 export function validateActions(setup: Setup): string[] {
   const errors: string[] = [];
   const isMember = (index: number) => isIntegerIn(index, 0, setup.team.length - 1);
   let activeMember = 0;
-  let previousFrame = 0;
 
   setup.actions.forEach((action, index) => {
     const at = `actions[${index}]`;
-    if (!isIntegerIn(action.frame, 0, setup.duration - 1)) {
-      errors.push(`${at}: frame ${action.frame} is outside of the duration`);
-    } else if (action.frame < previousFrame) {
-      errors.push(`${at}: frame ${action.frame} is before the previous action`);
-    } else {
-      previousFrame = action.frame;
+    if (action.type === 'wait') {
+      if (!Number.isInteger(action.frames) || action.frames <= 0) {
+        errors.push(`${at}: wait must be a positive number of frames`);
+      }
+      return;
     }
 
     if (!isMember(action.member)) {

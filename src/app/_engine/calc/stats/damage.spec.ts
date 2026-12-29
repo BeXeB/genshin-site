@@ -101,17 +101,23 @@ describe('simulate', () => {
   };
   const illuga: CharacterDef = {
     abilities: [
-      { id: 'skill', hits: [scaled], effects: [] },
+      { id: 'skill', frames: { default: 0 }, hits: [scaled], effects: [] },
       {
         id: 'burst',
+        frames: { default: 0 },
         hits: [],
         effects: [
           { offset: 0, effectId: 'snapshot' },
           { offset: 0, effectId: 'live' },
         ],
       },
-      { id: 'em', hits: [], effects: [{ offset: 0, effectId: 'em' }] },
-      { id: 'shred', hits: [], effects: [{ offset: 0, effectId: 'shred' }] },
+      { id: 'em', frames: { default: 0 }, hits: [], effects: [{ offset: 0, effectId: 'em' }] },
+      {
+        id: 'shred',
+        frames: { default: 0 },
+        hits: [],
+        effects: [{ offset: 0, effectId: 'shred' }],
+      },
     ],
     effects: [
       {
@@ -134,7 +140,10 @@ describe('simulate', () => {
     return {
       ...teamSetup(),
       duration: 120,
-      actions: abilities.map((ability, i) => ({ frame: i, type: 'ability', member: 0, ability })),
+      actions: abilities.flatMap((ability, i): Setup['actions'] => [
+        ...(i > 0 ? [{ type: 'wait' as const, frames: 1 }] : []),
+        { type: 'ability', member: 0, ability },
+      ]),
     };
   }
 

@@ -18,12 +18,13 @@ describe('Linnea', () => {
     };
   }
 
-  const cast = (frame: number, ability: string): Action => ({
-    frame,
+  const cast = (ability: string, member = 0): Action => ({
     type: 'ability',
-    member: 0,
+    member,
     ability,
   });
+
+  const wait = (frames: number): Action => ({ type: 'wait', frames });
 
   function run(member: MemberSetup, actions: Action[], others: MemberSetup[] = []) {
     const setup: Setup = {
@@ -41,14 +42,14 @@ describe('Linnea', () => {
     events.filter((e) => e.label.startsWith(label)).map((e) => e.frame);
 
   it('attacks with Lumi and replaces it on a new cast', () => {
-    const { events } = run(linneaSetup(0), [cast(0, 'skill'), cast(400, 'skill')]);
+    const { events } = run(linneaSetup(0), [cast('skill'), wait(400), cast('skill')]);
 
     // summoned at 62, the first hammer 122 frames later, the old Lumi stops at 400
     expect(frames(events, 'linnea.lumi').slice(0, 7)).toEqual([184, 246, 267, 368, 389, 584, 646]);
   });
 
   it('keeps the Standard Power Form when the burst follows Million Ton Crush', () => {
-    const { events } = run(linneaSetup(0), [cast(0, 'skill.ultimate'), cast(300, 'burst')]);
+    const { events } = run(linneaSetup(0), [cast('skill.ultimate'), wait(300), cast('burst')]);
 
     expect(frames(events, 'skill.ultimate')).toEqual([123]);
     // pounds every 120 frames: from 92 + 79, then from the burst's summon at 392 + 48
@@ -57,7 +58,7 @@ describe('Linnea', () => {
   });
 
   it('adds Field Catalog damage to Lunar hits and causes Moondrift Harmony at C2', () => {
-    const actions = [cast(0, 'skill.ultimate')];
+    const actions = [cast('skill.ultimate')];
     const geo = [{ ...illugaSetup(), constellation: 0 }];
     const million = (constellation: number) =>
       run(linneaSetup(constellation), actions, geo).events.find(
@@ -78,7 +79,7 @@ describe('Linnea', () => {
       team: [linneaSetup(0)],
       enemy: { level: 100, resistance: {} },
       duration: 300,
-      actions: [cast(0, 'skill.ultimate')],
+      actions: [cast('skill.ultimate')],
     };
     const { defs } = buildDefs(setup, data, KITS);
     const million = () =>

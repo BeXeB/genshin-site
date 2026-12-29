@@ -5,7 +5,7 @@ import { teamSetup, testData } from './test-data';
 describe('validateSetup', () => {
   const data = testData();
 
-  it('accepts a team with a timestamped action list', () => {
+  it('accepts a team with an action list', () => {
     expect(validateSetup(teamSetup(), data)).toEqual([]);
   });
 
@@ -37,16 +37,16 @@ describe('validateSetup', () => {
   it('rejects actions that cannot happen', () => {
     const setup = teamSetup();
     setup.actions = [
-      { frame: 50, type: 'ability', member: 1, ability: 'skill' },
-      { frame: 10, type: 'swap', member: 1 },
-      { frame: 2000, type: 'swap', member: 3 },
+      { type: 'ability', member: 1, ability: 'skill' },
+      { type: 'swap', member: 1 },
+      { type: 'swap', member: 3 },
+      { type: 'wait', frames: 0 },
     ];
 
     expect(validateSetup(setup, data)).toEqual([
       'actions[0]: member 1 is not on the field, swap first',
-      'actions[1]: frame 10 is before the previous action',
-      'actions[2]: frame 2000 is outside of the duration',
       'actions[2]: there is no member 3',
+      'actions[3]: wait must be a positive number of frames',
     ]);
   });
 });

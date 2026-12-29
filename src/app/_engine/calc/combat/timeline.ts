@@ -218,14 +218,36 @@ class Timeline {
     this.defs.forEach((def, member) => def.permanent?.forEach((id) => this.apply(member, id)));
 
     setup.actions.forEach((action, index) => {
-      this.advance(action.frame);
+      if (action.type === 'wait') {
+        this.advance(this.state.frame + action.frames);
+        return;
+      }
+      if (action.type === 'swap' && action.member === this.state.activeMember) {
+        return;
+      }
+      const next = action.type === 'swap' ? 'swap' : action.ability;
+      let start = this.earliest(next);
+      // an effect can end while the action waits, which changes its frames, so check again at the start
+      while (start < setup.duration) {
+        this.advance(start);
+        const recheck = this.earliest(next);
+        if (recheck <= start) {
+          break;
+        }
+        start = recheck;
+      }
+      if (start >= setup.duration) {
+        this.warnings.push(`actions[${index}]: starts after the duration, not counted`);
+        return;
+      }
+      this.advance(start);
       if (action.type === 'swap') {
-        this.swap(action.member, index);
+        this.swap(action.member);
       } else {
         this.cast(action, index);
       }
       // hits and effects without a delay happen before the next action
-      this.advance(action.frame);
+      this.advance(this.state.frame);
     });
     this.advance(setup.duration - 1);
 
@@ -585,34 +607,21 @@ class Timeline {
     });
   }
 
-  private checkTiming(next: string, index: number): void {
+  /** The first frame the next action can start: after the cancel frames of the last cast */
+  private earliest(next: string): Frame {
     if (!this.lastCast) {
-      return;
+      return this.state.frame;
     }
     const { def, frame, member } = this.lastCast;
-    const frames = def.frames;
-    if (!frames) {
-      return;
-    }
     const without = def.framesWithout;
     const replaced =
       without && !this.isActive(without.effectId, member) ? without.frames[next] : undefined;
-    const needed = replaced ?? frames[next] ?? frames.default;
-    const passed = this.state.frame - frame;
-    if (passed < needed) {
-      this.warnings.push(
-        `actions[${index}]: ${next} comes ${passed} frames after ${def.id}, ` +
-          `which needs ${needed}`
-      );
-    }
+    const needed = replaced ?? def.frames[next] ?? def.frames.default;
+    return Math.max(this.state.frame, frame + needed);
   }
 
-  private swap(to: number, index: number): void {
+  private swap(to: number): void {
     const from = this.state.activeMember;
-    if (from === to) {
-      return;
-    }
-    this.checkTiming('swap', index);
     this.lastCast = undefined;
     this.state.activeMember = to;
     this.log.push({ frame: this.state.frame, type: 'swap', from, to });
@@ -633,15 +642,8 @@ class Timeline {
 
   private cast(action: AbilityAction, index: number): void {
     const { member, ability } = action;
-    const versions = this.defs[member].abilities.filter((a) => a.id === ability);
-    const def =
-      versions.find((a) => a.requires && this.isActive(a.requires, member)) ??
-      versions.find((a) => !a.requires);
-    if (!def) {
-      throw new Error(`actions[${index}]: member ${member} cannot use '${ability}' now`);
-    }
+    const def = this.pick(member, ability, index);
     const { frame } = this.state;
-    this.checkTiming(ability, index);
     this.lastCast = { def, frame, member };
     this.log.push({ frame, type: 'ability', member, ability });
     if (def.energyCost) {
@@ -660,6 +662,18 @@ class Timeline {
       })
     );
     this.emit({ type: 'ability', member, ability, kind: def.kind });
+  }
+
+  /** The version of the ability the member can use now */
+  private pick(member: number, ability: string, index: number): AbilityDef {
+    const versions = this.defs[member].abilities.filter((a) => a.id === ability);
+    const def =
+      versions.find((a) => a.requires && this.isActive(a.requires, member)) ??
+      versions.find((a) => !a.requires);
+    if (!def) {
+      throw new Error(`actions[${index}]: member ${member} cannot use '${ability}' now`);
+    }
+    return def;
   }
 
   private spend(member: number, cost: number, index: number): void {

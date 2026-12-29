@@ -17,6 +17,7 @@ const ELEMENTS: Element[] = ['pyro', 'hydro', 'electro', 'cryo', 'geo', 'anemo',
 function member(extra: Partial<HitDef> = {}, enables: CharacterDef['enables'] = []): CharacterDef {
   const ability = (id: string, hit: Partial<HitDef>) => ({
     id,
+    frames: { default: 0 },
     hits: [{ offset: 0, attackType: 'skill', element: 'geo', scaling: [], ...hit } as HitDef],
     effects: [],
   });
@@ -30,21 +31,26 @@ function member(extra: Partial<HitDef> = {}, enables: CharacterDef['enables'] = 
   };
 }
 
+/** Casts at their frames, with a wait for each gap. The casts are listed in frame order */
 function run(
   casts: [frame: number, ability: string][],
   def: CharacterDef = member(),
   duration = 900
 ) {
+  const actions: Action[] = [];
+  let clock = 0;
+  for (const [frame, ability] of casts) {
+    if (frame > clock) {
+      actions.push({ type: 'wait', frames: frame - clock });
+    }
+    actions.push({ type: 'ability', member: 0, ability });
+    clock = frame;
+  }
   const setup: Setup = {
     team: [],
     enemy: { level: 100, resistance: {} },
     duration,
-    actions: casts.map(([frame, ability]): Action => ({
-      frame,
-      type: 'ability',
-      member: 0,
-      ability,
-    })),
+    actions,
   };
   const damage: [number, ReactionHit][] = [];
   const { log } = runTimeline(

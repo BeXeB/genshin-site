@@ -89,9 +89,9 @@ export function teamSetup(): Setup {
     enemy: { level: 100, resistance: {} },
     duration: 1080,
     actions: [
-      { frame: 0, type: 'ability', member: 0, ability: 'burst' },
-      { frame: 100, type: 'swap', member: 1 },
-      { frame: 110, type: 'ability', member: 1, ability: 'skill' },
+      { type: 'ability', member: 0, ability: 'burst' },
+      { type: 'swap', member: 1 },
+      { type: 'ability', member: 1, ability: 'skill' },
     ],
   };
 }

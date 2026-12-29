@@ -4,7 +4,7 @@ import { goldenFrostboundOath } from './goldenfrostboundoath';
 
 /** An ability that causes a Moondrift Harmony without hitting anything itself */
 const harmonist: CharacterDef = {
-  abilities: [{ id: 'harmony', hits: [], effects: [] }],
+  abilities: [{ id: 'harmony', frames: { default: 0 }, hits: [], effects: [] }],
   effects: [],
   listeners: [
     {
@@ -29,7 +29,7 @@ function buffs(member: number) {
     team: [],
     enemy: { level: 100, resistance: {} },
     duration: 100,
-    actions: [{ frame: 0, type: 'ability', member, ability: 'harmony' }],
+    actions: [{ type: 'ability', member, ability: 'harmony' }],
   };
   return runTimeline(setup, [wearer, harmonist]).log.flatMap((e) =>
     e.type === 'effectStart' && e.effectId !== 'oath.def' ? [[e.frame, e.effectId]] : []

@@ -131,7 +131,7 @@ export type Setup = {
   /** 1-4 members, actions refer to them by index. The first one starts on the field */
   team: MemberSetup[];
   enemy: Enemy;
-  /** Sorted by frame */
+  /** Run in order. Each one starts once the previous cast's cancel frames and cooldowns have passed */
   actions: Action[];
   /** Damage after this frame is not counted, DPS is the total divided by it */
   duration: Frame;
@@ -174,17 +174,19 @@ export type ArtifactSetup = Pick<
 
 // Action space
 
-export type SwapAction = { frame: Frame; type: 'swap'; member: number };
+export type SwapAction = { type: 'swap'; member: number };
 
 export type AbilityAction = {
-  frame: Frame;
   type: 'ability';
   member: number;
   ability: string;
 };
 
+/** Passes time without doing anything, for example to let a cooldown or an effect run out */
+export type WaitAction = { type: 'wait'; frames: Frame };
+
 /** Reactions come from the auras, so they are not listed */
-export type Action = SwapAction | AbilityAction;
+export type Action = SwapAction | AbilityAction | WaitAction;
 
 // Reaction damage
 
@@ -353,10 +355,8 @@ export type AbilityDef = {
   requires?: string;
   hits: HitDef[];
   effects: { offset: Frame; effectId: string }[];
-  /**
-   * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
-   */
-  frames?: { default: Frame; [next: string]: Frame };
+  /** Frames until a follow-up can start, by the next ability id or `swap`. `default` covers the rest */
+  frames: { default: Frame; [next: string]: Frame };
   /** Replaces some of `frames` while `effectId` is not active on the caster when the follow-up comes */
   framesWithout?: { effectId: string; frames: { [next: string]: Frame } };
   /** Energy the ability uses, the highest cost is also the most a member can hold */

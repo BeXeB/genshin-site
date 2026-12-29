@@ -33,12 +33,15 @@ function run(defs: CharacterDef[], actions: Action[], duration = 1000) {
   return runTimeline(setup, defs);
 }
 
-const cast = (frame: Frame, ability: string, m = 0): Action => ({
-  frame,
+const cast = (ability: string, m = 0): Action => ({
   type: 'ability',
   member: m,
   ability,
 });
+
+const swap = (member: number): Action => ({ type: 'swap', member });
+
+const wait = (frames: number): Action => ({ type: 'wait', frames });
 
 function entries<T extends LogEntry['type']>(log: LogEntry[], type: T) {
   return log.filter((e): e is Extract<LogEntry, { type: T }> => e.type === type);
@@ -50,12 +53,12 @@ describe('runTimeline', () => {
   it('keeps an effect until its end frame', () => {
     const def = member({
       abilities: [
-        { id: 'buff', hits: [], effects: [{ offset: 0, effectId: 'up' }] },
-        { id: 'attack', hits: [hit(0)], effects: [] },
+        { id: 'buff', frames: { default: 0 }, hits: [], effects: [{ offset: 0, effectId: 'up' }] },
+        { id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] },
       ],
       effects: [buff('up')],
     });
-    const { log } = run([def], [cast(0, 'buff'), cast(99, 'attack'), cast(100, 'attack')]);
+    const { log } = run([def], [cast('buff'), wait(99), cast('attack'), wait(1), cast('attack')]);
 
     expect(hits(log)).toEqual([
       [99, 'attack', ['up']],
@@ -68,14 +71,20 @@ describe('runTimeline', () => {
       abilities: [
         {
           id: 'burst',
+          frames: { default: 0 },
           hits: [],
           effects: [
             { offset: 0, effectId: 'song' },
             { offset: 0, effectId: 'linked' },
           ],
         },
-        { id: 'geo', hits: [hit(0)], effects: [] },
-        { id: 'physical', hits: [hit(0, { element: 'physical' })], effects: [] },
+        { id: 'geo', frames: { default: 0 }, hits: [hit(0)], effects: [] },
+        {
+          id: 'physical',
+          frames: { default: 0 },
+          hits: [hit(0, { element: 'physical' })],
+          effects: [],
+        },
       ],
       effects: [
         buff('song', {
@@ -97,7 +106,17 @@ describe('runTimeline', () => {
     });
     const { log, state } = run(
       [def],
-      [cast(0, 'burst'), cast(1, 'physical'), cast(2, 'geo'), cast(3, 'geo'), cast(4, 'geo')]
+      [
+        cast('burst'),
+        wait(1),
+        cast('physical'),
+        wait(1),
+        cast('geo'),
+        wait(1),
+        cast('geo'),
+        wait(1),
+        cast('geo'),
+      ]
     );
 
     expect(entries(log, 'chargeUsed').map((e) => [e.frame, e.left])).toEqual([
@@ -113,10 +132,17 @@ describe('runTimeline', () => {
 
   it('replaces the hits of a summon that is cast again', () => {
     const def = member({
-      abilities: [{ id: 'skill', hits: [], effects: [{ offset: 0, effectId: 'summon' }] }],
+      abilities: [
+        {
+          id: 'skill',
+          frames: { default: 0 },
+          hits: [],
+          effects: [{ offset: 0, effectId: 'summon' }],
+        },
+      ],
       effects: [buff('summon', { modifiers: [], hits: [hit(30), hit(60)] })],
     });
-    const { log } = run([def], [cast(0, 'skill'), cast(40, 'skill')]);
+    const { log } = run([def], [cast('skill'), wait(40), cast('skill')]);
 
     expect(entries(log, 'hit').map((e) => e.frame)).toEqual([30, 70, 100]);
   });
@@ -124,26 +150,37 @@ describe('runTimeline', () => {
   it('loses on-field hits on a swap and picks the stance version of an ability', () => {
     const def = member({
       abilities: [
-        { id: 'n1', hits: [hit(20, { onFieldOnly: true })], effects: [] },
-        { id: 'n1', requires: 'stance', hits: [hit(0), hit(0)], effects: [] },
-        { id: 'skill', hits: [], effects: [{ offset: 0, effectId: 'stance' }] },
+        { id: 'n1', frames: { default: 0 }, hits: [hit(20, { onFieldOnly: true })], effects: [] },
+        {
+          id: 'n1',
+          frames: { default: 0 },
+          requires: 'stance',
+          hits: [hit(0), hit(0)],
+          effects: [],
+        },
+        {
+          id: 'skill',
+          frames: { default: 0 },
+          hits: [],
+          effects: [{ offset: 0, effectId: 'stance' }],
+        },
       ],
       effects: [buff('stance', { appliesTo: 'self' })],
     });
     const { log } = run(
       [def, member()],
-      [cast(0, 'n1'), { frame: 10, type: 'swap', member: 1 }, cast(20, 'skill', 0)]
+      [cast('n1'), wait(10), swap(1), wait(10), cast('skill', 0)]
     );
     expect(entries(log, 'hitLost').map((e) => [e.frame, e.label])).toEqual([[10, 'n1']]);
     expect(entries(log, 'hit')).toEqual([]);
 
-    const stance = run([def], [cast(0, 'skill'), cast(1, 'n1')]);
+    const stance = run([def], [cast('skill'), wait(1), cast('n1')]);
     expect(entries(stance.log, 'hit').map((e) => e.label)).toEqual(['n1 #1', 'n1 #2']);
   });
 
   it('runs listeners of passives, with cooldowns, counters and queued hits', () => {
     const character = member({
-      abilities: [{ id: 'attack', hits: [hit(0)], effects: [] }],
+      abilities: [{ id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] }],
     });
     const set: PassiveDef = {
       effects: [buff('proc', { duration: 500 })],
@@ -166,7 +203,7 @@ describe('runTimeline', () => {
     };
     const { log } = run(
       [combineDefs(character, set)],
-      [cast(0, 'attack'), cast(50, 'attack'), cast(100, 'attack')]
+      [cast('attack'), wait(50), cast('attack'), wait(50), cast('attack')]
     );
 
     // the hit that triggers the buff does not get it
@@ -180,22 +217,29 @@ describe('runTimeline', () => {
     expect(entries(log, 'effectRefresh').map((e) => e.frame)).toEqual([100]);
   });
 
-  it('warns about actions that come too early and hits past the duration', () => {
+  it('starts an action after the cancel frames of the last cast', () => {
     const def = member({
       abilities: [
         { id: 'burst', hits: [hit(500)], effects: [], frames: { default: 60, swap: 40 } },
+        { id: 'attack', frames: { default: 20 }, hits: [hit(0)], effects: [] },
       ],
     });
-    const { warnings } = run(
-      [def, member()],
-      [cast(0, 'burst'), { frame: 30, type: 'swap', member: 1 }],
-      400
-    );
+    const swapped = run([def, member()], [cast('burst'), swap(1)], 400);
+    expect(entries(swapped.log, 'swap').map((e) => e.frame)).toEqual([40]);
+    expect(swapped.warnings).toEqual(['Hits after the duration, not counted: 1']);
 
-    expect(warnings).toEqual([
-      'actions[1]: swap comes 30 frames after burst, which needs 40',
-      'Hits after the duration, not counted: 1',
-    ]);
-    expect(() => run([def], [cast(0, 'n1')])).toThrowError(/cannot use 'n1'/);
+    const { log } = run([def], [cast('attack'), cast('attack')]);
+    expect(hits(log).map((h) => h[0])).toEqual([0, 20]);
+  });
+
+  it('skips actions that start after the duration', () => {
+    const def = member({
+      abilities: [{ id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] }],
+    });
+    const { log, warnings } = run([def], [cast('attack'), wait(500), cast('attack')], 400);
+
+    expect(hits(log)).toEqual([[0, 'attack', []]]);
+    expect(warnings).toEqual(['actions[2]: starts after the duration, not counted']);
+    expect(() => run([def], [cast('n1')])).toThrowError(/cannot use 'n1'/);
   });
 });
