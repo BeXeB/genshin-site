@@ -85,6 +85,7 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
       entry.kit({
         ...input,
         data: character,
+        attacks: data.attacks[character.profile.id] ?? { attacks: {}, particles: [] },
         element,
         talents,
         constellation: member.constellation,

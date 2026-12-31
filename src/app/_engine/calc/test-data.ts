@@ -4,6 +4,10 @@ import substatRolls from '../../../assets/json/artifact-substat-rolls.json';
 import columbina from '../../../assets/json/characters/columbina.json';
 import illuga from '../../../assets/json/characters/illuga.json';
 import linnea from '../../../assets/json/characters/linnea.json';
+import columbinaAttacks from '../../../assets/json/attacks/columbina.json';
+import illugaAttacks from '../../../assets/json/attacks/illuga.json';
+import linneaAttacks from '../../../assets/json/attacks/linnea.json';
+import icdGroups from '../../../assets/json/icd-groups.json';
 import dragonsBane from '../../../assets/json/weapons/dragonsbane.json';
 import favoniusWarbow from '../../../assets/json/weapons/favoniuswarbow.json';
 import prototypeAmber from '../../../assets/json/weapons/prototypeamber.json';
@@ -11,7 +15,7 @@ import { Character } from '../../_models/character';
 import { ArtifactType, StatType } from '../../_models/enum';
 import { Weapon } from '../../_models/weapons';
 import { GameData } from './setup';
-import { MemberSetup, Setup } from './types';
+import { CharacterAttackData, MemberSetup, Setup } from './types';
 
 export const ILLUGA = 10000127;
 export const COLUMBINA = 10000125;
@@ -34,6 +38,12 @@ export function testData(): GameData {
     },
     artifactMainStats: mainStats as GameData['artifactMainStats'],
     artifactSubstatRolls: substatRolls as GameData['artifactSubstatRolls'],
+    attacks: {
+      [ILLUGA]: illugaAttacks as CharacterAttackData,
+      [COLUMBINA]: columbinaAttacks as CharacterAttackData,
+      [LINNEA]: linneaAttacks as CharacterAttackData,
+    },
+    icdGroups,
   };
 }
 

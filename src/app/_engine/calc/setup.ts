@@ -4,7 +4,15 @@ import { AETHER_ID, getAscensionRange, TRAVELER_ID } from '../../_models/calcula
 import { Character } from '../../_models/character';
 import { StatType } from '../../_models/enum';
 import { Weapon } from '../../_models/weapons';
-import { ArtifactSetup, Element, MemberSetup, ReactionAction, Setup } from './types';
+import {
+  ArtifactSetup,
+  Element,
+  CharacterAttackData,
+  IcdGroup,
+  MemberSetup,
+  ReactionAction,
+  Setup,
+} from './types';
 
 /** Elements an ordinary Swirl can spread */
 const SWIRL_ELEMENTS: Element[] = ['pyro', 'hydro', 'electro', 'cryo'];
@@ -18,6 +26,10 @@ export type GameData = {
   artifactMainStats: Record<number, Partial<Record<StatType, number[]>>>;
   /** `assets/json/artifact-substat-rolls.json`: the values one substat roll can have */
   artifactSubstatRolls: Record<number, Partial<Record<StatType, number[]>>>;
+  /** `assets/json/attacks/<character>.json`, by character id */
+  attacks: Record<number, CharacterAttackData>;
+  /** `assets/json/icd-groups.json`, by group name */
+  icdGroups: Record<string, IcdGroup>;
 };
 
 export const MAX_ARTIFACT_LEVEL: Record<number, number> = { 1: 4, 2: 4, 3: 12, 4: 16, 5: 20 };

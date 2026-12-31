@@ -91,6 +91,39 @@ export type HitStat =
 
 export type Stat = MemberStat | HitStat;
 
+// Game data, as the extractor exports it
+
+/** One entry of `assets/json/attacks/<character>.json`: how an attack applies its element */
+export type AttackData = {
+  element: Element;
+  /** Elemental gauge units, 0 applies nothing */
+  gauge: number;
+  /** Empty when the attack has no internal cooldown */
+  icdTag: string;
+  icdGroup: string;
+  /** Blunt hits shatter frozen enemies */
+  blunt: boolean;
+};
+
+export type ParticleElement = Exclude<Element, 'physical'> | 'neutral';
+
+export type CharacterAttackData = {
+  /** By the animation event, modifier or ability name in the game files */
+  attacks: Record<string, AttackData>;
+  /** How many particles the game can drop, chances and cooldowns are in the kits */
+  particles: { key: string; element: ParticleElement; count: number }[];
+};
+
+/** One entry of `assets/json/icd-groups.json` */
+export type IcdGroup = {
+  /** Seconds until the hit count starts over */
+  reset: number;
+  /** Share of the gauge the n-th hit applies, the last entry counts for the rest */
+  element: number[];
+  /** Same, for the damage of reactions */
+  damage: number[];
+};
+
 // Setup
 
 export type Setup = {
@@ -196,6 +229,7 @@ export type KitInput = {
 
 export type CharacterKitInput = KitInput & {
   data: Character;
+  attacks: CharacterAttackData;
   element: Element;
   /** With the bonuses from constellations */
   talents: TalentLevels;
@@ -293,10 +327,10 @@ export type HitDef = {
   onFieldOnly?: boolean;
   /** Names a particular hit, so modifiers and listeners can pick it out */
   tag?: string;
-  /** Elemental gauge units, for the aura layer */
+  /** Elemental gauge units, none applies nothing */
   gauge?: number;
-  /** For the aura layer */
   icd?: { tag: string; group: string };
+  blunt?: boolean;
 };
 
 export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
