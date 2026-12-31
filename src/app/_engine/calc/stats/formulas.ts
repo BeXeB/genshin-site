@@ -61,6 +61,19 @@ export function stellarConductCoefficient(recordedHits: number): number {
   return hits === 0 ? 1 : 1.4 + 0.05 * hits;
 }
 
+/** Attack speed bonus above the base 100%, so the cap is 160% */
+export const MAX_ATTACK_SPEED_BONUS = 0.6;
+
+/**
+ * Cancel frames of a normal attack after an attack speed bonus, as gcsim computes them. Up to a
+ * 10% bonus the frames shrink by the bonus, above that by 5% plus half the bonus.
+ */
+export function attackSpeedFrames(frames: number, bonus: number): number {
+  const capped = Math.min(Math.max(bonus, 0), MAX_ATTACK_SPEED_BONUS);
+  const rate = Math.min(capped, 0.05 + capped / 2);
+  return frames - Math.trunc(rate * frames);
+}
+
 /**
  * Expected damage of an instance that crits with `critRate`: each outcome is capped
  * on its own at the per-instance damage limit.

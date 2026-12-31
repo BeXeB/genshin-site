@@ -1,5 +1,6 @@
 import {
   amplifyingMasteryBonus,
+  attackSpeedFrames,
   cappedExpectedDamage,
   catalyzeMasteryBonus,
   damageBonusMultiplier,
@@ -52,6 +53,14 @@ describe('engine formulas', () => {
     expect(stellarConductCoefficient(7)).toBeCloseTo(1.75, 10);
     expect(stellarConductCoefficient(12)).toBeCloseTo(2, 10);
     expect(stellarConductCoefficient(30)).toBeCloseTo(2, 10);
+  });
+
+  it('shortens normal attack cancel frames the way gcsim does', () => {
+    expect(attackSpeedFrames(100, 0)).toBe(100);
+    expect(attackSpeedFrames(100, 0.05)).toBe(95);
+    expect(attackSpeedFrames(100, 0.2)).toBe(85);
+    expect(attackSpeedFrames(100, 0.6)).toBe(65);
+    expect(attackSpeedFrames(100, 1)).toBe(65);
   });
 
   it('subtracts DMG reduction from the DMG Bonus', () => {

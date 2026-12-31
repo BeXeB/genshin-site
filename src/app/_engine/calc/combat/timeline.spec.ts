@@ -272,6 +272,23 @@ describe('runTimeline', () => {
     expect(hits(log).map((h) => h[0])).toEqual([0, 20]);
   });
 
+  it('shortens only normal attack cancel frames with attack speed', () => {
+    const def = member({
+      abilities: [
+        { id: 'n1', kind: 'normal', frames: { default: 100 }, hits: [hit(0)], effects: [] },
+        { id: 'skill', kind: 'skill', frames: { default: 100 }, hits: [hit(0)], effects: [] },
+      ],
+    });
+    const setup: Setup = {
+      team: [],
+      enemy: { level: 100, resistance: {} },
+      actions: [cast('n1'), cast('n1'), cast('skill'), cast('skill')],
+      duration: 1000,
+    };
+    const { log } = runTimeline(setup, [def], { attackSpeed: () => 0.6 });
+    expect(hits(log).map((h) => h[0])).toEqual([0, 65, 130, 230]);
+  });
+
   it('skips actions that start after the duration', () => {
     const def = member({
       abilities: [{ id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] }],

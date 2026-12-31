@@ -464,18 +464,21 @@ export const columbina: CharacterKit = (input) => {
   const abilities: AbilityDef[] = [
     {
       id: 'n1',
+      kind: 'normal',
       hits: [normal(23, 'Avatar_Columbina_Attack01_Trigger', 'param1')],
       effects: [],
       frames: normalFrames(23, 36, { n2: 24, charged: 24 }),
     },
     {
       id: 'n2',
+      kind: 'normal',
       hits: [normal(20, 'Avatar_Columbina_Attack02_Trigger', 'param2')],
       effects: [],
       frames: normalFrames(20, 37, { n3: 20, charged: 33 }),
     },
     {
       id: 'n3',
+      kind: 'normal',
       hits: [normal(41, 'Avatar_Columbina_Attack03_Trigger', 'param3')],
       effects: [],
       frames: normalFrames(41, 76, { n1: 74, charged: 71 }),

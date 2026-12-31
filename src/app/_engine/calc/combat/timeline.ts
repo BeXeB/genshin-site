@@ -9,6 +9,7 @@
  */
 import { Icd } from './icd';
 import { MOONDRIFTS, REACTION_EFFECTS, ReactionHost, Reactions, SHIELD } from './reactions';
+import { attackSpeedFrames } from '../stats/formulas';
 import {
   AbilityAction,
   AbilityDef,
@@ -87,6 +88,8 @@ export type TimelineHooks = {
   ): (number | undefined)[] | undefined;
   /** The member's Energy Recharge, 1 is 100% */
   recharge?(member: number, state: Readonly<GameState>): number;
+  /** The member's attack speed bonus, 0.6 is +60%. Shortens their normal attacks' cancel frames */
+  attackSpeed?(member: number, state: Readonly<GameState>): number;
   /** A frame has passed, before anything happens on the new one */
   frame?(state: Readonly<GameState>): void;
 };
@@ -766,6 +769,17 @@ class Timeline {
     });
   }
 
+  /** Normal attacks' cancel frames shrink with the caster's attack speed, as gcsim does it */
+  private cancelFrames(member: number, def: AbilityDef): AbilityDef['frames'] {
+    if (def.kind !== 'normal') {
+      return def.frames;
+    }
+    const bonus = this.hooks.attackSpeed?.(member, this.state) ?? 0;
+    return Object.fromEntries(
+      Object.entries(def.frames).map(([next, frames]) => [next, attackSpeedFrames(frames, bonus)])
+    ) as AbilityDef['frames'];
+  }
+
   /**
    * The first frame the next action can start: after the cancel frames of the last cast and once
    * the member on the field is no longer halted
@@ -851,7 +865,13 @@ class Timeline {
       );
     }
     const { frame } = this.state;
-    this.lastCast = { frames: def.frames, without: def.framesWithout, frame, member, delay: 0 };
+    this.lastCast = {
+      frames: this.cancelFrames(member, def),
+      without: def.framesWithout,
+      frame,
+      member,
+      delay: 0,
+    };
     this.log.push({ frame, type: 'ability', member, ability });
     if (def.cooldown !== undefined) {
       this.state.members[member].cooldowns[cooldownKey(def)] = frame + def.cooldown;

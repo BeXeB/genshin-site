@@ -83,6 +83,8 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
     {
       recharge: (member, state) =>
         resolver(state)({ element: 'physical', attackType: 'other' }).stat(member, 'er'),
+      attackSpeed: (member, state) =>
+        resolver(state)({ element: 'physical', attackType: 'normal' }).stat(member, 'atkSpd'),
       snapshot: (effect, source, state) => {
         // the effect being applied does not count towards its own snapshot
         const others = state.effects.filter((e) => e.effectId !== effect.id || e.source !== source);

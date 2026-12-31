@@ -339,8 +339,8 @@ export const zibai: CharacterKit = (input) => {
 
   const abilities: AbilityDef[] = [
     ...normals.flatMap(([id, plain, stance]): AbilityDef[] => [
-      { id, hits: plain, effects: [], frames: frames[id] },
-      { id, requires: STANCE, hits: stance, effects: [], frames: frames[id] },
+      { id, kind: 'normal', hits: plain, effects: [], frames: frames[id] },
+      { id, kind: 'normal', requires: STANCE, hits: stance, effects: [], frames: frames[id] },
     ]),
     {
       // enters the Lunar Phase Shift

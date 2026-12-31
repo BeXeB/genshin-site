@@ -127,24 +127,28 @@ export const illuga: CharacterKit = (input) => {
   const abilities: AbilityDef[] = [
     {
       id: 'n1',
+      kind: 'normal',
       hits: [physical(13, 'param1', 0.03)],
       effects: [],
       frames: normalFrames(13, 30, { n2: 14 }),
     },
     {
       id: 'n2',
+      kind: 'normal',
       hits: [physical(16, 'param2', 0.03)],
       effects: [],
       frames: normalFrames(16, 33, { n3: 21 }),
     },
     {
       id: 'n3',
+      kind: 'normal',
       hits: [physical(20, 'param3', 0.06), physical(32, 'param4', 0, false)],
       effects: [],
       frames: normalFrames(32, 57, { n4: 45 }),
     },
     {
       id: 'n4',
+      kind: 'normal',
       hits: [physical(43, 'param5', 0.09)],
       effects: [],
       frames: normalFrames(43, 80, { n1: 66 }),

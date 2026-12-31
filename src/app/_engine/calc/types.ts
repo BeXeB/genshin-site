@@ -59,6 +59,7 @@ export type MemberStat =
   | 'er'
   | 'cr'
   | 'cd'
+  | 'atkSpd'
   | 'healing';
 
 /**
@@ -352,11 +353,11 @@ export type Listener = {
 }[GameEvent['type']];
 
 /** What an ability is in the game, whatever its id is */
-export type AbilityKind = 'skill' | 'burst';
+export type AbilityKind = 'normal' | 'skill' | 'burst';
 
 export type AbilityDef = {
   id: string;
-  /** Set on the skill and burst, so listeners need not match ids */
+  /** Set on normal attacks, the skill and the burst, so listeners need not match ids. Attack speed shortens normal attacks */
   kind?: AbilityKind;
   /** Effect that must be active on the caster. An ability id can have a version with and without */
   requires?: string;

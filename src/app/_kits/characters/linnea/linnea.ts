@@ -330,9 +330,27 @@ export const linnea: CharacterKit = (input) => {
     swap: 97,
   };
   const abilities: AbilityDef[] = [
-    { id: 'n1', hits: [physical(25, 'param1')], effects: [], frames: normalFrames(15, 21, {}) },
-    { id: 'n2', hits: [physical(22, 'param2')], effects: [], frames: normalFrames(12, 26, {}) },
-    { id: 'n3', hits: [physical(57, 'param3')], effects: [], frames: normalFrames(47, 47, {}) },
+    {
+      id: 'n1',
+      kind: 'normal',
+      hits: [physical(25, 'param1')],
+      effects: [],
+      frames: normalFrames(15, 21, {}),
+    },
+    {
+      id: 'n2',
+      kind: 'normal',
+      hits: [physical(22, 'param2')],
+      effects: [],
+      frames: normalFrames(12, 26, {}),
+    },
+    {
+      id: 'n3',
+      kind: 'normal',
+      hits: [physical(57, 'param3')],
+      effects: [],
+      frames: normalFrames(47, 47, {}),
+    },
     // Aimed Shot and the Fully-Charged one, frames from Amber's aimed shot in gcsim
     { id: 'aimed', hits: [aimedShot], effects: [], frames: { default: 25 } },
     { id: 'aimed.full', hits: [fullAimedShot], effects: [], frames: { default: 96 } },
