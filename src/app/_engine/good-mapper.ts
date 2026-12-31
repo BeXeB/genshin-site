@@ -91,7 +91,7 @@ const GOOD_STAT_KEY: Record<StatType, GoodMainStatKey> = {
   [StatType.DENDRO_P]: 'dendro_dmg_',
 };
 
-const STAT_BY_GOOD_KEY = new Map<string, StatType>(
+export const STAT_BY_GOOD_KEY = new Map<string, StatType>(
   Object.entries(GOOD_STAT_KEY).map(([stat, key]): [string, StatType] => [key, stat as StatType])
 );
 
@@ -103,7 +103,7 @@ const SLOT_BY_ARTIFACT_TYPE: Record<ArtifactType, GoodArtifactSlotKey> = {
   [ArtifactType.CIRCLET]: 'circlet',
 };
 
-const ARTIFACT_TYPE_BY_SLOT = new Map<string, ArtifactType>(
+export const ARTIFACT_TYPE_BY_SLOT = new Map<string, ArtifactType>(
   Object.entries(SLOT_BY_ARTIFACT_TYPE).map(([type, slot]): [string, ArtifactType] => [
     slot,
     type as ArtifactType,
@@ -111,7 +111,7 @@ const ARTIFACT_TYPE_BY_SLOT = new Map<string, ArtifactType>(
 );
 
 /** Weapon names whose GOOD key is not derivable from the display name. */
-const WEAPON_KEY_OVERRIDES: Readonly<Record<string, string>> = {
+export const WEAPON_KEY_OVERRIDES: Readonly<Record<string, string>> = {
   'Prized Isshin Blade': 'KagotsurubeIsshin',
 };
 

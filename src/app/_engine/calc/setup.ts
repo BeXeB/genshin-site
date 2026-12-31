@@ -152,7 +152,8 @@ export function validateSetup(setup: Setup, data: GameData): string[] {
   if (!Object.values(setup.enemy.resistance).every(Number.isFinite)) {
     errors.push('enemy: resistances must be numbers');
   }
-  if (!Number.isInteger(setup.duration) || setup.duration <= 0) {
+  const { duration } = setup;
+  if (duration !== undefined && (!Number.isInteger(duration) || duration <= 0)) {
     errors.push('duration: must be a positive number of frames');
   }
   errors.push(...validateActions(setup));
