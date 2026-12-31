@@ -1,4 +1,5 @@
 import { testData } from '../test-data';
+import { SHIELD } from './reactions';
 import { runTimeline } from './timeline';
 import {
   Action,
@@ -204,6 +205,26 @@ describe('reactions', () => {
 
     // two swirls use up the Pyro, so the third only has Burning left
     expect(reactions).toEqual(['burning', 'swirl', 'swirl', 'swirl']);
+  });
+
+  it('puts up a shield 54 frames after a Crystallize, for 15.1 s', () => {
+    const { log, reactions } = run(
+      [
+        [0, 'hydro'],
+        [1, 'geo'],
+      ],
+      undefined,
+      1500
+    );
+
+    expect(reactions).toEqual(['crystallize']);
+    const shield = log.filter(
+      (e) => (e.type === 'effectStart' || e.type === 'effectEnd') && e.effectId === SHIELD
+    );
+    expect(shield.map((e) => [e.frame, e.type])).toEqual([
+      [55, 'effectStart'],
+      [961, 'effectEnd'],
+    ]);
   });
 
   it('spawns a Dendro core that Electro turns into Hyperbloom', () => {

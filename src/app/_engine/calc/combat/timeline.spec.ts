@@ -1,4 +1,5 @@
 import { combineDefs, runTimeline, LogEntry } from './timeline';
+import { SHIELD } from './reactions';
 import {
   Action,
   CharacterDef,
@@ -75,6 +76,34 @@ describe('runTimeline', () => {
       [99, 'attack', ['up']],
       [100, 'attack', []],
     ]);
+  });
+
+  it('never shortens a shield that is still up when a shorter one is put up', () => {
+    const def = member({
+      abilities: [
+        { id: 'long', frames: { default: 0 }, hits: [], effects: [] },
+        { id: 'short', frames: { default: 0 }, hits: [], effects: [] },
+      ],
+      listeners: [
+        {
+          on: 'ability',
+          run: (event, context) => {
+            if (event.ability === 'long') {
+              context.shield(900);
+            } else if (event.ability === 'short') {
+              context.shield(480);
+            }
+          },
+        },
+      ],
+    });
+    const { log } = run([def], [cast('long'), wait(100), cast('short')]);
+
+    expect(
+      entries(log, 'effectEnd')
+        .filter((e) => e.effectId === SHIELD)
+        .map((e) => [e.frame, e.reason])
+    ).toEqual([[900, 'expired']]);
   });
 
   it('uses charges on matching hits only and lets listeners react to the end', () => {

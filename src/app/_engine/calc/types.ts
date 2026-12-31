@@ -318,6 +318,10 @@ export type ListenerContext = {
   isActive(effectId: string): boolean;
   /** Whether Moondrifts from Lunar-Crystallize are on the field */
   moondrifts(): boolean;
+  /** Whether a shield from Crystallize or a kit is up */
+  shielded(): boolean;
+  /** Puts up a shield of the team for `duration` frames, from now */
+  shield(duration: Frame): void;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
   /** A Moondrift Harmony the kit causes by itself */
   harmony(contributors: number[]): void;
@@ -410,8 +414,8 @@ export type EffectDef = {
   maxStacks?: number;
   /** Number of hits it boosts before it ends */
   charges?: number;
-  /** Only counts while an effect of this id is on the field, from any source */
-  while?: string;
+  /** Only counts while an effect of one of these ids is on the field, from any source */
+  while?: string | string[];
   /**
    * Its duration stops while the one holding it is halted by hitlag: the enemy for a debuff,
    * otherwise the source member

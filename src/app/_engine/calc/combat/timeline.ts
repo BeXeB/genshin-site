@@ -8,7 +8,7 @@
  * pkg/core/combat/attack.go and pkg/enemy at commit f9fe5f2d, AGPL-3.0-or-later.
  */
 import { Icd } from './icd';
-import { MOONDRIFTS, REACTION_EFFECTS, ReactionHost, Reactions } from './reactions';
+import { MOONDRIFTS, REACTION_EFFECTS, ReactionHost, Reactions, SHIELD } from './reactions';
 import {
   AbilityAction,
   AbilityDef,
@@ -147,7 +147,11 @@ export function matchesHit(only: Modifier['only'], hit: HitInfo): boolean {
 
 /** Whether the `while` condition of an effect holds, given the effects on the field */
 export function conditionHolds(def: EffectDef, effects: readonly ActiveEffect[]): boolean {
-  return !def.while || effects.some((effect) => effect.effectId === def.while);
+  if (!def.while) {
+    return true;
+  }
+  const ids = Array.isArray(def.while) ? def.while : [def.while];
+  return effects.some((effect) => ids.includes(effect.effectId));
 }
 
 /** The active effects that change a hit of `member` */
@@ -554,10 +558,11 @@ class Timeline {
     );
   }
 
-  private apply(source: number, effectId: string, stacks?: number): void {
+  private apply(source: number, effectId: string, stacks?: number, duration?: Frame): void {
     const def = this.definition(source, effectId);
     const { frame } = this.state;
-    const end = def.duration === undefined ? Infinity : frame + def.duration;
+    const length = duration ?? def.duration;
+    const end = length === undefined ? Infinity : frame + length;
     // every member has their own copy of a self effect, the others are shared by id
     const personal = def.appliesTo === 'self' || def.appliesTo === 'offField';
     // a team or others effect that halts has its own copy on each holder, each with its own clock
@@ -577,7 +582,9 @@ class Timeline {
         refresh = true;
         this.dropHits(effect);
         effect.stacks = stacks ?? Math.min(effect.stacks + 1, def.maxStacks ?? 1);
-        Object.assign(effect, { source, end, chargesLeft: def.charges });
+        // a new shield does not cut a longer one short
+        const refreshed = effectId === SHIELD ? Math.max(effect.end, end) : end;
+        Object.assign(effect, { source, end: refreshed, chargesLeft: def.charges });
       } else {
         effect = {
           effectId,
@@ -678,6 +685,8 @@ class Timeline {
       },
       isActive: (effectId) => own(effectId).length > 0,
       moondrifts: () => this.state.effects.some((effect) => effect.effectId === MOONDRIFTS),
+      shielded: () => this.state.effects.some((effect) => effect.effectId === SHIELD),
+      shield: (duration) => this.apply(owner, SHIELD, undefined, duration),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
       harmony: (contributors) => this.reactions.harmony(contributors, owner),

@@ -4,7 +4,7 @@ import { buildMember } from './stats/build-stats';
 import { GameData, validateSetup } from './setup';
 import { simulate } from './simulate';
 import { combineDefs } from './combat/timeline';
-import { MOONDRIFTS } from './combat/reactions';
+import { MOONDRIFTS, SHIELD } from './combat/reactions';
 import {
   CharacterDef,
   Element,
@@ -120,16 +120,15 @@ function highVoltage(): PassiveDef {
 }
 
 /**
- * Geo with a shield or Moondrifts: the team deals 15% more. A shield is part of the setup, so
- * without one the bonus only counts while Moondrifts are on the field
+ * Geo with a shield or Moondrifts: the team deals 15% more, for as long as one of them is up
  */
-function geoBuff(shield: boolean): PassiveDef {
+function geoBuff(): PassiveDef {
   return {
     effects: [
       {
         id: 'elementResonance.geo.buff',
         appliesTo: 'team',
-        ...(shield ? {} : { while: MOONDRIFTS }),
+        while: [MOONDRIFTS, SHIELD],
         modifiers: [{ stat: 'dmgBonus', value: 0.15 }],
       },
     ],
@@ -138,7 +137,7 @@ function geoBuff(shield: boolean): PassiveDef {
 }
 
 /** With a shield or Moondrifts, any member's damage lowers the enemy's Geo RES by 20% for 15s */
-function geoShred(shield: boolean): PassiveDef {
+function geoShred(): PassiveDef {
   return {
     effects: [
       {
@@ -153,7 +152,7 @@ function geoShred(shield: boolean): PassiveDef {
       {
         on: 'damage',
         run: (_event, context) => {
-          if (shield || context.moondrifts()) {
+          if (context.shielded() || context.moondrifts()) {
             context.apply('elementResonance.geo.shred');
           }
         },
@@ -166,7 +165,7 @@ function geoShred(shield: boolean): PassiveDef {
  * Passives of the team's resonances, by member. A resonance needs two members of an element.
  * Team-wide effects are hosted once, by the first member of their element.
  */
-function resonancePassives(elements: Element[], shielded: boolean[]): PassiveDef[][] {
+function resonancePassives(elements: Element[]): PassiveDef[][] {
   const passives: PassiveDef[][] = elements.map(() => []);
   const count = (element: Element) => elements.filter((e) => e === element).length;
   const host = (element: Element) => elements.indexOf(element);
@@ -189,8 +188,7 @@ function resonancePassives(elements: Element[], shielded: boolean[]): PassiveDef
   }
   if (count('geo') >= 2) {
     const geo = elements.flatMap((element, index) => (element === 'geo' ? [index] : []));
-    const shield = shielded.some(Boolean);
-    passives[geo[0]].push(geoBuff(shield), geoShred(shield));
+    passives[geo[0]].push(geoBuff(), geoShred());
   }
   return passives;
 }
@@ -248,10 +246,7 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
     moonsign: setup.team.filter((m) => registry.characters[m.characterId]?.moonsign).length,
     hexerei: setup.team.filter((m) => registry.characters[m.characterId]?.hexerei).length,
   };
-  const resonances = resonancePassives(
-    elements,
-    setup.team.map((member) => member.toggles?.['shielded'] === true)
-  );
+  const resonances = resonancePassives(elements);
 
   const defs = setup.team.map((member, index) => {
     const { talents, element, sets } = builds[index];

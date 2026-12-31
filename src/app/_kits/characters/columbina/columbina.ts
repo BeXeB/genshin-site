@@ -11,7 +11,8 @@
  * Interference of the Lunar reaction type with the most Gravity. A charged attack is Moondew
  * Cleanse while there is Verdant or Moonridge Dew. Only she uses Dew so far, so it lives here.
  * Unlike gcsim, C4 boosts every Lunar-Bloom hit of an Interference, not only the first.
- * Not modelled: plunges, the windup of charged attacks, the C1 shield.
+ * Not modelled: plunges, the windup of charged attacks. The C1 shield is simulated as a shield
+ * that lasts 8 s, without its HP.
  */
 import {
   AbilityDef,
@@ -257,6 +258,9 @@ export const columbina: CharacterKit = (input) => {
     }
     if (constellation >= 1 && ascendantGleam && reaction === 'lunar-charged') {
       context.energy(6, context.state.activeMember);
+    }
+    if (constellation >= 1 && ascendantGleam && reaction === 'lunar-crystallize') {
+      context.shield(8 * 60);
     }
     if (constellation >= 2) {
       context.apply('columbina.c2');

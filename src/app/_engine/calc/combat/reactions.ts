@@ -24,6 +24,11 @@ export const MOONDRIFTS = 'reaction.moondrifts';
 /** Frames of the three hits of a Moondrift Harmony after it triggers */
 const HARMONY_HITS = [23, 35, 47];
 const MOONDRIFT_DURATION = 9 * 60;
+/** The shield a Crystallize leaves: 15.1 s from the moment it is picked up */
+export const SHIELD = 'reaction.shield';
+const SHIELD_DURATION = 906;
+/** The shard appears 23 frames after the reaction and can be picked up 31 frames later (gcsim) */
+const SHIELD_DELAY = 54;
 const CLOUD_DURATION = 5.5 * 60;
 const CORE_DELAY = 30;
 const CORE_DURATION = 300;
@@ -44,6 +49,12 @@ export const REACTION_EFFECTS: EffectDef[] = [
     id: MOONDRIFTS,
     appliesTo: 'team',
     duration: MOONDRIFT_DURATION,
+    modifiers: [],
+  },
+  {
+    id: SHIELD,
+    appliesTo: 'team',
+    duration: SHIELD_DURATION,
     modifiers: [],
   },
   {
@@ -565,7 +576,6 @@ export class Reactions {
       return;
     }
     const keys: AuraKey[] = element === 'pyro' ? ['pyro', 'burning'] : [element];
-    // the shard is a shield, so this only consumes the aura
     if (a.dur <= 0 || !this.aura.has(...keys) || !this.ready('crystallize', 60)) {
       return;
     }
@@ -574,6 +584,7 @@ export class Reactions {
       this.checkBurning();
     }
     this.host.trigger('crystallize', [a.member], element === 'frozen' ? 'cryo' : element);
+    this.host.later(SHIELD_DELAY, () => this.host.applyEffect(a.member, SHIELD));
   }
 
   /**
