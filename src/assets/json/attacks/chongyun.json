@@ -1,0 +1,109 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Chongyun_ElementalArt_Damage": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Chongyun_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chongyun_SoulUnleash_Damage": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chongyun_SoulUnleash_Quadra_Damage": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Damage": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 0.4,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 0.8,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "LaunchAttack_HasTarget": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "LaunchAttack_NoTarget": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "cryo",
+            "key": "Ball_Base"
+        }
+    ]
+}

@@ -1,0 +1,172 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_ElementalArt": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_ElementalArt": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_ElementalArt": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_SSC": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04A": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04A_ElementalArt": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04B": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04B_ElementalArt": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05_ElementalArt": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05_SSC": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Attack": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Wriothesley_ExtraAttack_Strike": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Wriothesley_ExtraAttack_Strike#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Wriothesley_ExtraAttack_Strike#3": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Wriothesley_ExtraAttack_Strike#4": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Wriothesley_FallingAnthem": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Burst_Attack": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Wriothesley_C6_Attack05": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "cryo",
+            "key": "Avatar_Wriothesley_ElementalArt_GenerateEnergy"
+        }
+    ]
+}

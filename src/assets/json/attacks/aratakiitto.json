@@ -1,0 +1,149 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Itto_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Itto_FallingAnthem#2": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Itto_SpecialExtra_Damage": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Itto_SpecialExtra_Damage_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack_03": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack_03_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack_Ghost": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "OniBull_TriggerAttack": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "geo",
+            "key": "Avatar_Itto_ElementalArt_DropBall"
+        },
+        {
+            "count": 3,
+            "element": "geo",
+            "key": "Avatar_Itto_ElementalArt_DropBall"
+        }
+    ]
+}

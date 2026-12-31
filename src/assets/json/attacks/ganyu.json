@@ -1,0 +1,81 @@
+{
+    "attacks": {
+        "Avatar_Ganyu_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Ganyu_ShootArrow_Enchanted_WithoutIce": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Ganyu_ShootArrow_WithIce": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Ganyu_ShootArrow_WithIce_AfterFission": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Ganyu_UnbreakableIce_Iceberg1": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "IceBreakerElementBall": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "IceBreaker_AttackHandler": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_BeforeFission_FakeDeath": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UnbreakableIce_CameraShot": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "cryo",
+            "key": "Ball"
+        }
+    ]
+}

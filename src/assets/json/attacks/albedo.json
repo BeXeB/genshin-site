@@ -1,0 +1,179 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf1": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf2": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf3": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf4": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf5": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf6": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnSelf7": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_AlchemicalBreakOut_FullBloom_OnTarget": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Albedo_HexenzirkelSkill_AlchemicalBreakOut_FullBloom_OnTarget": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "AlchemicalBreakOut_End": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "AlchemicalBreakOut_Start": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Albedo_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack_1": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "SkillObj_Albedo_FuriousMonolith": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Albedo_Monolith_Field_Attacker": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "UNIQUE_Albedo_Monolith_Hexenzirkel_Field_Attacker": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "geo",
+            "key": "Albedo_AlchemyTrap_BloomElemBall"
+        }
+    ]
+}

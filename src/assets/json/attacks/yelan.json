@@ -1,0 +1,88 @@
+{
+    "attacks": {
+        "Avatar_Yelan_ElementalBurst_Dice_Bullet_01": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Yelan_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Yelan_ElementalBurst_Dice_Bullet_Extra": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yelan_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yelan_QuietStep_TimeBomb_OnMonster": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yelan_ShootArrow_Enchanted_WithOutWater": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yelan_ShootArrow_Enchanted_WithWater": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yelan_SneakArrow": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Yelan_ExtraAttack",
+            "icdTag": "Yelan_ExtraAttack"
+        },
+        "Avatar_Yelan_SneakArrow_Extra_After": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Yelan_SneakArrow_Extra_Before": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Yelan_Dice_Strike_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "hydro",
+            "key": "UNIQUE_Strike_DropBall"
+        }
+    ]
+}

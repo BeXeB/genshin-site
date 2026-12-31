@@ -1,0 +1,147 @@
+{
+    "attacks": {
+        "Attack03_Timer": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Attack01_None": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Attack01_onGadget": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Attack01_onMonster": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Attack02_None": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Attack02_onGadget": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Attack02_onMonster": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Charlotte_Constellation_ExtraCamera_Effect": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Charlotte_ElementalArt_Click_Strike": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Charlotte_ExtraAttack_Arkhe_Strike": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Charlotte_ExtraAttack_Damage": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Charlotte_FallingAnthem": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Charlotte_RayCast_Handler": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Charlotte_ElementalBurst_Stage_Damage": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Charlotte_BurstCamera",
+            "icdTag": "Charlotte_BurstCamera"
+        },
+        "Charlotte_ElementalBurst_Stage_DamageOnce": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Avatar_Charlotte_RayCast_Bomb_OnMonster_Effect_Strong": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Charlotte_ArtDot",
+            "icdTag": "Charlotte_ArtDot"
+        },
+        "UNIQUE_Avatar_Charlotte_RayCast_Bomb_OnMonster_Effect_Weak": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Charlotte_ArtDot",
+            "icdTag": "Charlotte_ArtDot"
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "cryo",
+            "key": "UNIQUE_DropBall_Click"
+        },
+        {
+            "count": 3,
+            "element": "cryo",
+            "key": "UNIQUE_DropBall_Hold"
+        },
+        {
+            "count": 5,
+            "element": "cryo",
+            "key": "UNIQUE_DropBall_Hold"
+        }
+    ]
+}

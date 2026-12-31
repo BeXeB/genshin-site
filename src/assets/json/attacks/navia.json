@@ -1,0 +1,205 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_Rock": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_Rock": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_Rock": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Navia_ElementalArt_ShotGun_Bullet": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Navia_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Navia_FallingAnthem#2": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack1_Rock": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack2_Rock": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_Burst_Attack_On_GVPos_Delay": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Navia_Burst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Navia_ElementalArt_Pneuma_Attack_Delay_Again": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_ElementalBurst_First_Attack": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_ShotGun_Stack_0_Attack": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_ShotGun_Stack_1_Attack": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_ShotGun_Stack_2_Attack": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_ShotGun_Stack_3_And_Plus_Attack": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Navia_Talent2_Attack_On_GVPos_Delay": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Navia_Burst",
+            "icdTag": "Elemental_Burst"
+        },
+        "NormalAttack_3_Attack": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "NormalAttack_3_Attack#2": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "geo",
+            "key": "Navia_Rock_ElemBall"
+        },
+        {
+            "count": 1,
+            "element": "geo",
+            "key": "Navia_Rock_ElemBall"
+        }
+    ]
+}

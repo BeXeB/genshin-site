@@ -1,0 +1,200 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_1": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_1_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_2_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK06": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK06_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Arlecchino_ElementalBurst_Attack": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Arlecchino_Constellation_2_Attack": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Arlecchino_ElementalArt_EndAttack_Strike": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_HasTarget": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Arlecchino_ElementalArt",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_NoTarget": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Arlecchino_ElementalArt",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Arlecchino_ElementalBurst_Attack": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Arlecchino_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Arlecchino_FallingAnthem#2": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Pole_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "ExtraAttack_Plus": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Pole_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Avatar_Arlecchino_HPDebtsMark_Handler_OnMonster": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Arlecchino_ElementalArt",
+            "icdTag": "Elemental_Art"
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "pyro",
+            "key": "UNIQUE_Arlecchino_DropBall"
+        }
+    ]
+}

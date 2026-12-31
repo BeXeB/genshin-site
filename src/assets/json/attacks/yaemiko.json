@@ -1,0 +1,193 @@
+{
+    "attacks": {
+        "Avatar_Yae_Attack01_Damage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Yae_Attack02_Damage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Yae_Attack03_Damage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Yae_ElementalArt_Aim_Bullet_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yae_ElementalArt_Bullet_Air_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yae_ElementalArt_Bullet_HasTarget_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yae_ElementalArt_Bullet_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yae_ExtraAttack_Damage_1": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Yae_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Yae_ExtraAttack_Damage_2": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Yae_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Yae_ExtraAttack_Damage_3": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Yae_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Yae_ExtraAttack_Damage_4": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Yae_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Yae_ExtraAttack_Damage_5": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Yae_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Yae_FallingAnthem": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yae_FoxTower_ThunderFall_Level1": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Yae_FoxTower_ThunderFall_Level2": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Yae_FoxTower_ThunderFall_Level3": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Yae_FoxTower_ThunderFall_Level4": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "TowerExplosion_Damage_01": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "TowerExplosion_Damage_02": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "TowerExplosion_Damage_03": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "TowerExplosion_Damage_Handler": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Yae_EnhanceEAReady_Star": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Yae_ExtraAttack_Bullet_DamageHandler": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Yae_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Yae_Permanent3_Thunder": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Yae_Permanent3_Thunder_Star": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "electro",
+            "key": "UNIQUE_Yae_ElementBall"
+        }
+    ]
+}

@@ -1,0 +1,187 @@
+{
+    "attacks": {
+        "AquariaBlade_Range_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Tartaglia_AquariaBlade_Melee": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Tartaglia_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Tartaglia_Gandalfr": {
+            "blunt": true,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Tartaglia_ShootArrow_Enchanted_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Tartaglia_ShootArrow_Enchanted_Water#2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Tartaglia_ShootArrow_Enchanted_WithoutWater": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Gandalfr_ATK01": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ATK02": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ATK03": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ATK04": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ATK05": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ATK06_1": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ATK06_2": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Gandalfr_Attack"
+        },
+        "Gandalfr_ExtraAttack_1": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "Gandalfr_ExtraAttack_2": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "UNIQUE_WaterMagicArrow_AquaFlower": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_WaterMagicArrow_AquaFlower_Reaper": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "WaterMagicArrow_AquaFlower_Melee": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "WaterMagicArrow_AquaFlower_Melee_Talent": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "WaterMagicArrow_AquaFlower_Range": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "AquaFlower"
+        },
+        "WaterMagicArrow_AquaFlower_Range_Talent": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "AquaFlower"
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "hydro",
+            "key": "WaterMagicArrow_AquaFlower_Melee"
+        },
+        {
+            "count": 1,
+            "element": "hydro",
+            "key": "WaterMagicArrow_AquaFlower_Melee_Talent"
+        },
+        {
+            "count": 1,
+            "element": "hydro",
+            "key": "WaterMagicArrow_AquaFlower_Range"
+        },
+        {
+            "count": 1,
+            "element": "hydro",
+            "key": "WaterMagicArrow_AquaFlower_Range_Talent"
+        }
+    ]
+}

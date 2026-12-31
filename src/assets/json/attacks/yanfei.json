@@ -1,0 +1,102 @@
+{
+    "attacks": {
+        "Avatar_FeiyanGadgetSkill_NormalAttackDamage01": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Feiyan_Fire_Damage"
+        },
+        "Avatar_FeiyanGadgetSkill_NormalAttackDamage02": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Feiyan_Fire_Damage"
+        },
+        "Avatar_FeiyanGadgetSkill_NormalAttackDamage03": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Feiyan_Fire_Damage"
+        },
+        "Avatar_Feiyan_ElementalArt": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Feiyan_ElementalBurst": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Feiyan_FallingAnthem": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Feiyan_ExtraAttack_AttackEvent_Lv00": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Feiyan_ExtraAttack_AttackEvent_Lv01": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Feiyan_ExtraAttack_AttackEvent_Lv02": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Feiyan_ExtraAttack_AttackEvent_Lv03": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Feiyan_ExtraAttack_AttackEvent_Lv04": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Talent_CriticalAttack": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "pyro",
+            "key": "Ball"
+        }
+    ]
+}

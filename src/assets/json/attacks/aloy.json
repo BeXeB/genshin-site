@@ -1,0 +1,130 @@
+{
+    "attacks": {
+        "Avatar_AloyGadgetSkill_ElementalArt_Bullet": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_ElementalArt_Mine": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_AloyGadgetSkill_ExtraAttack_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_ExtraAttack_WithoutIce": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_01_01_Damage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_01_01_Damage#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Aloy_MaxCoil_UltraModeArrow"
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_01_02_Damage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_01_02_Damage#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Aloy_MaxCoil_UltraModeArrow"
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_02_Damage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_02_Damage#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Aloy_MaxCoil_UltraModeArrow"
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_03_Damage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_03_Damage#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Aloy_MaxCoil_UltraModeArrow"
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_04_Damage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_AloyGadgetSkill_NormalAttack_04_Damage#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Aloy_MaxCoil_UltraModeArrow"
+        },
+        "Avatar_Aloy_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "DoAttack": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "cryo",
+            "key": "ElementBall_Handler"
+        }
+    ]
+}

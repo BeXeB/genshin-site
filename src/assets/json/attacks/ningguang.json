@@ -1,0 +1,70 @@
+{
+    "attacks": {
+        "Avatar_ElementalBurst_Bullet_Damage": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Ningguang_ExtraAttack_Damage": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Ningguang_FallingAnthem": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Ningguang_GemBullet_Damage": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Ningguang_NormalAttackDamage": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Ningguang_ServantStone_Material": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "geo",
+            "key": "Ball"
+        },
+        {
+            "count": 3,
+            "element": "geo",
+            "key": "ServantStone_ElemEnergy_Handler"
+        },
+        {
+            "count": 1,
+            "element": "geo",
+            "key": "ServantStone_ElemEnergy_Handler"
+        }
+    ]
+}

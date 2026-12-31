@@ -1,0 +1,95 @@
+{
+    "attacks": {
+        "Avatar_Liney_ElementalArt": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Liney_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Liney_ShootArrow_Enchanted_WithoutFire": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Liney_FissionAgent_EndBoom": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Liney_ExtraAttack",
+            "icdTag": "ExtraAttack_EndBoom"
+        },
+        "Bullet_Liney_FissionAgent_EndBoom_Constellation_6": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Liney_ExtraAttack",
+            "icdTag": "ExtraAttack_EndBoom"
+        },
+        "Bullet_Liney_ShootArrow_WithFire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Life_Timer": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Liney_ExtraAttack",
+            "icdTag": "ExtraAttack_EndBoom_Enhanced"
+        },
+        "Liney_BeforeFission_Trigger": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Liney_MagicMove_IntervalAttack": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Liney_ElementalBurst_MagicMove_Handler": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "lifeTime": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "pyro",
+            "key": "DropBall_Base"
+        }
+    ]
+}

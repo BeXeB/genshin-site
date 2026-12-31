@@ -1,0 +1,74 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 0.4,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sigewinne_ElementalBurst_Attack_Bullet": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Sigewinne_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Sigewinne_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sigewinne_Pneuma_Attack_Delay": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sigewinne_ShootArrow_Enchanted_WithoutWater": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Sigewinne_ElementalArt",
+            "icdTag": "ExtraAttack"
+        },
+        "Bullet_Sigewinne_ShootArrow_WithWater": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Sigewinne_ElementalArt",
+            "icdTag": "ExtraAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Sigewinne_EArt_Bullet_Normal": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Sigewinne_ElementalArt",
+            "icdTag": "Elemental_Art"
+        },
+        "Sigewinne_Extra_Bubble_Bullet": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Sigewinne_ElementalArt",
+            "icdTag": "ExtraAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "hydro",
+            "key": "Avatar_Sigewinne_EArt_Elemball_Driver"
+        }
+    ]
+}

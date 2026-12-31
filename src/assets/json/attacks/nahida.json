@@ -1,0 +1,88 @@
+{
+    "attacks": {
+        "Avatar_Nahida_Attack01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Nahida_Attack02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Nahida_Attack03": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Nahida_Attack04": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Nahida_Constellation_6_AttackState": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Nahida_Chain_Constellation",
+            "icdTag": "Nahida_Chain_Constellation"
+        },
+        "Avatar_Nahida_ElementalArt": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Nahida_Chain_Normal",
+            "icdTag": "Nahida_Chain_Normal"
+        },
+        "Avatar_Nahida_ElementalArt_Click_Strike": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Nahida_ExtraAttack_Delay_Damage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Nahida_FallingAnthem": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Nahida_RayCast_Bomb_OnMonster_Damage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "dendro",
+            "key": "Avatar_Nahida_ElementalArt_DropBall"
+        }
+    ]
+}

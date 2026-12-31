@@ -1,0 +1,88 @@
+{
+    "attacks": {
+        "Avatar_Liuyun_CraneFallingAttack_TriggerAttack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Liuyun_Drone_Strike_Delay": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Liuyun_ElementalBurst_Strike": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Liuyun_ExtraAttack_Bullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Liuyun_ExtraAttack",
+            "icdTag": "Liuyun_ExtraAttack"
+        },
+        "Avatar_Liuyun_FallingAnthem": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Liuyun_NormalAttack_Bullet_01": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Liuyun_NormalAttack_Bullet_02": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Liuyun_NormalAttack_Bullet_03": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Liuyun_NormalAttack_Bullet_04": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Liuyun_ElementalArt_Move_Collider": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "anemo",
+            "key": "Avatar_Liuyun_DropBall"
+        }
+    ]
+}

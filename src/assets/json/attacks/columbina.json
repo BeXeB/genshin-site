@@ -1,0 +1,121 @@
+{
+    "attacks": {
+        "AvatarGadget_MoonShock": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "AvatarGadget_Rock": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Columbina_Attack01_Trigger": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Columbina_Attack02_Trigger": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Columbina_Attack03_Trigger": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Columbina_ElementalArt_MoonTimer_OnTeam": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Columbina_ElementalArt_Overgrow_BulletTrigger": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Columbina_ElementalArt_Strike": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Columbina_ElementalBurst_Trigger": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Columbina_ExtraAttack_Strike": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Columbina_FallingAnthem": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Columbina_MoonExtraAttack_MoonOvergrow_Atk01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Columbina_MoonExtraAttack_MoonOvergrow_Atk02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Columbina_MoonExtraAttack_MoonOvergrow_Atk03": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "hydro",
+            "key": "Avatar_Columbina_DropBall"
+        },
+        {
+            "count": 1,
+            "element": "hydro",
+            "key": "Avatar_Columbina_DropBall"
+        }
+    ]
+}

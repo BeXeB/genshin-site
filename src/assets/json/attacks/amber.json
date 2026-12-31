@@ -1,0 +1,95 @@
+{
+    "attacks": {
+        "Ambor_AimingArrow_WithoutFire_Material": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Ambor",
+            "icdTag": "ExtraAttack"
+        },
+        "Ambor_Talent212_DoubleArrow": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Ambor",
+            "icdTag": "ExtraAttack"
+        },
+        "Ambor_Talent212_DoubleArrow#2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Ambor",
+            "icdTag": "ExtraAttack"
+        },
+        "Ambor_Talent212_DoubleArrow_WithoutFire_Material": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Ambor",
+            "icdTag": "Talent_ExtraAttack"
+        },
+        "ArrowRainLoop": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Ambor",
+            "icdTag": "Elemental_Burst"
+        },
+        "ArrowRainLoop_NoHit_1": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Ambor",
+            "icdTag": "Elemental_Burst"
+        },
+        "ArrowRainLoop_NoHit_5": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Ambor",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Ambor_DummyDropBall": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Ambor_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Test_ShootAimingArrow_Fire_Fx": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "Ambor",
+            "icdTag": "ExtraAttack"
+        },
+        "Test_ShootAimingArrow_Fire_Fx#2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Ambor",
+            "icdTag": "ExtraAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "pyro",
+            "key": "DummyElementBall_Base"
+        }
+    ]
+}

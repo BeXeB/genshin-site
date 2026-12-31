@@ -1,0 +1,620 @@
+{
+    "attacks": {
+        "Avatar_Chasca_ElementalArt_HoverAir": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_MultiAimAttack_FastShoot": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Chasca_FastShoot"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Chasca_FastShoot"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Chasca_FastShoot"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Elec_Enhanced": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Fire_Enhanced": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Ice_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Water_Enhanced": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit1_Wind_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Elec_Enhanced": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Fire_Enhanced": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Ice_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Water_Enhanced": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit2_Wind_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Elec_Enhanced": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Fire_Enhanced": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Ice_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Water_Enhanced": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit3_Wind_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Elec_Enhanced": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Fire_Enhanced": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Ice_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Water_Enhanced": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit4_Wind_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Elec_Enhanced": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Fire_Enhanced": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Ice_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Water_Enhanced": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit5_Wind_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Elec_Enhanced": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Fire_Enhanced": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Ice_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Water_Enhanced": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Base",
+            "icdTag": "Chasca_MultiAimAttack_Color_Constellation_6"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Default"
+        },
+        "Avatar_Chasca_MultiAimAttack_Shoot_Hit6_Wind_Enhanced": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_Extra",
+            "icdTag": "Chasca_MultiAimAttack_Wind_Constellation_6"
+        },
+        "Avatar_Chasca_NyxInstant_Shoot_Hit_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_NyxInstant_Shoot_Hit_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_NyxInstant_Shoot_Hit_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_NyxInstant_Shoot_Hit_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_NyxInstant_Shoot_Hit_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chasca_ShootArrow_Enchanted_WithoutWind": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Chasca_ElementalBurst_ChildBullet_Elec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_ElementalBurst",
+            "icdTag": "Chasca_ElementalBurst"
+        },
+        "Bullet_Chasca_ElementalBurst_ChildBullet_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_ElementalBurst",
+            "icdTag": "Chasca_ElementalBurst"
+        },
+        "Bullet_Chasca_ElementalBurst_ChildBullet_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_ElementalBurst",
+            "icdTag": "Chasca_ElementalBurst"
+        },
+        "Bullet_Chasca_ElementalBurst_ChildBullet_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_ElementalBurst",
+            "icdTag": "Chasca_ElementalBurst"
+        },
+        "Bullet_Chasca_ElementalBurst_ChildBullet_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Chasca_MultiAimAttack_ElementalBurst",
+            "icdTag": "Chasca_ElementalBurst"
+        },
+        "Bullet_Chasca_ShootArrow_04_Attack_01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Chasca_ShootArrow_04_Attack_02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Chasca_ShootArrow_04_Attack_03": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Chasca_ShootArrow_WithWind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chasca_MultiAimBullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chasca_MultiAimBullet#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chasca_MultiAimBullet#3": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chasca_MultiAimBullet#4": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chasca_MultiAimBullet#5": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Chasca_ElementalBurst_Bullet_FakeDeath": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "anemo",
+            "key": "Chasca_ElementalArt_ElementalBall"
+        }
+    ]
+}
