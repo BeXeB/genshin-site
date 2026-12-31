@@ -261,7 +261,7 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
     if (member.constellation > modelled) {
       warnings.push(`${name}: constellations above C${modelled} are not modelled`);
     }
-    const input = { party, toggles: member.toggles ?? {} };
+    const input = { party };
 
     const passives: PassiveDef[] = [normalAttackEnergy(character.profile.weaponType)];
     const weaponKit = registry.weapons[weapon.id];

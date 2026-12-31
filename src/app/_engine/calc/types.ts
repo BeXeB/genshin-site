@@ -157,8 +157,6 @@ export type MemberSetup = {
   weapon: { weaponId: number; level: number; ascension: number; refinement: number };
   /** At most one per slot */
   artifacts: ArtifactSetup[];
-  /** Answers to conditions the calculator cannot work out, by the ids the kits read */
-  toggles?: Record<string, boolean>;
   /** Energy at the start of the rotation, a full burst without it */
   energy?: number;
 };
@@ -248,8 +246,6 @@ export type Party = {
 
 export type KitInput = {
   party: Party;
-  /** `MemberSetup.toggles`, a missing condition counts as met */
-  toggles: Readonly<Record<string, boolean>>;
 };
 
 export type CharacterKitInput = KitInput & {
