@@ -5,8 +5,8 @@
  * internal/characters/zibai at commit f9fe5f2d. Copyright (c) 2021 The gcsim contributors,
  * AGPL-3.0-or-later. Rewritten in TypeScript, see THIRD_PARTY_NOTICES.md.
  *
- * `skill` enters the Lunar Phase Shift, or uses Spirit Steed's Stride inside it. A warning tells
- * when a Stride is listed without the 70 Radiance it needs.
+ * `skill` enters the Lunar Phase Shift, or uses Spirit Steed's Stride inside it. A Stride waits
+ * until she has the 70 Radiance it needs, the first one too.
  * As gcsim does, C6 elevates her Lunar hits only, not the first hit of the Stride.
  * Not modelled: charged attacks, plunges.
  */
@@ -220,17 +220,12 @@ export const zibai: CharacterKit = (input) => {
       if (c2) {
         later.apply(C2_EFFECT);
       }
-      later.later(6, tick(entry));
+      tick(entry)(later);
     });
   };
 
   const useStride = (context: ListenerContext) => {
     const radiance = context.count('radiance', 0);
-    if (radiance < STRIDE_COST) {
-      context.warn(
-        `Zibai has ${Math.floor(radiance)} Radiance, Spirit Steed's Stride needs ${STRIDE_COST}`
-      );
-    }
     context.remove(RADIANCE_ICD);
     if (c6) {
       context.apply('zibai.c6', Math.max(radiance - STRIDE_COST, 0));
@@ -361,6 +356,7 @@ export const zibai: CharacterKit = (input) => {
       id: 'skill',
       kind: 'skill',
       requires: STANCE,
+      needs: { counter: 'radiance', amount: STRIDE_COST },
       hits: stride,
       effects: [],
       frames: { default: 61, n1: 45, skill: 54, burst: 45 },

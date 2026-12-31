@@ -180,13 +180,18 @@ export type AbilityAction = {
   type: 'ability';
   member: number;
   ability: string;
+  /** The hits land on the enemy's weakspot. Only matters for hits with headshot-only hitlag */
+  headshot?: boolean;
 };
+
+/** The member on the field dashes. It is not an ability, so it has its own cooldown */
+export type DashAction = { type: 'dash'; member: number };
 
 /** Passes time without doing anything, for example to let a cooldown or an effect run out */
 export type WaitAction = { type: 'wait'; frames: Frame };
 
 /** Reactions come from the auras, so they are not listed */
-export type Action = SwapAction | AbilityAction | WaitAction;
+export type Action = SwapAction | AbilityAction | DashAction | WaitAction;
 
 // Reaction damage
 
@@ -365,6 +370,8 @@ export type AbilityDef = {
   energyCost?: number;
   /** Frames the skill stays on cooldown after a cast. Casts wait for it, and versions of a kind share it */
   cooldown?: Frame;
+  /** A counter of the caster that must reach `amount` first. Casts wait for it, like a cooldown */
+  needs?: { counter: string; amount: number };
 };
 
 export type HitDef = {
@@ -385,9 +392,10 @@ export type HitDef = {
   blunt?: boolean;
   /**
    * Halts the enemy and, unless the hit belongs to an effect, the attacker. `time` (in seconds)
-   * and `scale` are the game's hitHaltTime and hitHaltTimeScale
+   * and `scale` are the game's hitHaltTime and hitHaltTimeScale. With `headshotOnly`, only a
+   * headshot halts the enemy, the attacker still halts
    */
-  hitlag?: { time: number; scale: number; defenseHalt?: boolean };
+  hitlag?: { time: number; scale: number; defenseHalt?: boolean; headshotOnly?: boolean };
 };
 
 export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
@@ -460,6 +468,8 @@ export type MemberState = {
   received: number;
   /** Frame the member can act again after hitlag */
   frozenUntil: Frame;
+  /** The dash cooldown. It only counts down while the member is on the field, like gcsim's */
+  dash: { left: Frame; lockout: boolean };
 };
 
 export type ActiveEffect = {
@@ -471,6 +481,8 @@ export type ActiveEffect = {
   end: Frame;
   stacks: number;
   chargesLeft?: number;
+  /** For a team or others effect with hitlag, the member this copy is on. Each holder has its own copy */
+  holder?: number;
   /** Values of the snapshot modifiers, by modifier index */
   snapshot?: (number | undefined)[];
 };
@@ -484,6 +496,8 @@ export type PendingHit = {
   effectId?: string;
   /** Queued by the member's own cast, so their hitlag delays it */
   ownClock?: boolean;
+  /** The cast's `headshot` flag */
+  headshot?: boolean;
 };
 
 export type PendingEffect = { frame: Frame; member: number; effectId: string; ownClock?: boolean };
@@ -498,6 +512,8 @@ export type PendingCallback = {
   frame: Frame;
   member: number;
   run: (context: ListenerContext) => void;
+  /** Runs on the enemy's clock, so an enemy halt delays it */
+  enemyClock?: boolean;
 };
 
 export type PendingEvent = PendingHit | PendingEffect | PendingReaction | PendingCallback;

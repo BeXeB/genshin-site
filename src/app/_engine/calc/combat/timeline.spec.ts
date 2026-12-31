@@ -1,5 +1,14 @@
 import { combineDefs, runTimeline, LogEntry } from './timeline';
-import { Action, CharacterDef, EffectDef, Frame, HitDef, PassiveDef, Setup } from '../types';
+import {
+  Action,
+  CharacterDef,
+  EffectDef,
+  Frame,
+  HitDef,
+  ListenerContext,
+  PassiveDef,
+  Setup,
+} from '../types';
 
 const hit = (offset: Frame, extra: Partial<HitDef> = {}): HitDef => ({
   offset,
@@ -42,6 +51,8 @@ const cast = (ability: string, m = 0): Action => ({
 const swap = (member: number): Action => ({ type: 'swap', member });
 
 const wait = (frames: number): Action => ({ type: 'wait', frames });
+
+const dash = (m = 0): Action => ({ type: 'dash', member: m });
 
 function entries<T extends LogEntry['type']>(log: LogEntry[], type: T) {
   return log.filter((e): e is Extract<LogEntry, { type: T }> => e.type === type);
@@ -287,6 +298,36 @@ describe('runTimeline', () => {
     expect(warnings).toEqual(['actions[2]: skill.hold is on cooldown, so it waits 60 frames']);
   });
 
+  it('waits for the counter an ability needs, like a cooldown', () => {
+    // a point every 10 frames, starting on the first cast
+    const grow = (context: ListenerContext): void => {
+      context.count('charge');
+      context.later(10, grow);
+    };
+    const def = member({
+      abilities: [
+        { id: 'start', frames: { default: 0 }, hits: [], effects: [] },
+        {
+          id: 'skill',
+          frames: { default: 0 },
+          hits: [hit(0)],
+          effects: [],
+          needs: { counter: 'charge', amount: 3 },
+        },
+      ],
+      listeners: [
+        {
+          on: 'ability',
+          run: (event, context) => event.ability === 'start' && grow(context),
+        },
+      ],
+    });
+    const { log, warnings } = run([def], [cast('start'), cast('skill')]);
+
+    expect(hits(log)).toEqual([[20, 'skill', []]]);
+    expect(warnings).toEqual(['actions[1]: skill needs 3 charge, so it waits 20 frames']);
+  });
+
   it('does not wait for an ability without a cooldown', () => {
     const def = member({
       abilities: [{ id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] }],
@@ -327,6 +368,30 @@ describe('runTimeline', () => {
     expect(entries(log, 'effectEnd').map((e) => e.frame)).toEqual([170]);
   });
 
+  it('gives each holder of a team effect with hitlag its own copy, extended only by its own halt', () => {
+    const buffer = member({
+      abilities: [
+        { id: 'buff', frames: { default: 0 }, hits: [], effects: [{ offset: 0, effectId: 'up' }] },
+      ],
+      effects: [buff('up', { hitlag: true, duration: 100 })],
+    });
+    const hitter = member({
+      abilities: [
+        {
+          id: 'hit',
+          frames: { default: 20 },
+          hits: [hit(10, { hitlag: { time: 0.1, scale: 0.01 } })],
+          effects: [],
+        },
+      ],
+    });
+    // 0.1s at a scale of 0.01 is 6 frames, which only the hitter's copy is held for
+    const { log } = run([buffer, hitter], [cast('buff', 0), swap(1), cast('hit', 1)], 200);
+
+    expect(entries(log, 'effectEnd').map((e) => e.frame)).toEqual([100, 106]);
+    expect(hits(log).map(([, label, effects]) => [label, effects])).toEqual([['hit', ['up']]]);
+  });
+
   it('halts only the enemy for hits of effects, pausing its debuffs and aura', () => {
     const def = (hitlag?: HitDef['hitlag']) =>
       member({
@@ -357,5 +422,81 @@ describe('runTimeline', () => {
       ['shred', 130],
     ]);
     expect(halted.state.aura.describe()).toBe(plain.state.aura.describe());
+  });
+
+  it('halts the enemy for a headshot-only hit only when it is a headshot', () => {
+    const def = (hitlag?: HitDef['hitlag']) =>
+      member({
+        abilities: [
+          {
+            id: 'summon',
+            frames: { default: 10 },
+            hits: [],
+            effects: [{ offset: 0, effectId: 'shred' }],
+          },
+          {
+            id: 'attack',
+            frames: { default: 0 },
+            hits: [hit(0, { element: 'pyro', gauge: 1, hitlag })],
+            effects: [],
+          },
+        ],
+        effects: [buff('shred', { appliesTo: 'enemy', hitlag: true })],
+      });
+    const headshotOnly = { time: 0.5, scale: 0.01, headshotOnly: true };
+    const shredEnd = (result: { log: LogEntry[] }) =>
+      entries(result.log, 'effectEnd').find((e) => e.effectId === 'shred')?.frame;
+    const attack = (headshot: boolean): Action => ({
+      type: 'ability',
+      member: 0,
+      ability: 'attack',
+      headshot,
+    });
+    const summon: Action = { type: 'ability', member: 0, ability: 'summon' };
+
+    const plain = run([def()], [summon, attack(false)], 141);
+    const miss = run([def(headshotOnly)], [summon, attack(false)], 141);
+    const headshot = run([def(headshotOnly)], [summon, attack(true)], 141);
+
+    expect(shredEnd(miss)).toBe(shredEnd(plain));
+    // the 30-frame halt pushes the debuff back by the same frames
+    expect(shredEnd(headshot)).toBe((shredEnd(plain) ?? 0) + 30);
+  });
+
+  it('locks out a dash made during the dash cooldown until the longer cooldown ends', () => {
+    const { log, warnings } = run([member()], [dash(), dash(), dash()]);
+
+    // the second dash comes during the 0.8s cooldown, so the third waits out the 1.5s lockout
+    expect(entries(log, 'dash').map((e) => e.frame)).toEqual([0, 20, 110]);
+    expect(warnings).toEqual(['actions[2]: dash is locked out, so it waits 70 frames']);
+  });
+
+  it('pauses the dash cooldown while its member is off the field', () => {
+    const { log, warnings } = run(
+      [member(), member()],
+      [dash(), swap(1), wait(100), swap(0), dash(), dash()]
+    );
+
+    // 28 frames of the cooldown are left when it comes back, so the next dash is a lockout one
+    expect(entries(log, 'dash').map((e) => e.frame)).toEqual([0, 120, 210]);
+    expect(warnings).toEqual(['actions[5]: dash is locked out, so it waits 70 frames']);
+  });
+
+  it('extends the dash cooldown of the member on the field by its hitlag', () => {
+    const def = member({
+      abilities: [
+        {
+          id: 'hit',
+          frames: { default: 0 },
+          hits: [hit(0, { hitlag: { time: 0.5, scale: 0.01 } })],
+          effects: [],
+        },
+      ],
+    });
+    // 0.5s at a scale of 0.01 is 30 frames, which keeps the cooldown from running out at 50
+    const { log, warnings } = run([def], [dash(), cast('hit'), dash(), dash()]);
+
+    expect(entries(log, 'dash').map((e) => e.frame)).toEqual([0, 50, 140]);
+    expect(warnings).toEqual(['actions[3]: dash is locked out, so it waits 70 frames']);
   });
 });

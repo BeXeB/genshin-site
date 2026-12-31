@@ -9,6 +9,8 @@ export type StatSource = {
   modifiers: Modifier[];
   stacks: number;
   snapshot?: (number | undefined)[];
+  /** Set for a per-holder copy, which only counts for that member */
+  holder?: number;
 };
 
 /** `builds` are the always-on stats of each member, `effects` the active ones */
@@ -34,6 +36,7 @@ export function statSources(
               modifiers: def.modifiers,
               stacks: effect.stacks,
               snapshot: effect.snapshot,
+              holder: effect.holder,
             },
           ]
         : [];
@@ -102,6 +105,7 @@ export class StatResolver {
         owner === 'enemy'
           ? source.target === 'enemy'
           : source.target !== 'enemy' &&
+            (source.holder === undefined || source.holder === owner) &&
             appliesTo(source.target, source.owner, owner, this.activeMember);
       if (!counts) {
         continue;

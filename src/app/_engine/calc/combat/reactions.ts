@@ -89,7 +89,7 @@ export type HitOutcome = {
 /** What the reactions need from the timeline */
 export type ReactionHost = {
   readonly frame: Frame;
-  later(delay: Frame, run: () => void): void;
+  later(delay: Frame, run: () => void, options?: { enemyClock?: boolean }): void;
   trigger(reaction: Reaction, contributors: number[], element?: Element): void;
   harmony(contributors: number[]): void;
   damage(hit: ReactionHit, delay: Frame, options?: ReactionDamageOptions): void;
@@ -649,7 +649,7 @@ export class Reactions {
       if (!this.burning) {
         const source = ++this.sources;
         this.burning = { source, member: a.member };
-        this.host.later(15, () => this.burningTick(source, 1));
+        this.host.later(15, () => this.burningTick(source, 1), { enemyClock: true });
       }
       this.burning.member = a.member;
       return;
@@ -673,7 +673,7 @@ export class Reactions {
         apply: { element: 'pyro', gauge: 1 },
       });
     }
-    this.host.later(15, () => this.burningTick(source, count + 1));
+    this.host.later(15, () => this.burningTick(source, count + 1), { enemyClock: true });
   }
 
   private checkBurning(): void {

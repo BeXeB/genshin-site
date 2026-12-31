@@ -53,6 +53,11 @@ describe('Linnea', () => {
   const superFrames = (events: { frame: number; label: string }[]) =>
     events.filter((e) => e.label === 'linnea.lumi').map((e) => e.frame);
 
+  it('lands the aimed shots at their hitmarks, 25 and 96 frames after the cast', () => {
+    expect(frames(run(linneaSetup(0), [cast('aimed')]).events, 'aimed')).toEqual([25]);
+    expect(frames(run(linneaSetup(0), [cast('aimed.full')]).events, 'aimed.full')).toEqual([96]);
+  });
+
   it('attacks with Lumi and replaces it on a new cast', () => {
     // the second cast waits for the 18s cooldown, then summons the new Lumi at 1080 + 62
     const { events } = run(linneaSetup(0), [cast('skill'), wait(400), cast('skill')]);

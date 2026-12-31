@@ -232,6 +232,46 @@ describe('reactions', () => {
     expect(damage.length).toBeGreaterThan(2);
   });
 
+  it('pushes burning ticks back by an enemy halt', () => {
+    // a geo hit at frame 20 halts the enemy for half a second, which is 30 frames
+    const base = member();
+    const halting: CharacterDef = {
+      ...base,
+      abilities: [
+        ...base.abilities,
+        {
+          id: 'halt',
+          frames: { default: 0 },
+          hits: [
+            {
+              offset: 0,
+              attackType: 'normal',
+              element: 'geo',
+              scaling: [],
+              hitlag: { time: 0.5, scale: 0.01 },
+            } as HitDef,
+          ],
+          effects: [],
+        },
+      ],
+    };
+    const { damage } = run(
+      [
+        [0, 'dendro'],
+        [1, 'pyro'],
+        [20, 'halt'],
+      ],
+      halting
+    );
+
+    // the tick due at 31 waits out the halt, the one at 16 comes before it
+    expect(damage.slice(0, 3)).toEqual([
+      [16, 'burning'],
+      [61, 'burning'],
+      [76, 'burning'],
+    ]);
+  });
+
   it('lowers physical RES after Superconduct', () => {
     const { log, damage } = run([
       [0, 'cryo'],

@@ -7,7 +7,9 @@
  *
  * Super Power Form attacks follow gcsim's pound, pound, heavy cycle. The heavy only uses Heavy
  * Overdrive Hammer while Moondrifts are on field, and the cycle only moves on while they are.
- * Not modelled: aimed shots, plunges, the burst's healing.
+ * Aimed shots use Amber's gcsim frames, since gcsim's Linnea aimed shot is not implemented. Their
+ * hitlag is headshot-only for the enemy. Not modelled: plunges, the burst's healing, and Amber's
+ * dash and jump cancels at the hitmark.
  */
 import {
   AbilityDef,
@@ -59,6 +61,18 @@ export const linnea: CharacterKit = (input) => {
 
   const physical = (offset: Frame, param: string) =>
     hit(offset, 'normal', 'physical', [['atk', talent('combat1', param)]]);
+  /** Aimed shots hit the enemy's halt only on a headshot, the attacker still halts */
+  const aimedHitlag = { time: 0.12, scale: 0.01, headshotOnly: true };
+  const aimedShot = hit(25, 'charged', 'physical', [['atk', talent('combat1', 'param4')]], {
+    hitlag: aimedHitlag,
+  });
+  const fullAimedShot = hit(
+    96,
+    'charged',
+    attack('Bullet_Linnea_ShootArrow_Enhanced_WithElement'),
+    [['atk', talent('combat1', 'param5')]],
+    { hitlag: aimedHitlag }
+  );
   const pound = (offset: Frame) =>
     [offset, offset + 21].map((at, i) =>
       hit(
@@ -319,6 +333,9 @@ export const linnea: CharacterKit = (input) => {
     { id: 'n1', hits: [physical(25, 'param1')], effects: [], frames: normalFrames(15, 21, {}) },
     { id: 'n2', hits: [physical(22, 'param2')], effects: [], frames: normalFrames(12, 26, {}) },
     { id: 'n3', hits: [physical(57, 'param3')], effects: [], frames: normalFrames(47, 47, {}) },
+    // Aimed Shot and the Fully-Charged one, frames from Amber's aimed shot in gcsim
+    { id: 'aimed', hits: [aimedShot], effects: [], frames: { default: 25 } },
+    { id: 'aimed.full', hits: [fullAimedShot], effects: [], frames: { default: 96 } },
     {
       // one press, Lumi enters the Super Power Form
       id: 'skill',
