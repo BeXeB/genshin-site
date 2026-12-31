@@ -145,6 +145,7 @@ function geoShred(shield: boolean): PassiveDef {
         id: 'elementResonance.geo.shred',
         appliesTo: 'enemy',
         duration: 15 * SECOND,
+        hitlag: true,
         modifiers: [{ stat: 'resReduction', value: 0.2, only: { elements: ['geo'] } }],
       },
     ],

@@ -296,4 +296,66 @@ describe('runTimeline', () => {
     expect(hits(log).map((h) => h[0])).toEqual([0, 40]);
     expect(warnings).toEqual([]);
   });
+
+  it('delays the attacker by hitlag, along with its pending hits and effects', () => {
+    // 0.1s plus the 0.06s defense halt, at a scale of 0.01, is 10 frames
+    const hitlag = { time: 0.1, scale: 0.01, defenseHalt: true };
+    const def = member({
+      abilities: [
+        {
+          id: 'skill',
+          kind: 'skill',
+          frames: { default: 20 },
+          hits: [hit(10, { hitlag }), hit(15)],
+          effects: [{ offset: 0, effectId: 'up' }],
+          cooldown: 60,
+        },
+        { id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] },
+      ],
+      effects: [buff('up', { appliesTo: 'self', hitlag: true })],
+    });
+    const { log } = run([def], [cast('skill'), cast('attack'), cast('skill')]);
+
+    expect(hits(log).map(([frame, label]) => [frame, label])).toEqual([
+      [10, 'skill #1'],
+      [25, 'skill #2'],
+      [30, 'attack'],
+      // the cooldown is not held back
+      [70, 'skill #1'],
+      [85, 'skill #2'],
+    ]);
+    expect(entries(log, 'effectEnd').map((e) => e.frame)).toEqual([170]);
+  });
+
+  it('halts only the enemy for hits of effects, pausing its debuffs and aura', () => {
+    const def = (hitlag?: HitDef['hitlag']) =>
+      member({
+        abilities: [
+          {
+            id: 'summon',
+            frames: { default: 10 },
+            hits: [],
+            effects: [
+              { offset: 0, effectId: 'shred' },
+              { offset: 0, effectId: 'turret' },
+            ],
+          },
+          { id: 'attack', frames: { default: 0 }, hits: [hit(0)], effects: [] },
+        ],
+        effects: [
+          buff('shred', { appliesTo: 'enemy', hitlag: true }),
+          buff('turret', { hits: [hit(0, { element: 'pyro', gauge: 1, hitlag })] }),
+        ],
+      });
+    // half a second at a scale of 0.01 is 30 frames
+    const halted = run([def({ time: 0.5, scale: 0.01 })], [cast('summon'), cast('attack')], 141);
+    const plain = run([def()], [cast('summon'), cast('attack')], 111);
+
+    expect(hits(halted.log).map(([frame]) => frame)).toEqual([0, 10]);
+    expect(entries(halted.log, 'effectEnd').map((e) => [e.effectId, e.frame])).toEqual([
+      ['turret', 100],
+      ['shred', 130],
+    ]);
+    expect(halted.state.aura.describe()).toBe(plain.state.aura.describe());
+  });
 });

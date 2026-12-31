@@ -7,8 +7,9 @@ The character, weapon and artifact set kits in `src/app/_kits/` take frame data
 including the Favonius proc rules from its `internal/weapons/common/favonius.go`.
 The aura, ICD and reaction rules in `aura.ts`, `icd.ts` and `reactions.ts` in
 `src/app/_engine/calc/combat/` are ported from its `pkg/reactable`, `pkg/target/icd.go` and
-`internal/template/dendrocore`, and the particle rules in `timeline.ts` from
-`pkg/core/player/character/energy.go`. All read at commit
+`internal/template/dendrocore`, the particle rules in `timeline.ts` from
+`pkg/core/player/character/energy.go`, and its hitlag rules from
+`pkg/core/player/character/hitlag.go`, `pkg/core/combat/attack.go` and `pkg/enemy`. All read at commit
 `f9fe5f2da083fcf4f6af957a79c309483349f3ca`.
 
 Copyright (c) 2021 The gcsim contributors

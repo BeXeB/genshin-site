@@ -19,7 +19,13 @@ export const aubadeOfMorningstarAndMoon: SetKit = ({ pieces, party }) => {
       { id: 'aubade.2pc', appliesTo: 'self', modifiers: [{ stat: 'em', value: 80 }] },
       // the 4 piece bonus counts off the field and for 3 s after swapping in
       { id: 'aubade.offField', appliesTo: 'offField', modifiers: [lunarBonus] },
-      { id: 'aubade.swapIn', appliesTo: 'self', duration: 3 * 60, modifiers: [lunarBonus] },
+      {
+        id: 'aubade.swapIn',
+        appliesTo: 'self',
+        duration: 3 * 60,
+        hitlag: true,
+        modifiers: [lunarBonus],
+      },
     ],
     permanent: [
       ...(pieces >= 2 ? ['aubade.2pc'] : []),

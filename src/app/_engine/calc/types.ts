@@ -383,6 +383,11 @@ export type HitDef = {
   gauge?: number;
   icd?: { tag: string; group: string };
   blunt?: boolean;
+  /**
+   * Halts the enemy and, unless the hit belongs to an effect, the attacker. `time` (in seconds)
+   * and `scale` are the game's hitHaltTime and hitHaltTimeScale
+   */
+  hitlag?: { time: number; scale: number; defenseHalt?: boolean };
 };
 
 export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
@@ -399,6 +404,11 @@ export type EffectDef = {
   charges?: number;
   /** Only counts while an effect of this id is on the field, from any source */
   while?: string;
+  /**
+   * Its duration stops while the one holding it is halted by hitlag: the enemy for a debuff,
+   * otherwise the source member
+   */
+  hitlag?: boolean;
   modifiers: Modifier[];
   /**
    * Hits that belong to the effect, such as a summon's. Applying it again replaces the ones that
@@ -434,6 +444,8 @@ export type GameState = {
   members: MemberState[];
   /** The elements on the enemy */
   aura: Aura;
+  /** Last frame the enemy is halted by hitlag, its aura does not decay until then */
+  enemyFrozenUntil: Frame;
 };
 
 /** What the listeners of a member remember, by a key they choose */
@@ -446,6 +458,8 @@ export type MemberState = {
   energy: number;
   /** All energy received, including what did not fit */
   received: number;
+  /** Frame the member can act again after hitlag */
+  frozenUntil: Frame;
 };
 
 export type ActiveEffect = {
@@ -468,9 +482,11 @@ export type PendingHit = {
   label: string;
   /** Set for the hits of an effect */
   effectId?: string;
+  /** Queued by the member's own cast, so their hitlag delays it */
+  ownClock?: boolean;
 };
 
-export type PendingEffect = { frame: Frame; member: number; effectId: string };
+export type PendingEffect = { frame: Frame; member: number; effectId: string; ownClock?: boolean };
 
 export type PendingReaction = {
   frame: Frame;

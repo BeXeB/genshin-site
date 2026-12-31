@@ -50,12 +50,14 @@ export const REACTION_EFFECTS: EffectDef[] = [
     id: 'reaction.superconduct',
     appliesTo: 'enemy',
     duration: 12 * 60,
+    hitlag: true,
     modifiers: [{ stat: 'resReduction', value: 0.4, only: { elements: ['physical'] } }],
   },
   {
     id: 'reaction.polestar.shred',
     appliesTo: 'enemy',
     duration: 4 * 60 + 1,
+    hitlag: true,
     modifiers: [{ stat: 'resReduction', value: 0.4, only: { elements: ['physical'] } }],
   },
   {
