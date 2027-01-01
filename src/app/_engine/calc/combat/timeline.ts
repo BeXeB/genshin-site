@@ -277,6 +277,7 @@ class Timeline {
         return;
       }
       if (action.type === 'swap' && action.member === this.state.activeMember) {
+        this.lastAction = this.state.frame;
         return;
       }
       const next = action.type === 'ability' ? action.ability : action.type;

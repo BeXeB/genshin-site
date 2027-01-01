@@ -388,6 +388,12 @@ describe('runTimeline', () => {
       expect(duration).toBe(swapFrame + 1);
     });
 
+    it('ends one frame after a trailing swap to the active member too', () => {
+      const { duration } = runTimeline(open([cast('attack'), wait(100), swap(0)]), [def]);
+
+      expect(duration).toBe(101);
+    });
+
     it('includes what comes in during a trailing wait', () => {
       const { log, duration } = runTimeline(open([cast('summon'), wait(200)]), [def]);
 
