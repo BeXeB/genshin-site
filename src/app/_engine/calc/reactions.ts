@@ -28,6 +28,8 @@ const CORE_DURATION = 300;
 const MAX_CORES = 5;
 /** Polestar field DMG Bonus by the stacks recorded in the last think interval */
 const POLESTAR_BUFF = [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4];
+/** How long the team keeps its Polestar stacks and timer after a field, gcsim never drops them */
+const POLESTAR_GRACE = 2 * 60;
 
 /** Reaction damage ICD groups, by their names in the game data */
 const DOUBLE_HIT = 'ElementReaction_Damage_Attenuation_1';
@@ -101,9 +103,16 @@ export class Reactions {
   private electroCharged?: { source: number; member: number };
   private cloud = { source: 0, until: 0, ready: 0 };
   private burning?: { source: number; member: number };
+  /** `count` is the Lunar-Crystallizes banked for the next Harmonies, not the number of Moondrifts */
   private readonly moondrifts = { until: 0, count: 0, ready: 0, contributors: new Set<number>() };
   private cores: { member: number; source: number }[] = [];
-  private readonly polestar = { until: 0, recorded: 0, member: 0 };
+  private readonly polestar = {
+    until: -POLESTAR_GRACE,
+    recorded: 0,
+    released: 0,
+    member: 0,
+    source: 0,
+  };
   private vortex?: { source: number; stacks: number; owner: number; contributors: Set<number> };
 
   constructor(
@@ -413,11 +422,16 @@ export class Reactions {
 
   private startPolestar(member: number): void {
     const { frame } = this.host;
-    const active = frame < this.polestar.until;
+    const gone = frame >= this.polestar.until;
+    const lost = frame >= this.polestar.until + POLESTAR_GRACE;
     this.polestar.until = frame + 6 * 60;
     this.polestar.member = member;
-    if (!active) {
-      this.refreshPolestar();
+    if (lost) {
+      this.polestar.recorded = 0;
+      this.polestar.source = ++this.sources;
+      this.refreshPolestar(this.polestar.source);
+    } else if (gone) {
+      this.applyPolestar();
     }
   }
 
@@ -428,16 +442,24 @@ export class Reactions {
     }
   }
 
-  private refreshPolestar(): void {
-    const stacks = this.polestar.recorded;
+  private refreshPolestar(source: number): void {
+    this.polestar.released = this.polestar.recorded;
     this.polestar.recorded = 0;
-    this.host.applyEffect(this.polestar.member, 'reaction.polestar.shred');
-    this.host.applyEffect(this.polestar.member, 'reaction.polestar.buff', POLESTAR_BUFF[stacks]);
+    if (this.host.frame < this.polestar.until) {
+      this.applyPolestar();
+    }
     this.host.later(4 * 60, () => {
-      if (this.host.frame < this.polestar.until) {
-        this.refreshPolestar();
+      const kept = this.host.frame < this.polestar.until + POLESTAR_GRACE;
+      if (this.polestar.source === source && kept) {
+        this.refreshPolestar(source);
       }
     });
+  }
+
+  private applyPolestar(): void {
+    const { member, released } = this.polestar;
+    this.host.applyEffect(member, 'reaction.polestar.shred');
+    this.host.applyEffect(member, 'reaction.polestar.buff', POLESTAR_BUFF[released]);
   }
 
   private freeze(a: Application): void {
@@ -464,7 +486,9 @@ export class Reactions {
   }
 
   private swirl(a: Application, element: 'electro' | 'pyro' | 'hydro' | 'cryo' | 'frozen'): void {
-    if (a.dur <= 0 || !this.aura.has(element)) {
+    // Burning counts as Pyro here, which gcsim does not do
+    const keys: AuraKey[] = element === 'pyro' ? ['pyro', 'burning'] : [element];
+    if (a.dur <= 0 || !this.aura.has(...keys)) {
       return;
     }
     if (this.enables.has('stellar-swirl') && (element === 'cryo' || element === 'frozen')) {
@@ -549,6 +573,11 @@ export class Reactions {
     }
     const { frame } = this.host;
     const drifts = this.moondrifts;
+    if (frame >= drifts.until) {
+      // the last Moondrifts are gone, so the count starts over
+      drifts.count = 0;
+      drifts.contributors.clear();
+    }
     drifts.count = Math.min(drifts.count + 1, 6);
     drifts.contributors.add(a.member);
     this.aura.sources('hydro').forEach((member) => drifts.contributors.add(member));
@@ -692,7 +721,7 @@ export class Reactions {
     });
   }
 
-  /** Every Electro or Pyro hit is taken to reach the cores around the enemy */
+  /** Every Electro or Pyro hit with a gauge is taken to reach the cores around the enemy */
   private hitCores(element: Element, member: number): void {
     if (element !== 'electro' && element !== 'pyro') {
       return;

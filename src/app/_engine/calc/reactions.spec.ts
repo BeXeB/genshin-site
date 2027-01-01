@@ -128,6 +128,78 @@ describe('reactions', () => {
     ]);
   });
 
+  it('starts the Harmony count over once the Moondrifts are gone', () => {
+    const casts: [number, string][] = [0, 100, 700, 800].flatMap((frame) => [
+      [frame, 'hydro'],
+      [frame + 1, 'geo'],
+    ]);
+    const { log } = run(casts, enabled('lunar-crystallize'));
+
+    expect(log.some((e) => e.type === 'harmony')).toBeFalse();
+  });
+
+  /** Every time the Polestar buff is applied, with its DMG Bonus */
+  const polestarBuffs = (casts: [number, string][]) =>
+    run(casts, enabled('stellar-conduct')).log.flatMap((e) =>
+      (e.type === 'effectStart' || e.type === 'effectRefresh') &&
+      e.effectId === 'reaction.polestar.buff'
+        ? [[e.frame, e.stacks]]
+        : []
+    );
+
+  // the first field is gone at 361 in both
+  it('keeps Polestar stacks and the timer for 2 s after a field', () => {
+    const buffs = polestarBuffs([
+      [0, 'cryo'],
+      [1, 'electro'],
+      [300, 'cryo'],
+      [479, 'cryo'],
+      [480, 'electro'],
+    ]);
+
+    expect(buffs).toEqual([
+      [1, 0.2],
+      [241, 0.2],
+      [480, 0.2],
+      [481, 0.29],
+      [721, 0.2],
+    ]);
+  });
+
+  it('starts Polestar over once the field has been gone for 2 s', () => {
+    // the second reaction keeps the first field until 571
+    const buffs = polestarBuffs([
+      [0, 'cryo'],
+      [1, 'electro'],
+      [210, 'cryo'],
+      [211, 'electro'],
+      [500, 'cryo'],
+      [690, 'cryo'],
+      [691, 'electro'],
+    ]);
+
+    // neither the stack from frame 500 nor the old timer at 721 carries over
+    expect(buffs).toEqual([
+      [1, 0.2],
+      [241, 0.29],
+      [481, 0.2],
+      [691, 0.2],
+    ]);
+  });
+
+  it('swirls Burning as Pyro once the Pyro under it is used up', () => {
+    const { reactions } = run([
+      [0, 'dendro'],
+      [1, 'pyro'],
+      [5, 'anemo'],
+      [8, 'anemo'],
+      [11, 'anemo'],
+    ]);
+
+    // two swirls use up the Pyro, so the third only has Burning left
+    expect(reactions).toEqual(['burning', 'swirl', 'swirl', 'swirl']);
+  });
+
   it('spawns a Dendro core that Electro turns into Hyperbloom', () => {
     const { damage } = run([
       [0, 'hydro'],
