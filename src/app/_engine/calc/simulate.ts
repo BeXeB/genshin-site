@@ -77,7 +77,11 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
     ),
   ];
 
-  const { warnings, state: end } = runTimeline(
+  const {
+    warnings,
+    duration,
+    state: end,
+  } = runTimeline(
     setup,
     defs,
     {
@@ -135,7 +139,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
     data.icdGroups
   );
 
-  const seconds = setup.duration / FRAMES_PER_SECOND;
+  const seconds = duration / FRAMES_PER_SECOND;
   const memberDamage = setup.team.map(() => 0);
   for (const event of events) {
     for (const { member, expected } of event.damage) {
@@ -148,6 +152,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
     events,
     totalDamage,
     dps: totalDamage / seconds,
+    duration,
     perMember: setup.team.map(({ characterId, energy }, i) => {
       const max = Math.max(0, ...defs[i].abilities.map((ability) => ability.energyCost ?? 0));
       return {

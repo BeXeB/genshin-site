@@ -1,5 +1,6 @@
 import { combineDefs, runTimeline, LogEntry } from './timeline';
 import { SHIELD } from './reactions';
+import { testData } from '../test-data';
 import {
   Action,
   CharacterDef,
@@ -325,6 +326,100 @@ describe('runTimeline', () => {
     const { log } = run([def], [cast('buff')]);
 
     expect(entries(log, 'effectStart')).toEqual([]);
+  });
+
+  describe('without a duration', () => {
+    const open = (actions: Action[]): Setup => ({
+      team: [],
+      enemy: { level: 100, resistance: {} },
+      actions,
+    });
+    const def = member({
+      abilities: [
+        {
+          id: 'summon',
+          frames: { default: 10 },
+          hits: [],
+          effects: [{ offset: 0, effectId: 'turret' }],
+        },
+        {
+          id: 'attack',
+          frames: { default: 10 },
+          hits: [hit(30, { hitlag: { time: 0.1, scale: 0.01 } }), hit(31)],
+          effects: [],
+        },
+        {
+          id: 'overload',
+          frames: { default: 10 },
+          hits: [hit(0, { element: 'electro', gauge: 1 }), hit(5, { element: 'pyro', gauge: 1 })],
+          effects: [],
+        },
+      ],
+      effects: [buff('turret', { duration: 1000, modifiers: [], hits: [hit(100)] })],
+    });
+
+    it('ends one frame after the last hit of the last cast, after its hitlag', () => {
+      const { log, duration } = runTimeline(open([cast('summon'), cast('attack')]), [def]);
+      const frames = entries(log, 'hit').map((e) => e.frame);
+
+      expect(frames.length).toBe(2);
+      expect(duration).toBe(frames[1] + 1);
+      expect(duration).toBeGreaterThan(41);
+    });
+
+    it('counts the same hits when that duration is set explicitly', () => {
+      const actions = [cast('attack')];
+      const derived = runTimeline(open(actions), [def]);
+      const explicit = runTimeline({ ...open(actions), duration: derived.duration }, [def]);
+
+      expect(entries(derived.log, 'hit').length).toBe(2);
+      expect(entries(explicit.log, 'hit').length).toBe(2);
+      expect(explicit.warnings).toEqual([]);
+    });
+
+    it('ends one frame after a trailing swap, as an action that goes through', () => {
+      const { log, duration } = runTimeline(open([cast('attack'), wait(100), swap(1)]), [
+        def,
+        member(),
+      ]);
+      const swapFrame = entries(log, 'swap')[0].frame;
+
+      expect(swapFrame).toBe(100);
+      expect(duration).toBe(swapFrame + 1);
+    });
+
+    it('ends one frame after a trailing swap to the active member too', () => {
+      const { duration } = runTimeline(open([cast('attack'), wait(100), swap(0)]), [def]);
+
+      expect(duration).toBe(101);
+    });
+
+    it('includes what comes in during a trailing wait', () => {
+      const { log, duration } = runTimeline(open([cast('summon'), wait(200)]), [def]);
+
+      expect(entries(log, 'hit').map((e) => e.frame)).toEqual([100]);
+      // a wait counts from the start of the cast before it
+      expect(duration).toBe(200);
+    });
+
+    it('waits for the reaction damage of the last cast', () => {
+      const landed: Frame[] = [];
+      const hooks = {
+        reaction: (_hit: unknown, state: { frame: Frame }) => {
+          landed.push(state.frame);
+          return 0;
+        },
+      };
+      const { duration } = runTimeline(
+        open([cast('overload')]),
+        [def],
+        hooks,
+        testData().icdGroups
+      );
+
+      expect(landed).toEqual([6]);
+      expect(duration).toBe(7);
+    });
   });
 
   it('waits for the cooldown of a skill before casting it again', () => {

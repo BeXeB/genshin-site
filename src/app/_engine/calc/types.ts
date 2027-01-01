@@ -134,8 +134,12 @@ export type Setup = {
   enemy: Enemy;
   /** Run in order. Each one starts once the previous cast's cancel frames and cooldowns have passed */
   actions: Action[];
-  /** Damage after this frame is not counted, DPS is the total divided by it */
-  duration: Frame;
+  /**
+   * Damage after this frame is not counted, DPS is the total divided by it. Without it the window
+   * ends at the last hit of the last cast, or at the end of a trailing wait. Later hits, like
+   * summon ticks, are not counted
+   */
+  duration?: Frame;
 };
 
 export type Enemy = {
@@ -539,6 +543,8 @@ export type SimulationResult = {
   events: DamageEvent[];
   totalDamage: number;
   dps: number;
+  /** The damage window the DPS is over, in frames */
+  duration: Frame;
   perMember: {
     characterId: number;
     damage: number;

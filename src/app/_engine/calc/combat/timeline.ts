@@ -106,7 +106,13 @@ const DASH_LOCKOUT_COOLDOWN = 90;
 /** Frames until the next action after a dash, gcsim's length for the default body */
 const DASH_LENGTH = 20;
 
-export type TimelineResult = { log: LogEntry[]; warnings: string[]; state: GameState };
+export type TimelineResult = {
+  log: LogEntry[];
+  warnings: string[];
+  state: GameState;
+  /** The damage window: `Setup.duration`, or derived from the actions without it */
+  duration: Frame;
+};
 
 /** The parts of a hit that modifiers can filter on */
 export type HitInfo = {
@@ -217,6 +223,14 @@ class Timeline {
     member: number;
     delay: number;
   };
+  /** The queued hits of the last ability cast, whose landing ends a derived damage window */
+  private lastHits: PendingEvent[] = [];
+  /** The frame of the last hit or reaction processed, which a derived damage window must include */
+  private lastDamage: Frame = 0;
+  /** The frame the last action that went through started, which a derived window must include */
+  private lastAction: Frame = -1;
+  /** A hit of the last cast is being processed */
+  private landing = false;
 
   constructor(
     private readonly defs: CharacterDef[],
@@ -249,26 +263,28 @@ class Timeline {
   }
 
   run(setup: Setup): TimelineResult {
-    this.horizon = setup.duration - 1;
+    this.horizon = (setup.duration ?? Infinity) - 1;
     this.state.members.forEach((memory, member) => {
       const max = this.maxEnergy[member];
       memory.energy = Math.min(setup.team[member]?.energy ?? max, max);
     });
     this.defs.forEach((def, member) => def.permanent?.forEach((id) => this.apply(member, id)));
 
+    const limit = setup.duration ?? Infinity;
     setup.actions.forEach((action, index) => {
       if (action.type === 'wait') {
         this.advance(this.state.frame + action.frames);
         return;
       }
       if (action.type === 'swap' && action.member === this.state.activeMember) {
+        this.lastAction = this.state.frame;
         return;
       }
       const next = action.type === 'ability' ? action.ability : action.type;
       // hits can halt the member, and an effect can end, while the action waits; either can move its start
       let start = this.earliest(next);
       do {
-        if (start >= setup.duration) {
+        if (start >= limit) {
           this.warnings.push(`actions[${index}]: starts after the duration, not counted`);
           return;
         }
@@ -282,16 +298,28 @@ class Timeline {
       } else {
         this.cast(action, index);
       }
+      this.lastAction = this.state.frame;
       // hits and effects without a delay happen before the next action
       this.advance(this.state.frame);
     });
-    this.advance(setup.duration - 1);
-
-    const late = this.state.pending.filter((event) => 'hit' in event || 'reaction' in event).length;
-    if (late) {
-      this.warnings.push(`Hits after the duration, not counted: ${late}`);
+    const duration = setup.duration ?? this.endOfActions();
+    if (setup.duration !== undefined) {
+      this.advance(duration - 1);
+      const late = this.state.pending.filter((e) => 'hit' in e || 'reaction' in e).length;
+      if (late) {
+        this.warnings.push(`Hits after the duration, not counted: ${late}`);
+      }
     }
-    return { log: this.log, warnings: this.warnings, state: this.state };
+    return { log: this.log, warnings: this.warnings, state: this.state, duration };
+  }
+
+  /** Runs on until the last cast's hits have landed. Hitlag can move them, so it re-checks */
+  private endOfActions(): Frame {
+    while (this.lastHits.some((hit) => this.state.pending.includes(hit))) {
+      this.advance(this.state.pending[0].frame);
+    }
+    // the last damage and the last action count on their own frame, so the window runs one frame past them
+    return Math.max(this.state.frame, this.lastDamage + 1, this.lastAction + 1);
   }
 
   private advance(until: Frame): void {
@@ -337,15 +365,24 @@ class Timeline {
   private queue(event: PendingEvent): void {
     const later = this.state.pending.findIndex((other) => other.frame > event.frame);
     this.state.pending.splice(later < 0 ? this.state.pending.length : later, 0, event);
+    // reaction damage from the last cast's hits belongs to it, some lands a few frames later
+    if (this.landing && 'reaction' in event) {
+      this.lastHits.push(event);
+    }
   }
 
   private process(event: PendingEvent): void {
+    if ('hit' in event || 'reaction' in event) {
+      this.lastDamage = this.state.frame;
+    }
     if ('run' in event) {
       event.run(this.context(event.member));
     } else if ('reaction' in event) {
       this.reactionDamage(event);
     } else if ('hit' in event) {
+      this.landing = this.lastHits.includes(event);
       this.hit(event);
+      this.landing = false;
     } else {
       this.apply(event.member, event.effectId);
     }
@@ -894,16 +931,15 @@ class Timeline {
     for (const { offset, effectId } of def.effects) {
       this.queue({ frame: frame + offset, member, effectId, ownClock: true });
     }
-    def.hits.forEach((hit: HitDef, i) =>
-      this.queue({
-        frame: frame + hit.offset,
-        member,
-        hit,
-        label: hitLabel(ability, i, def.hits),
-        ownClock: true,
-        headshot: action.headshot,
-      })
-    );
+    this.lastHits = def.hits.map((hit: HitDef, i) => ({
+      frame: frame + hit.offset,
+      member,
+      hit,
+      label: hitLabel(ability, i, def.hits),
+      ownClock: true,
+      headshot: action.headshot,
+    }));
+    this.lastHits.forEach((event) => this.queue(event));
     this.emit({ type: 'ability', member, ability, kind: def.kind });
   }
 
