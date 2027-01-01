@@ -2,6 +2,7 @@
  * Turns the text of a `.team` file into a setup and the game data it needs. Errors point at the
  * line they come from.
  */
+import { AETHER_ID, TRAVELER_ID } from '../../../_models/calculator';
 import { Character } from '../../../_models/character';
 import { Weapon } from '../../../_models/weapons';
 import { WEAPON_KEY_OVERRIDES } from '../../good-mapper';
@@ -120,7 +121,7 @@ async function resolve(
       if (!registry.characters[profile.id]) {
         errors.push({ line: member.line, message: `there is no kit for ${profile.name} yet` });
       }
-      if (member.element && !profile.isTraveler) {
+      if (member.element && profile.id !== TRAVELER_ID && profile.id !== AETHER_ID) {
         errors.push({ line: member.line, message: `${profile.name} cannot change element` });
       }
       const attacks = await read<CharacterAttackData>(`attacks/${profile.normalizedName}.json`);
