@@ -227,6 +227,8 @@ class Timeline {
   private lastHits: PendingEvent[] = [];
   /** The frame of the last hit or reaction processed, which a derived damage window must include */
   private lastDamage: Frame = 0;
+  /** The frame the last action that went through started, which a derived window must include */
+  private lastAction: Frame = -1;
   /** A hit of the last cast is being processed */
   private landing = false;
 
@@ -295,6 +297,7 @@ class Timeline {
       } else {
         this.cast(action, index);
       }
+      this.lastAction = this.state.frame;
       // hits and effects without a delay happen before the next action
       this.advance(this.state.frame);
     });
@@ -314,8 +317,8 @@ class Timeline {
     while (this.lastHits.some((hit) => this.state.pending.includes(hit))) {
       this.advance(this.state.pending[0].frame);
     }
-    // the last damage counts on its own frame, so the window runs one frame past it
-    return Math.max(this.state.frame, this.lastDamage + 1);
+    // the last damage and the last action count on their own frame, so the window runs one frame past them
+    return Math.max(this.state.frame, this.lastDamage + 1, this.lastAction + 1);
   }
 
   private advance(until: Frame): void {
