@@ -197,14 +197,15 @@ export function exactSubstat(
 }
 
 function substatValue(
-  rarity: number,
+  { rarity, level }: ArtifactSetup,
   { stat, value }: ArtifactSetup['substats'][number],
   data: GameData
 ): number {
   const percent = PERCENT_SUBSTATS.includes(stat);
   const scale = percent ? 100 : 1;
   const tiers = data.artifactSubstatRolls[rarity]?.[stat] ?? [];
-  const maxRolls = MAX_ARTIFACT_LEVEL[rarity] / 4 + 1;
+  // the roll it starts with, plus one for every upgrade that rolls a substat
+  const maxRolls = 1 + Math.floor(level / 4);
   return (
     exactSubstat(
       value,
@@ -220,7 +221,7 @@ function artifactModifiers(artifact: ArtifactSetup, data: GameData): Modifier[] 
   return [
     statModifier(artifact.mainStat, mainValue),
     ...artifact.substats.map((substat) =>
-      statModifier(substat.stat, substatValue(artifact.rarity, substat, data))
+      statModifier(substat.stat, substatValue(artifact, substat, data))
     ),
   ];
 }

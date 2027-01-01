@@ -242,7 +242,7 @@ class Timeline {
       effects: affecting.map((effect) => effect.effectId),
     });
     this.hooks.hit?.(event, this.state);
-    affecting.forEach((effect) => this.useCharge(effect, member));
+    this.useCharges(affecting, member);
     this.emit({ type: 'damage', member, hit, reaction });
   }
 
@@ -290,6 +290,8 @@ class Timeline {
         stacks: stacks ?? 1,
         chargesLeft: def.charges,
       };
+      // a recast replaces the hits still pending from an earlier copy that ran out
+      this.dropHits(effect);
       this.state.effects.push(effect);
     }
     effect.snapshot = this.hooks.snapshot?.(def, source, this.state);
@@ -328,18 +330,25 @@ class Timeline {
     );
   }
 
-  private useCharge(effect: ActiveEffect, member: number): void {
-    if (effect.chargesLeft === undefined || !this.state.effects.includes(effect)) {
-      return;
-    }
-    const { effectId, source } = effect;
-    effect.chargesLeft -= 1;
-    const left = effect.chargesLeft;
-    this.log.push({ frame: this.state.frame, type: 'chargeUsed', effectId, source, left });
-    this.emit({ type: 'chargeUsed', effectId, source, member });
-    if (effect.chargesLeft === 0 && this.state.effects.includes(effect)) {
-      this.end(effect, 'charges');
-    }
+  // every charge is spent before any listener runs, so an effect ending early can't change the others
+  private useCharges(effects: ActiveEffect[], member: number): void {
+    const used = effects.filter(
+      (effect) => effect.chargesLeft !== undefined && this.state.effects.includes(effect)
+    );
+    used.forEach((effect) => (effect.chargesLeft! -= 1));
+    used.forEach((effect) => {
+      // a listener may have removed it already
+      if (!this.state.effects.includes(effect)) {
+        return;
+      }
+      const { effectId, source } = effect;
+      const left = effect.chargesLeft!;
+      this.log.push({ frame: this.state.frame, type: 'chargeUsed', effectId, source, left });
+      this.emit({ type: 'chargeUsed', effectId, source, member });
+      if (left === 0 && this.state.effects.includes(effect)) {
+        this.end(effect, 'charges');
+      }
+    });
   }
 
   private context(owner: number): ListenerContext {

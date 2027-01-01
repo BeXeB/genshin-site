@@ -1,6 +1,6 @@
 /** Puts it together: validate, build the members, run the timeline and calculate its damage */
 import { buildMember } from './build-stats';
-import { Damage, hitDamage, reactionDamage, Resolve } from './damage';
+import { Damage, hitDamage, reactionDamage, reactionElement, Resolve } from './damage';
 import { GameData, validateSetup } from './setup';
 import { StatResolver, statSources } from './stats';
 import { effectsOnHit, HitInfo, runTimeline } from './timeline';
@@ -89,7 +89,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
         return;
       }
       const info: HitInfo = {
-        element: action.element ?? (action.reaction === 'lunar-crystallize' ? 'geo' : 'physical'),
+        element: reactionElement(action),
         attackType: 'other',
         reaction: action.reaction,
       };

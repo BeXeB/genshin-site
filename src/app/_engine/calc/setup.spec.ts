@@ -47,7 +47,7 @@ describe('validateSetup', () => {
       'actions[0]: member 1 is not on the field, swap first',
       'actions[1]: frame 10 is before the previous action',
       'actions[2]: swirl has exactly one contributor',
-      'actions[2]: swirl needs the element it spreads',
+      'actions[2]: swirl needs pyro, hydro, electro or cryo to spread',
       'actions[3]: frame 2000 is outside of the duration',
       'actions[3]: there is no member 3',
     ]);

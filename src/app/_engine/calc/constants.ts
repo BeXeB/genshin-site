@@ -47,7 +47,7 @@ export const TRANSFORMATIVE: Record<
   burning: { multiplier: 0.25, element: 'pyro' },
   bloom: { multiplier: 2, element: 'dendro' },
   hyperbloom: { multiplier: 3, element: 'dendro' },
-  burgeon: { multiplier: 3, element: 'pyro' },
+  burgeon: { multiplier: 3, element: 'dendro' },
 };
 
 /** Base reaction coefficient of direct Lunar and Stellar hits */

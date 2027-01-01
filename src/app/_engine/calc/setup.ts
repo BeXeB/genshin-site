@@ -1,10 +1,13 @@
 /** Game data the calculator reads and validation of what the user entered */
 import { MAIN_STATS_BY_SLOT, SUBSTAT_STATS } from '../../_models/artifacts';
-import { getAscensionRange } from '../../_models/calculator';
+import { AETHER_ID, getAscensionRange, TRAVELER_ID } from '../../_models/calculator';
 import { Character } from '../../_models/character';
 import { StatType } from '../../_models/enum';
 import { Weapon } from '../../_models/weapons';
-import { ArtifactSetup, MemberSetup, ReactionAction, Setup } from './types';
+import { ArtifactSetup, Element, MemberSetup, ReactionAction, Setup } from './types';
+
+/** Elements an ordinary Swirl can spread */
+const SWIRL_ELEMENTS: Element[] = ['pyro', 'hydro', 'electro', 'cryo'];
 
 export type GameData = {
   /** By character id */
@@ -86,7 +89,10 @@ function validateMember(member: MemberSetup, data: GameData, at: string, errors:
       errors.push(`${at}: ${talent} talent level must be between 1 and 10`);
     }
   }
-  if (character.profile.isTraveler && !member.element) {
+  if (
+    (character.profile.id === TRAVELER_ID || character.profile.id === AETHER_ID) &&
+    !member.element
+  ) {
     errors.push(`${at}: the Traveler needs an element`);
   }
 
@@ -132,8 +138,8 @@ export function validateActions(setup: Setup): string[] {
       } else if (!RANKED_REACTIONS.includes(reaction) && contributors.length !== 1) {
         errors.push(`${at}: ${reaction} has exactly one contributor`);
       }
-      if (reaction === 'swirl' && !action.element) {
-        errors.push(`${at}: swirl needs the element it spreads`);
+      if (reaction === 'swirl' && !SWIRL_ELEMENTS.includes(action.element!)) {
+        errors.push(`${at}: swirl needs pyro, hydro, electro or cryo to spread`);
       }
       if (reaction === 'stellar-swirl' && !action.stage) {
         errors.push(`${at}: stellar-swirl needs a stage`);

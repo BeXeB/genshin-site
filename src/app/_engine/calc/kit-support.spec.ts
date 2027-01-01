@@ -87,20 +87,22 @@ describe('kit support in the engine', () => {
     expect(state.members[0].counters['gravity']).toBe(2.5);
   });
 
-  it('deals a Moondrift Harmony as three hits, plus the chance of extra ones', () => {
-    const harmony: Action = {
-      frame: 0,
-      type: 'reaction',
-      reaction: 'lunar-crystallize',
-      contributors: [0],
-    };
+  it('adds the chance of extra hits to Lunar-Charged and Moondrift Harmony', () => {
     const chance: CharacterDef = {
       abilities: [],
       effects: [effect('extra', { modifiers: [{ stat: 'extraHitChance', value: 0.33 }] })],
       permanent: ['extra'],
     };
-    const damage = (def: CharacterDef) => simulate(setup([harmony]), data, [def, none]).totalDamage;
+    const damage = (def: CharacterDef, reaction: 'lunar-charged' | 'lunar-crystallize') =>
+      simulate(setup([{ frame: 0, type: 'reaction', reaction, contributors: [0] }]), data, [
+        def,
+        none,
+      ]).totalDamage;
 
-    expect(damage(chance)).toBeCloseTo(damage(none) * 1.33, 6);
+    expect(damage(chance, 'lunar-charged')).toBeCloseTo(damage(none, 'lunar-charged') * 1.33, 6);
+    expect(damage(chance, 'lunar-crystallize')).toBeCloseTo(
+      damage(none, 'lunar-crystallize') * 1.33,
+      6
+    );
   });
 });

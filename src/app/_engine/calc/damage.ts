@@ -240,16 +240,14 @@ function rankedDamage(
     return { member, damage };
   });
 
-  // a Moondrift Harmony hits three times, each with a chance of an extra hit
-  const hits =
-    reaction === 'lunar-crystallize'
-      ? MOONDRIFT_HITS *
-        (1 +
-          resolve({ element, attackType: 'other', reaction }).stat(
-            action.contributors[0],
-            'extraHitChance'
-          ))
-      : 1;
+  // each hit has a chance of an extra one from any contributor; a Moondrift Harmony hits three times
+  const extraHitStats = resolve({ element, attackType: 'other', reaction });
+  const extraHitChance = action.contributors.reduce(
+    (total, member) => total + extraHitStats.stat(member, 'extraHitChance'),
+    0
+  );
+  const baseHits = reaction === 'lunar-crystallize' ? MOONDRIFT_HITS : 1;
+  const hits = reaction === 'stellar-swirl' ? 1 : baseHits * (1 + extraHitChance);
 
   return contributions
     .sort((a, b) => b.damage.expected - a.damage.expected)
@@ -265,6 +263,19 @@ function rankedDamage(
         },
       };
     });
+}
+
+/** The element of the damage a reaction action deals. Fixed for Overloaded, Burgeon and the like */
+export function reactionElement(action: ReactionAction): Element {
+  switch (action.reaction) {
+    case 'lunar-charged':
+    case 'lunar-crystallize':
+      return INDIRECT_REACTION[action.reaction].element;
+    case 'stellar-swirl':
+      return STELLAR_SWIRL_STAGE[action.stage!].element;
+    default:
+      return TRANSFORMATIVE[action.reaction as TransformativeReaction].element ?? action.element!;
+  }
 }
 
 /** Damage of a reaction listed as an action, empty for reactions that deal none */
