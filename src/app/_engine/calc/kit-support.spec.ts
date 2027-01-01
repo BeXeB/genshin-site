@@ -47,6 +47,19 @@ describe('kit support in the engine', () => {
     expect(second.damage[0].nonCrit).toBeCloseTo(first.damage[0].nonCrit * 2, 6);
   });
 
+  it('tells listeners a CRIT chance of at most 100%', () => {
+    const chances: number[] = [];
+    const def: CharacterDef = {
+      abilities: [{ id: 'skill', hits: [hit()], effects: [] }],
+      effects: [effect('sure', { modifiers: [{ stat: 'cr', value: 2 }] })],
+      permanent: ['sure'],
+      listeners: [{ on: 'damage', run: (event) => chances.push(event.critRate) }],
+    };
+    simulate(setup([cast(0, 'skill')]), data, [def, none]);
+
+    expect(chances).toEqual([1]);
+  });
+
   it('reads the kind of an ability, not its id', () => {
     const def: CharacterDef = {
       abilities: [

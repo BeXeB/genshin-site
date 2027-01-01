@@ -198,6 +198,10 @@ export const zibai: CharacterKit = (input) => {
     context.resetCount('strides');
     context.resetCount('radiance');
     context.later(18, (later) => {
+      // she left the field before entering
+      if (later.count('entries', 0) !== entry) {
+        return;
+      }
       later.apply(STANCE);
       later.apply(A1_EFFECT);
       if (c1) {
@@ -262,10 +266,11 @@ export const zibai: CharacterKit = (input) => {
       },
     },
     {
-      // leaving the field ends the stance
+      // leaving the field ends the stance, also one not entered yet
       on: 'swap',
       run: (event, context) => {
         if (event.from === context.owner) {
+          context.count('entries');
           context.remove(STANCE);
           context.remove('zibai.c4');
         }

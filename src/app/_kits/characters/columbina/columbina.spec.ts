@@ -24,15 +24,16 @@ describe('Columbina', () => {
     ability,
   });
 
-  function run(actions: Action[], constellation = 0) {
+  function run(actions: Action[], constellation = 0, duration = 1500) {
     const setup: Setup = {
       team: [{ ...columbinaSetup(), constellation }, illugaSetup()],
       enemy: { level: 100, resistance: {} },
-      duration: 1500,
+      duration,
       actions,
     };
     const { defs, warnings } = buildDefs(setup, data, KITS);
-    return { ...simulate(setup, data, [defs[0], partner]), warnings };
+    const result = simulate(setup, data, [defs[0], partner]);
+    return { ...result, warnings: [...warnings, ...result.warnings] };
   }
 
   const cast = (frame: number, ability: string): Action => ({
@@ -50,6 +51,14 @@ describe('Columbina', () => {
 
     // gathering starts at frame 30, 60 gravity takes 360 frames, the hit lands 43 later
     expect(interferences.map((e) => e.frame)).toEqual([433]);
+  });
+
+  it('Lunar-Bloom Interference hits land 20 frames after their hitmarks', () => {
+    const { events } = run([skill, swap, ...[30, 130, 230, 330].map((at) => react(at, 'dendro'))]);
+    const frames = events.filter((e) => e.label === 'columbina.interference').map((e) => e.frame);
+
+    // the Interference starts at 390, the hitmarks 51 to 82 land 20 frames later
+    expect(frames).toEqual([461, 466, 472, 481, 492]);
   });
 
   it('stops filling 2 s after the last Lunar reaction', () => {
@@ -111,5 +120,41 @@ describe('Columbina', () => {
     expect(plain.map((e) => e.label)).toEqual(['charged']);
     // the Dew is spent, so the second one is a plain charged attack again
     expect(labels).toEqual(['charged #1 250', 'charged #2 258', 'charged #3 280', 'charged 457']);
+  });
+
+  it('needs 89 frames for a charged attack after Moondew Cleanse spent the last Dew', () => {
+    const { warnings } = run([
+      skill,
+      swap,
+      react(30, 'dendro'),
+      { frame: 200, type: 'swap', member: 0 },
+      cast(200, 'charged'),
+      cast(280, 'charged'),
+    ]);
+
+    expect(warnings).toContain('actions[5]: charged comes 80 frames after charged, which needs 89');
+  });
+
+  it('keeps 80 frames for a charged attack while Dew is still held', () => {
+    // a second Verdant Dew lands at 336, so one is left after the Cleanse at 350
+    const { warnings } = run([
+      skill,
+      swap,
+      react(30, 'dendro'),
+      react(190, 'dendro'),
+      { frame: 350, type: 'swap', member: 0 },
+      cast(350, 'charged'),
+      cast(430, 'charged'),
+    ]);
+
+    expect(warnings.filter((w) => w.includes('charged comes'))).toEqual([]);
+  });
+
+  it('keeps the Ripples ticking through a recast instead of restarting them', () => {
+    const { events } = run([skill, cast(1020, 'skill')], 0, 2600);
+    const ticks = events.filter((e) => e.label === 'columbina.ripples').map((e) => e.frame);
+
+    // the first Ripples start at 21, the recast at 1041 extends them to 2541, ticks every 117 frames
+    expect(ticks).toEqual(Array.from({ length: 21 }, (_, i) => 138 + 117 * i));
   });
 });

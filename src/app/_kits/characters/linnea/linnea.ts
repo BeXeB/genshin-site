@@ -142,7 +142,13 @@ export const linnea: CharacterKit = (input) => {
     { id: C1_WINDOW, appliesTo: 'self', duration: 10 * 60, modifiers: [] },
     // the flat damage of Field Catalog stacks, its stacks are multiples of Linnea's DEF
     { id: 'linnea.c1.bonus', appliesTo: 'team', duration: 1, charges: 1, modifiers: [c1Bonus] },
-    { id: 'linnea.c1.reaction', appliesTo: 'team', duration: 1, modifiers: [c1Bonus] },
+    {
+      id: 'linnea.c1.reaction',
+      appliesTo: 'team',
+      duration: 1,
+      // reaction damage only, direct Lunar hits in the same frame get `linnea.c1.bonus`
+      modifiers: [{ ...c1Bonus, only: { ...c1Bonus.only, attackTypes: ['other'] } }],
+    },
     {
       // only Geo and Hydro members get it, the pilot team has no others
       id: 'linnea.c2',

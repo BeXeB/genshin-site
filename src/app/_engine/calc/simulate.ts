@@ -111,7 +111,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
           damage: [toEventDamage(member, damage)],
           activeEffects: boosting(state, [member], info),
         });
-        return damage.expected > 0 ? resolver(state)(info).stat(member, 'cr') : 0;
+        return damage.expected > 0 ? Math.min(resolver(state)(info).stat(member, 'cr'), 1) : 0;
       },
       reaction: (hit, state) => {
         const { shares, critRate } = reactionDamage(hit, levels, resolver(state), setup.enemy);

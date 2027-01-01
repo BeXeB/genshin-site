@@ -181,7 +181,7 @@ class Timeline {
   private readonly icd: Icd;
   /** The most energy each member can hold, the cost of their burst */
   private readonly maxEnergy: number[];
-  private lastCast?: { def: AbilityDef; frame: Frame };
+  private lastCast?: { def: AbilityDef; frame: Frame; member: number };
 
   constructor(
     private readonly defs: CharacterDef[],
@@ -586,15 +586,22 @@ class Timeline {
   }
 
   private checkTiming(next: string, index: number): void {
-    const frames = this.lastCast?.def.frames;
+    if (!this.lastCast) {
+      return;
+    }
+    const { def, frame, member } = this.lastCast;
+    const frames = def.frames;
     if (!frames) {
       return;
     }
-    const needed = frames[next] ?? frames.default;
-    const passed = this.state.frame - this.lastCast!.frame;
+    const without = def.framesWithout;
+    const replaced =
+      without && !this.isActive(without.effectId, member) ? without.frames[next] : undefined;
+    const needed = replaced ?? frames[next] ?? frames.default;
+    const passed = this.state.frame - frame;
     if (passed < needed) {
       this.warnings.push(
-        `actions[${index}]: ${next} comes ${passed} frames after ${this.lastCast!.def.id}, ` +
+        `actions[${index}]: ${next} comes ${passed} frames after ${def.id}, ` +
           `which needs ${needed}`
       );
     }
@@ -635,7 +642,7 @@ class Timeline {
     }
     const { frame } = this.state;
     this.checkTiming(ability, index);
-    this.lastCast = { def, frame };
+    this.lastCast = { def, frame, member };
     this.log.push({ frame, type: 'ability', member, ability });
     if (def.energyCost) {
       this.spend(member, def.energyCost, index);

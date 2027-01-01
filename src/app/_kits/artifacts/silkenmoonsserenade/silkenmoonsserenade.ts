@@ -35,5 +35,14 @@ export const silkenMoonsSerenade: SetKit = ({ pieces, party }) => ({
               }
             },
           },
+          {
+            // reaction damage such as Lunar-Charged ticks counts for the member who triggered it
+            on: 'reactionDamaged',
+            run: (event, context) => {
+              if (event.member === context.owner) {
+                context.apply('gleamingMoon.devotion');
+              }
+            },
+          },
         ],
 });

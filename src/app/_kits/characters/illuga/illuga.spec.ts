@@ -30,21 +30,44 @@ describe('Illuga', () => {
     return { events: simulate(setup, data, defs).events, log };
   }
 
-  it('boosts his own burst hit with Nightingale’s Song', () => {
+  it('starts Nightingale’s Song after the burst hit', () => {
     const { events } = run(solo(0, [cast(0, 'burst'), cast(100, 'skill')]));
 
-    expect(events.map((e) => e.activeEffects)).toEqual([['illuga.song'], ['illuga.song']]);
+    expect(events.map((e) => e.activeEffects)).toEqual([[], ['illuga.song']]);
   });
 
   it('summons Aedon every 7 stacks at C2 and ends C4 with the Song', () => {
-    // 21 stacks: the burst hit and 20 skills
-    const skills = Array.from({ length: 20 }, (_, i) => cast(100 + i * 50, 'skill'));
+    // 21 stacks: the 21 skills that use up the Song's charges
+    const skills = Array.from({ length: 21 }, (_, i) => cast(100 + i * 50, 'skill'));
     const { events, log } = run(solo(6, [cast(0, 'burst'), ...skills]));
 
     expect(events.filter((e) => e.label === 'illuga.c2 aedon').length).toBe(3);
     const ended = log.flatMap((e) => (e.type === 'effectEnd' ? [`${e.effectId} ${e.reason}`] : []));
     expect(ended).toContain('illuga.song charges');
     expect(ended).toContain('illuga.c4 removed');
+  });
+
+  it('counts the C2 stacks from the Song, not the burst hit', () => {
+    const skills = [100, 150, 200, 250, 300, 350].map((at) => cast(at, 'skill'));
+    const { events } = run(solo(2, [cast(0, 'burst'), ...skills]));
+
+    expect(events.filter((e) => e.label === 'illuga.c2 aedon').length).toBe(0);
+  });
+
+  it('restarts the C2 count when a recast starts the Song again', () => {
+    // 5 stacks, the second burst's hit adds one while the old Song is still up, then the new Song resets the count
+    const skills = [100, 150, 200, 250, 300].map((at) => cast(at, 'skill'));
+    const { events } = run(
+      solo(2, [
+        cast(0, 'burst'),
+        ...skills,
+        cast(340, 'burst'),
+        cast(420, 'skill'),
+        cast(470, 'skill'),
+      ])
+    );
+
+    expect(events.filter((e) => e.label === 'illuga.c2 aedon').length).toBe(0);
   });
 
   it('gives the Oath to the other members only', () => {

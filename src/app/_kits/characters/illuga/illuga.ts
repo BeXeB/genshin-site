@@ -28,6 +28,8 @@ import {
 const SONG = 'illuga.song';
 /** C2 summons Aedon for every 7 stacks used */
 const C2_STACKS = 7;
+/** the Song starts after the burst hit (frame 48): 0.84 of the 64 frame animation */
+const SONG_START = 54;
 
 export const illuga: CharacterKit = (input) => {
   const { constellation, ascension, party } = input;
@@ -170,9 +172,8 @@ export const illuga: CharacterKit = (input) => {
       ],
       effects: [
         oath(0),
-        // the Song is already up for the burst's own hit, C4 only after it
-        { offset: 48, effectId: SONG },
-        ...(constellation >= 4 ? [{ offset: 49, effectId: 'illuga.c4' }] : []),
+        { offset: SONG_START, effectId: SONG },
+        ...(constellation >= 4 ? [{ offset: SONG_START, effectId: 'illuga.c4' }] : []),
       ],
       frames: { default: 65, swap: 62 },
     },
@@ -207,14 +208,16 @@ export const illuga: CharacterKit = (input) => {
         run: (event, context) => {
           if (event.effectId === SONG && event.source === context.owner) {
             context.remove('illuga.c4');
+            context.resetCount('c2');
           }
         },
       },
       {
+        // a recast removes the old Song when the new one starts, which resets the count
         on: 'ability',
         run: (event, context) => {
           if (event.member === context.owner && event.ability === 'burst') {
-            context.resetCount('c2');
+            context.later(SONG_START, (later) => later.resetCount('c2'));
           }
         },
       },

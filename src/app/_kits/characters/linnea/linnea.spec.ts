@@ -66,8 +66,31 @@ describe('Linnea', () => {
 
     expect(million(0).activeEffects).not.toContain('linnea.c1.bonus');
     expect(million(6).activeEffects).toContain('linnea.c1.bonus');
-    expect(run(linneaSetup(2), actions, geo).events.map((e) => e.label)).toContain(
-      'lunar-crystallize'
+    const harmony = run(linneaSetup(2), actions, geo).events.find(
+      (e) => e.label === 'lunar-crystallize'
+    )!;
+
+    expect(harmony.activeEffects).toContain('linnea.c1.reaction');
+  });
+
+  it('keeps the reaction Field Catalog bonus off direct Lunar hits', () => {
+    const setup: Setup = {
+      team: [linneaSetup(0)],
+      enemy: { level: 100, resistance: {} },
+      duration: 300,
+      actions: [cast(0, 'skill.ultimate')],
+    };
+    const { defs } = buildDefs(setup, data, KITS);
+    const million = () =>
+      simulate(setup, data, defs).events.find((e) => e.label === 'skill.ultimate')!.damage[0]
+        .nonCrit;
+    const without = million();
+    // as if a Harmony hit had put it up in the same frame, without its duration of 1 frame
+    defs[0].effects = defs[0].effects.map((e) =>
+      e.id === 'linnea.c1.reaction' ? { ...e, duration: undefined } : e
     );
+    defs[0].permanent = [...(defs[0].permanent ?? []), 'linnea.c1.reaction'];
+
+    expect(million()).toBeCloseTo(without, 6);
   });
 });

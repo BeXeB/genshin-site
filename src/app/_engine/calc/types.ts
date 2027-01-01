@@ -357,6 +357,8 @@ export type AbilityDef = {
    * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
    */
   frames?: { default: Frame; [next: string]: Frame };
+  /** Replaces some of `frames` while `effectId` is not active on the caster when the follow-up comes */
+  framesWithout?: { effectId: string; frames: { [next: string]: Frame } };
   /** Energy the ability uses, the highest cost is also the most a member can hold */
   energyCost?: number;
 };
