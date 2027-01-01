@@ -1,6 +1,6 @@
-import { ArtifactType, StatType } from '../../_models/enum';
+import { ArtifactType, StatType } from '../../../_models/enum';
 import { buildMember, exactSubstat, statSheet } from './build-stats';
-import { FAVONIUS_WARBOW, LINNEA, illugaSetup, testData } from './test-data';
+import { FAVONIUS_WARBOW, LINNEA, illugaSetup, testData } from '../test-data';
 
 describe('buildMember', () => {
   const data = testData();

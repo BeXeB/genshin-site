@@ -17,7 +17,7 @@ import {
   Reaction,
   ReactionDamageOptions,
   ReactionHit,
-} from './types';
+} from '../types';
 
 /** Frames of the three hits of a Moondrift Harmony after it triggers */
 const HARMONY_HITS = [23, 35, 47];
@@ -101,7 +101,7 @@ export class Reactions {
   private readonly cooldowns = new Map<string, Frame>();
   private sources = 0;
   private electroCharged?: { source: number; member: number };
-  private cloud = { source: 0, until: 0, ready: 0 };
+  private cloud = { source: 0, until: 0, ready: 0, owner: 0 };
   private burning?: { source: number; member: number };
   /** `count` is the Lunar-Crystallizes banked for the next Harmonies, not the number of Moondrifts */
   private readonly moondrifts = { until: 0, count: 0, ready: 0, contributors: new Set<number>() };
@@ -162,11 +162,11 @@ export class Reactions {
     return outcome;
   }
 
-  /** A Moondrift Harmony, its three hits use these contributors */
-  harmony(contributors: number[]): void {
+  /** A Moondrift Harmony, its three hits use these contributors and count as the owner's */
+  harmony(contributors: number[], owner: number): void {
     this.host.harmony(contributors);
     for (const delay of HARMONY_HITS) {
-      this.host.damage({ reaction: 'lunar-crystallize', contributors }, delay);
+      this.host.damage({ reaction: 'lunar-crystallize', contributors, owner }, delay);
     }
   }
 
@@ -306,7 +306,7 @@ export class Reactions {
     a.reacted = true;
     if (this.enables.has('lunar-charged')) {
       this.host.trigger('lunar-charged', [a.member], a.element);
-      this.startCloud();
+      this.startCloud(a.member);
       return;
     }
     this.host.trigger('electro-charged', [a.member], a.element);
@@ -355,8 +355,10 @@ export class Reactions {
     }
   }
 
-  private startCloud(): void {
+  /** The strikes count as the hits of the last member who triggered Lunar-Charged */
+  private startCloud(member: number): void {
     const { frame } = this.host;
+    this.cloud.owner = member;
     if (frame >= this.cloud.until) {
       const source = ++this.sources;
       this.cloud.source = source;
@@ -375,7 +377,8 @@ export class Reactions {
       const contributors = [
         ...new Set([...this.aura.sources('hydro'), ...this.aura.sources('electro')]),
       ];
-      this.host.damage({ reaction: 'lunar-charged', contributors }, 0, {
+      const { owner } = this.cloud;
+      this.host.damage({ reaction: 'lunar-charged', contributors, owner }, 0, {
         onLand: () => {
           this.aura.reduceKey('electro', 10);
           this.aura.reduceKey('hydro', 10);
@@ -589,7 +592,7 @@ export class Reactions {
       drifts.count -= 3;
       drifts.ready = frame + 37;
       drifts.until = frame + MOONDRIFT_DURATION;
-      this.harmony([...drifts.contributors]);
+      this.harmony([...drifts.contributors], a.member);
       drifts.contributors.clear();
     }
     this.consume(a, this.aura.reduce('hydro', a.dur, 0.5));

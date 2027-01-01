@@ -5,7 +5,7 @@
  * Adapted from gcsim (https://github.com/genshinsim/gcsim), pkg/target/icd.go at commit f9fe5f2d.
  * Copyright (c) 2021 The gcsim contributors, AGPL-3.0-or-later, see THIRD_PARTY_NOTICES.md.
  */
-import { Frame, IcdGroup } from './types';
+import { Frame, IcdGroup } from '../types';
 
 export class Icd {
   private readonly timers = new Map<string, { start: Frame; hits: number }>();

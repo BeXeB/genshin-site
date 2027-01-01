@@ -5,7 +5,7 @@
 import { ArtifactProgressEntry } from '../../_models/calculator';
 import { Character } from '../../_models/character';
 import { Weapon } from '../../_models/weapons';
-import type { Aura } from './aura';
+import type { Aura } from './combat/aura';
 
 export type Frame = number;
 export const FRAMES_PER_SECOND = 60;
@@ -193,6 +193,8 @@ export type ReactionHit = {
   reaction: StandaloneReaction;
   /** Lunar and Stellar reactions rank several members, the others have one */
   contributors: number[];
+  /** The member whose hit it counts as, the first contributor without it */
+  owner?: number;
   /** The element a swirl spreads */
   element?: Element;
   /** Stellar Swirl only */
@@ -258,8 +260,11 @@ export type WeaponKit = (input: KitInput & { data: Weapon; refinement: number })
 export type SetKit = (input: KitInput & { pieces: number }) => PassiveDef;
 
 export type KitRegistry = {
-  /** By character id */
-  characters: Record<number, { kit: CharacterKit; moonsign?: boolean; hexerei?: boolean }>;
+  /** By character id. `constellations` is the highest one the kit models, 6 by default */
+  characters: Record<
+    number,
+    { kit: CharacterKit; moonsign?: boolean; hexerei?: boolean; constellations?: number }
+  >;
   /** By weapon id */
   weapons: Record<number, WeaponKit>;
   /** By artifact set id */
@@ -271,14 +276,19 @@ export type KitRegistry = {
 export type GameEvent =
   /** Before the damage is calculated, so effects applied now count for this hit */
   | { type: 'hit'; member: number; hit: HitDef; reaction?: HitReaction }
-  /** After the damage is calculated, so effects applied now miss this hit */
-  | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction }
+  /**
+   * After the damage is calculated, so effects applied now miss this hit. `critRate` is the
+   * chance the hit was a CRIT, 0 when it dealt no damage
+   */
+  | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction; critRate: number }
   | { type: 'reaction'; reaction: Reaction; contributors: number[]; element?: Element }
   /** Three Lunar-Crystallize hits are on their way */
   | { type: 'harmony'; contributors: number[] }
   /** Before reaction damage is calculated */
   | { type: 'reactionDamage'; reaction: StandaloneReaction; contributors: number[] }
-  | { type: 'ability'; member: number; ability: string }
+  /** After reaction damage is calculated. It is one hit of its owner, `member` */
+  | { type: 'reactionDamaged'; member: number; reaction: StandaloneReaction; critRate: number }
+  | { type: 'ability'; member: number; ability: string; kind?: AbilityKind }
   | { type: 'swap'; from: number; to: number }
   /** A hit of `member` used a charge of an effect that `source` provides */
   | { type: 'chargeUsed'; effectId: string; source: number; member: number }
@@ -304,8 +314,8 @@ export type ListenerContext = {
   harmony(contributors: number[]): void;
   /** Particles that reach the team after `delay` frames (100 by default) */
   particles(count: number, element: ParticleElement, delay?: Frame): void;
-  /** Flat energy for the owner, which Energy Recharge does not change */
-  energy(amount: number): void;
+  /** Flat energy for the owner or `member`, which Energy Recharge does not change */
+  energy(amount: number, member?: number): void;
   /** Runs `run` after `delay` frames */
   later(delay: Frame, run: (context: ListenerContext) => void): void;
   /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */
@@ -313,12 +323,17 @@ export type ListenerContext = {
   resetCount(key: string): void;
   /** True when the cooldown of the owner is ready, which also starts it */
   offCooldown(key: string, duration: Frame): boolean;
+  /**
+   * A cooldown that only starts when a `chance` of it succeeds. Returns the probability that it
+   * triggers now, so multiply what it grants by that
+   */
+  chanceCooldown(key: string, duration: Frame, chance: number): number;
   warn(message: string): void;
 };
 
 /**
  * Code that runs when something happens. Nothing is random: chance and crit conditions count as
- * met whenever the cooldown is ready.
+ * met whenever the cooldown is ready, unless the listener weighs them with `chanceCooldown`.
  */
 export type Listener = {
   [Type in GameEvent['type']]: {
@@ -327,8 +342,13 @@ export type Listener = {
   };
 }[GameEvent['type']];
 
+/** What an ability is in the game, whatever its id is */
+export type AbilityKind = 'skill' | 'burst';
+
 export type AbilityDef = {
   id: string;
+  /** Set on the skill and burst, so listeners need not match ids */
+  kind?: AbilityKind;
   /** Effect that must be active on the caster. An ability id can have a version with and without */
   requires?: string;
   hits: HitDef[];
@@ -337,6 +357,8 @@ export type AbilityDef = {
    * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
    */
   frames?: { default: Frame; [next: string]: Frame };
+  /** Replaces some of `frames` while `effectId` is not active on the caster when the follow-up comes */
+  framesWithout?: { effectId: string; frames: { [next: string]: Frame } };
   /** Energy the ability uses, the highest cost is also the most a member can hold */
   energyCost?: number;
 };
@@ -413,6 +435,8 @@ export type MemberState = {
   counters: Record<string, number>;
   /** Frame each cooldown is ready again */
   cooldowns: Record<string, Frame>;
+  /** By key, the probability of each started cooldown still running */
+  chanceCooldowns: Record<string, { until: Frame; mass: number }[]>;
   energy: number;
   /** All energy received, including what did not fit */
   received: number;

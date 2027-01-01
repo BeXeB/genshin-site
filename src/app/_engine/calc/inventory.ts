@@ -1,6 +1,6 @@
 /** A team setup from the calculator inventory, so imported characters can be simulated */
 import { CalculatorInventory, CharacterEntryKey, isSameEntry } from '../../_models/calculator';
-import { ELEMENT_TYPES } from './build-stats';
+import { ELEMENT_TYPES } from './stats/build-stats';
 import { Element, MemberSetup } from './types';
 
 export type OwnedGear = Pick<CalculatorInventory, 'characters' | 'weapons' | 'artifacts'>;

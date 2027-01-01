@@ -1,9 +1,9 @@
 /** The part of a member that is always on: character, weapon and artifact stats */
-import { getAscensionFromLevel } from '../../_models/calculator';
-import { Character } from '../../_models/character';
-import { ElementType, StatType } from '../../_models/enum';
-import { GameData, MAX_ARTIFACT_LEVEL } from './setup';
-import { ArtifactSetup, Element, MemberSetup, Modifier, Stat, TalentLevels } from './types';
+import { getAscensionFromLevel } from '../../../_models/calculator';
+import { Character } from '../../../_models/character';
+import { ElementType, StatType } from '../../../_models/enum';
+import { GameData, MAX_ARTIFACT_LEVEL } from '../setup';
+import { ArtifactSetup, Element, MemberSetup, Modifier, Stat, TalentLevels } from '../types';
 
 const BASE_CRIT_RATE = 0.05;
 const BASE_CRIT_DAMAGE = 0.5;

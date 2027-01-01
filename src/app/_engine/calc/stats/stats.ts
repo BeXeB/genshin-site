@@ -1,6 +1,6 @@
 /** Resolves a member's or the enemy's stats from the builds and the active effects */
-import { appliesTo, HitInfo, matchesHit } from './timeline';
-import { ActiveEffect, CharacterDef, EffectTarget, Modifier, Stat } from './types';
+import { appliesTo, HitInfo, matchesHit } from '../combat/timeline';
+import { ActiveEffect, CharacterDef, EffectTarget, Modifier, Stat } from '../types';
 
 /** Modifiers that are on, with the member they come from */
 export type StatSource = {

@@ -1,4 +1,4 @@
-import { testData } from './test-data';
+import { testData } from '../test-data';
 import { runTimeline } from './timeline';
 import {
   Action,
@@ -9,7 +9,7 @@ import {
   ReactionHit,
   Setup,
   StellarReaction,
-} from './types';
+} from '../types';
 
 const ELEMENTS: Element[] = ['pyro', 'hydro', 'electro', 'cryo', 'geo', 'anemo', 'dendro'];
 

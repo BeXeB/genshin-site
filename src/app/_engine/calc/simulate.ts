@@ -1,10 +1,10 @@
 /** Puts it together: validate, build the members, run the timeline and calculate its damage */
-import { buildMember } from './build-stats';
+import { buildMember } from './stats/build-stats';
 import { INDIRECT_REACTION, STELLAR_SWIRL_STAGE, TRANSFORMATIVE } from './constants';
-import { Damage, hitDamage, reactionDamage, Resolve } from './damage';
+import { Damage, hitDamage, reactionDamage, Resolve } from './stats/damage';
 import { GameData, validateSetup } from './setup';
-import { StatResolver, statSources } from './stats';
-import { effectsOnHit, HitInfo, runTimeline, withReactionEffects } from './timeline';
+import { StatResolver, statSources } from './stats/stats';
+import { effectsOnHit, HitInfo, runTimeline, withReactionEffects } from './combat/timeline';
 import {
   CharacterDef,
   DamageEvent,
@@ -111,9 +111,10 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
           damage: [toEventDamage(member, damage)],
           activeEffects: boosting(state, [member], info),
         });
+        return damage.expected > 0 ? Math.min(resolver(state)(info).stat(member, 'cr'), 1) : 0;
       },
       reaction: (hit, state) => {
-        const shares = reactionDamage(hit, levels, resolver(state), setup.enemy);
+        const { shares, critRate } = reactionDamage(hit, levels, resolver(state), setup.enemy);
         const info: HitInfo = {
           element: reactionElement(hit),
           attackType: 'other',
@@ -126,6 +127,7 @@ export function simulate(setup: Setup, data: GameData, defs: CharacterDef[]): Si
           damage: shares.map(({ member, damage }) => toEventDamage(member, damage)),
           activeEffects: boosting(state, hit.contributors, info),
         });
+        return critRate;
       },
     },
     data.icdGroups

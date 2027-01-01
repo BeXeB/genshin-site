@@ -33,7 +33,7 @@ import {
   Reaction,
   ReactionHit,
   Setup,
-} from './types';
+} from '../types';
 
 export type EndReason = 'expired' | 'charges' | 'removed';
 
@@ -66,10 +66,16 @@ export type LogEntry = { frame: Frame } & (
 );
 
 export type TimelineHooks = {
-  /** A hit lands. `state` holds the effects active for it */
-  hit?(hit: PendingHit, reaction: HitReaction | undefined, state: Readonly<GameState>): void;
-  /** Reaction damage lands */
-  reaction?(hit: ReactionHit, state: Readonly<GameState>): void;
+  /**
+   * A hit lands. `state` holds the effects active for it. Returns its CRIT chance, 1 without it
+   */
+  hit?(
+    hit: PendingHit,
+    reaction: HitReaction | undefined,
+    state: Readonly<GameState>
+  ): number | void;
+  /** Reaction damage lands. Returns its CRIT chance, 0 without it */
+  reaction?(hit: ReactionHit, state: Readonly<GameState>): number | void;
   /** An effect is applied, returns the values of its snapshot modifiers */
   snapshot?(
     effect: EffectDef,
@@ -78,6 +84,8 @@ export type TimelineHooks = {
   ): (number | undefined)[] | undefined;
   /** The member's Energy Recharge, 1 is 100% */
   recharge?(member: number, state: Readonly<GameState>): number;
+  /** A frame has passed, before anything happens on the new one */
+  frame?(state: Readonly<GameState>): void;
 };
 
 /** Frames until particles reach the team, as gcsim has it */
@@ -173,7 +181,7 @@ class Timeline {
   private readonly icd: Icd;
   /** The most energy each member can hold, the cost of their burst */
   private readonly maxEnergy: number[];
-  private lastCast?: { def: AbilityDef; frame: Frame };
+  private lastCast?: { def: AbilityDef; frame: Frame; member: number };
 
   constructor(
     private readonly defs: CharacterDef[],
@@ -191,7 +199,13 @@ class Timeline {
       activeMember: 0,
       effects: [],
       pending: [],
-      members: defs.map(() => ({ counters: {}, cooldowns: {}, energy: 0, received: 0 })),
+      members: defs.map(() => ({
+        counters: {},
+        cooldowns: {},
+        chanceCooldowns: {},
+        energy: 0,
+        received: 0,
+      })),
       aura: this.reactions.aura,
     };
   }
@@ -249,6 +263,7 @@ class Timeline {
     while (this.state.frame < until) {
       this.state.frame += 1;
       this.reactions.tick();
+      this.hooks.frame?.(this.state);
     }
   }
 
@@ -309,11 +324,11 @@ class Timeline {
       aura: '',
     };
     this.log.push(entry);
-    this.hooks.hit?.(event, reaction, this.state);
+    const critRate = this.hooks.hit?.(event, reaction, this.state) ?? 1;
     this.useCharges(affecting, member);
     outcome.attach?.();
     entry.aura = this.reactions.aura.describe();
-    this.emit({ type: 'damage', member, hit, reaction });
+    this.emit({ type: 'damage', member, hit, reaction, critRate });
   }
 
   private reactionDamage({ reaction: hit, options }: PendingReaction): void {
@@ -331,7 +346,14 @@ class Timeline {
       : {};
     if (!wiped) {
       this.emit({ type: 'reactionDamage', reaction: hit.reaction, contributors: hit.contributors });
-      this.hooks.reaction?.({ ...hit, chain: outcome.amplify ?? outcome.catalyze }, this.state);
+      const chain = outcome.amplify ?? outcome.catalyze;
+      const critRate = this.hooks.reaction?.({ ...hit, chain }, this.state) ?? 0;
+      this.emit({
+        type: 'reactionDamaged',
+        member: hit.owner ?? member,
+        reaction: hit.reaction,
+        critRate,
+      });
       onLand?.();
     }
     outcome.attach?.();
@@ -486,14 +508,14 @@ class Timeline {
       isActive: (effectId) => !!own(effectId),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
-      harmony: (contributors) => this.reactions.harmony(contributors),
+      harmony: (contributors) => this.reactions.harmony(contributors, owner),
       particles: (count, element, delay = PARTICLE_DELAY) =>
         this.queue({
           frame: this.state.frame + delay,
           member: owner,
           run: () => this.collect(count, element),
         }),
-      energy: (amount) => this.gain(owner, amount),
+      energy: (amount, member = owner) => this.gain(member, amount),
       // at least a frame later, so a repeating task cannot loop forever
       later: (delay, run) =>
         this.queue({ frame: this.state.frame + Math.max(delay, 1), member: owner, run }),
@@ -505,6 +527,19 @@ class Timeline {
         }
         memory.cooldowns[key] = this.state.frame + duration;
         return true;
+      },
+      chanceCooldown: (key, duration, chance) => {
+        const { frame } = this.state;
+        const running = (memory.chanceCooldowns[key] ?? []).filter((c) => c.until > frame);
+        const ready = 1 - running.reduce((sum, c) => sum + c.mass, 0);
+        let proc = Math.max(ready, 0) * Math.min(Math.max(chance, 0), 1);
+        // float leftovers of a certain trigger
+        proc = proc < 1e-9 ? 0 : proc;
+        if (proc) {
+          running.push({ until: frame + duration, mass: proc });
+        }
+        memory.chanceCooldowns[key] = running;
+        return proc;
       },
       warn: (message) => this.warnings.push(`frame ${this.state.frame}: ${message}`),
     };
@@ -551,15 +586,22 @@ class Timeline {
   }
 
   private checkTiming(next: string, index: number): void {
-    const frames = this.lastCast?.def.frames;
+    if (!this.lastCast) {
+      return;
+    }
+    const { def, frame, member } = this.lastCast;
+    const frames = def.frames;
     if (!frames) {
       return;
     }
-    const needed = frames[next] ?? frames.default;
-    const passed = this.state.frame - this.lastCast!.frame;
+    const without = def.framesWithout;
+    const replaced =
+      without && !this.isActive(without.effectId, member) ? without.frames[next] : undefined;
+    const needed = replaced ?? frames[next] ?? frames.default;
+    const passed = this.state.frame - frame;
     if (passed < needed) {
       this.warnings.push(
-        `actions[${index}]: ${next} comes ${passed} frames after ${this.lastCast!.def.id}, ` +
+        `actions[${index}]: ${next} comes ${passed} frames after ${def.id}, ` +
           `which needs ${needed}`
       );
     }
@@ -600,7 +642,7 @@ class Timeline {
     }
     const { frame } = this.state;
     this.checkTiming(ability, index);
-    this.lastCast = { def, frame };
+    this.lastCast = { def, frame, member };
     this.log.push({ frame, type: 'ability', member, ability });
     if (def.energyCost) {
       this.spend(member, def.energyCost, index);
@@ -617,7 +659,7 @@ class Timeline {
         label: hitLabel(ability, i, def.hits),
       })
     );
-    this.emit({ type: 'ability', member, ability });
+    this.emit({ type: 'ability', member, ability, kind: def.kind });
   }
 
   private spend(member: number, cost: number, index: number): void {

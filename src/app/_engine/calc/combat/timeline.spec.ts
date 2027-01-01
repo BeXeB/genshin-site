@@ -1,5 +1,5 @@
 import { combineDefs, runTimeline, LogEntry } from './timeline';
-import { Action, CharacterDef, EffectDef, Frame, HitDef, PassiveDef, Setup } from './types';
+import { Action, CharacterDef, EffectDef, Frame, HitDef, PassiveDef, Setup } from '../types';
 
 const hit = (offset: Frame, extra: Partial<HitDef> = {}): HitDef => ({
   offset,

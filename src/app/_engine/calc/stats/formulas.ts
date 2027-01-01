@@ -1,4 +1,4 @@
-import { REACTION_LEVEL_BASE } from './constants';
+import { REACTION_LEVEL_BASE } from '../constants';
 
 /** Reaction base damage for a character level (1-100) */
 export function reactionLevelBase(level: number): number {

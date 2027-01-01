@@ -1,6 +1,6 @@
 import { simulate } from './simulate';
 import { teamSetup, testData } from './test-data';
-import { runTimeline } from './timeline';
+import { runTimeline } from './combat/timeline';
 import { Action, CharacterDef, EffectDef, HitDef, Setup } from './types';
 
 const hit = (extra: Partial<HitDef> = {}): HitDef => ({
@@ -45,6 +45,46 @@ describe('kit support in the engine', () => {
     const [first, second] = simulate(setup([cast(0, 'skill')]), data, [def, none]).events;
 
     expect(second.damage[0].nonCrit).toBeCloseTo(first.damage[0].nonCrit * 2, 6);
+  });
+
+  it('tells listeners a CRIT chance of at most 100%', () => {
+    const chances: number[] = [];
+    const def: CharacterDef = {
+      abilities: [{ id: 'skill', hits: [hit()], effects: [] }],
+      effects: [effect('sure', { modifiers: [{ stat: 'cr', value: 2 }] })],
+      permanent: ['sure'],
+      listeners: [{ on: 'damage', run: (event) => chances.push(event.critRate) }],
+    };
+    simulate(setup([cast(0, 'skill')]), data, [def, none]);
+
+    expect(chances).toEqual([1]);
+  });
+
+  it('reads the kind of an ability, not its id', () => {
+    const def: CharacterDef = {
+      abilities: [
+        { id: 'strike', kind: 'skill', hits: [hit()], effects: [] },
+        { id: 'skillful', hits: [hit()], effects: [] },
+        { id: 'nova', kind: 'burst', hits: [hit()], effects: [] },
+      ],
+      effects: [effect('mark', { duration: 600 })],
+      listeners: [
+        {
+          on: 'ability',
+          run: (event, context) => {
+            if (event.member === context.owner && event.kind === 'skill') {
+              context.apply('mark');
+            }
+          },
+        },
+      ],
+    };
+    const markedBy = (ability: string) =>
+      simulate(setup([cast(0, ability)]), data, [def, none]).events[0].activeEffects;
+
+    expect(markedBy('strike')).toContain('mark');
+    expect(markedBy('skillful')).not.toContain('mark');
+    expect(markedBy('nova')).not.toContain('mark');
   });
 
   it('counts an off-field effect only while the member is off the field', () => {
