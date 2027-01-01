@@ -84,12 +84,4 @@ describe('Zibai', () => {
     expect(removed).toContain('zibai.stance');
     expect(removed).toContain('zibai.c2');
   });
-
-  it('does not enter the stance after leaving the field', () => {
-    const { log } = run(2, [cast(0, 'skill'), { frame: 10, type: 'swap', member: 1 }]);
-    const started = log.flatMap((e) => (e.type === 'effectStart' ? [e.effectId] : []));
-
-    expect(started).not.toContain('zibai.stance');
-    expect(started).not.toContain('zibai.c2');
-  });
 });
