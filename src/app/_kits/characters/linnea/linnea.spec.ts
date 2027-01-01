@@ -73,8 +73,9 @@ describe('Linnea', () => {
     const actions = [swap(2), cast('skill', 2), swap(0), cast('skill.ultimate'), cast('skill')];
     const { events } = run(linneaSetup(0), actions, [illugaSetup(), columbinaSetup()]);
 
+    // the ultimate at 26 puts the shared skill cooldown on, so the last skill waits until 1106
     // with Moondrifts the first attack is the heavy, then two pounds, then the heavy again
-    expect(superFrames(events).slice(0, 7)).toEqual([426, 488, 509, 610, 631, 700, 762]);
+    expect(superFrames(events).slice(0, 5)).toEqual([1290, 1352, 1373, 1474, 1495]);
   });
 
   it('keeps the Standard Power Form when the burst follows Million Ton Crush', () => {

@@ -207,6 +207,8 @@ class Timeline {
   private readonly icd: Icd;
   /** The most energy each member can hold, the cost of their burst */
   private readonly maxEnergy: number[];
+  /** The last frame that counts. Events after it stay pending, so they are reported as late */
+  private horizon: Frame = Infinity;
   /** `delay` is the hitlag since the cast, which holds back its cancel frames */
   private lastCast?: {
     frames: AbilityDef['frames'];
@@ -247,6 +249,7 @@ class Timeline {
   }
 
   run(setup: Setup): TimelineResult {
+    this.horizon = setup.duration - 1;
     this.state.members.forEach((memory, member) => {
       const max = this.maxEnergy[member];
       memory.energy = Math.min(setup.team[member]?.energy ?? max, max);
@@ -300,7 +303,8 @@ class Timeline {
       const expiry = expiring?.end ?? Infinity;
       const next = this.state.pending[0]?.frame ?? Infinity;
       const frame = Math.min(expiry, next);
-      if (frame > until) {
+      // the clock still runs past the duration, but nothing there counts
+      if (frame > until || frame > this.horizon) {
         break;
       }
       this.passTime(frame);
@@ -608,13 +612,16 @@ class Timeline {
     for (const effect of copies) {
       effect.snapshot = snapshot;
     }
-    this.log.push({
-      frame,
-      type: refresh ? 'effectRefresh' : 'effectStart',
-      effectId,
-      source,
-      stacks: copies[0].stacks,
-    });
+    // a team effect with no one to hold it, such as an others effect on a single member, starts nothing
+    if (copies.length > 0) {
+      this.log.push({
+        frame,
+        type: refresh ? 'effectRefresh' : 'effectStart',
+        effectId,
+        source,
+        stacks: copies[0].stacks,
+      });
+    }
     def.hits?.forEach((hit, index) =>
       this.queue({
         frame: frame + hit.offset,
@@ -833,6 +840,10 @@ class Timeline {
     let gate: { from: Frame; need: string } | undefined;
     // the stance can end while waiting, which changes the version, so it is picked again each time
     for (;;) {
+      if (this.state.frame > this.horizon) {
+        this.warnings.push(`actions[${index}]: ${ability} starts after the duration, not counted`);
+        return;
+      }
       const memory = this.state.members[member];
       const { needs } = def;
       const ready = def.cooldown !== undefined ? (memory.cooldowns[cooldownKey(def)] ?? 0) : 0;
@@ -918,7 +929,10 @@ class Timeline {
     if (locked > 0) {
       this.warnings.push(`actions[${index}]: dash is locked out, so it waits ${locked} frames`);
     }
-
+    if (this.state.frame > this.horizon) {
+      this.warnings.push(`actions[${index}]: dash starts after the duration, not counted`);
+      return;
+    }
     const { frame } = this.state;
     dash.lockout = dash.left > 0;
     dash.left = dash.lockout ? DASH_LOCKOUT_COOLDOWN : DASH_COOLDOWN;

@@ -22,14 +22,16 @@ describe('elemental resonances', () => {
   });
 
   it('gives Soothing Water to the first Hydro member of the pair', () => {
-    const [first, second] = buildDefs(team(columbinaSetup(), columbinaSetup()), data, KITS).defs;
+    const party = team(columbinaSetup(), columbinaSetup(), illugaSetup(), illugaSetup());
+    const [first, second] = buildDefs(party, data, KITS).defs;
 
     expect(effectIds(first)).toContain('elementResonance.hydro.hp');
     expect(effectIds(second)).not.toContain('elementResonance.hydro.hp');
   });
 
   it('gives the Geo buff to the whole team while a shield or Moondrifts is up', () => {
-    const [first, second] = buildDefs(team(illugaSetup(), illugaSetup()), data, KITS).defs;
+    const party = team(illugaSetup(), illugaSetup(), columbinaSetup(), columbinaSetup());
+    const [first, second] = buildDefs(party, data, KITS).defs;
 
     const buff = first.effects.find((effect) => effect.id === 'elementResonance.geo.buff');
     expect(buff?.appliesTo).toBe('team');
@@ -38,9 +40,18 @@ describe('elemental resonances', () => {
   });
 
   it('shreds Geo RES from the first Geo member', () => {
-    const [first, second] = buildDefs(team(illugaSetup(), illugaSetup()), data, KITS).defs;
+    const party = team(illugaSetup(), illugaSetup(), columbinaSetup(), columbinaSetup());
+    const [first, second] = buildDefs(party, data, KITS).defs;
 
     expect(effectIds(first)).toContain('elementResonance.geo.shred');
     expect(effectIds(second)).not.toContain('elementResonance.geo.shred');
+  });
+
+  it('needs a full party of four, so a pair on a three-member team gives nothing', () => {
+    const defs = buildDefs(team(illugaSetup(), illugaSetup(), columbinaSetup()), data, KITS).defs;
+
+    for (const def of defs) {
+      expect(effectIds(def).filter((id) => id.startsWith('elementResonance.'))).toEqual([]);
+    }
   });
 });

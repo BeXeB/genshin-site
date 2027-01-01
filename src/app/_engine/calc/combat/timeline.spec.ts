@@ -300,6 +300,33 @@ describe('runTimeline', () => {
     expect(() => run([def], [cast('n1')])).toThrowError(/cannot use 'n1'/);
   });
 
+  it('does not count a hit that lands after the duration during a wait', () => {
+    const def = member({
+      abilities: [{ id: 'attack', frames: { default: 0 }, hits: [hit(120)], effects: [] }],
+    });
+    const { log, warnings } = run([def], [cast('attack'), wait(200)], 100);
+
+    expect(hits(log)).toEqual([]);
+    expect(warnings).toEqual(['Hits after the duration, not counted: 1']);
+  });
+
+  it('starts nothing for a hitlag others effect with no other member to hold it', () => {
+    const def = member({
+      abilities: [
+        {
+          id: 'buff',
+          frames: { default: 0 },
+          hits: [],
+          effects: [{ offset: 0, effectId: 'up' }],
+        },
+      ],
+      effects: [buff('up', { appliesTo: 'others', hitlag: true })],
+    });
+    const { log } = run([def], [cast('buff')]);
+
+    expect(entries(log, 'effectStart')).toEqual([]);
+  });
+
   it('waits for the cooldown of a skill before casting it again', () => {
     const def = member({
       abilities: [

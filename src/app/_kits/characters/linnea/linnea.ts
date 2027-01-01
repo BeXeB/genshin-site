@@ -369,6 +369,8 @@ export const linnea: CharacterKit = (input) => {
       kind: 'skill',
       hits: [million],
       effects: lumi(ULTIMATE_SUMMON, LUMI_STANDARD, STANDARD_FORM),
+      // shares the skill's cooldown, so either version puts the other on cooldown
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: ULTIMATE_SUMMON + 124 },
     },
     {

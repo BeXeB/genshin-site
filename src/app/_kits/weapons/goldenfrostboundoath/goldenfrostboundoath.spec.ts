@@ -50,6 +50,21 @@ function buffs(actions: Action[]) {
 const harmony = (member: number): Action => ({ type: 'ability', member, ability: 'harmony' });
 const moondrifts: Action = { type: 'ability', member: 0, ability: 'moondrifts' };
 
+/** Every frame the others' share is put on or refreshed, in a timeline of `duration` frames */
+function othersFrames(actions: Action[], duration: number) {
+  const setup: Setup = {
+    team: [],
+    enemy: { level: 100, resistance: {} },
+    duration,
+    actions,
+  };
+  return runTimeline(setup, [wearer, harmonist]).log.flatMap((e) =>
+    (e.type === 'effectStart' || e.type === 'effectRefresh') && e.effectId === 'oath.others'
+      ? [e.frame]
+      : []
+  );
+}
+
 describe('goldenFrostboundOath', () => {
   it('buffs the wearer on a Harmony, and the others only while Moondrifts are on the field', () => {
     expect(buffs([moondrifts, harmony(0)])).toEqual([
@@ -61,5 +76,9 @@ describe('goldenFrostboundOath', () => {
 
   it('triggers from a Harmony of the wearer only', () => {
     expect(buffs([moondrifts, harmony(1)])).toEqual([]);
+  });
+
+  it('rechecks for Moondrifts every second while Favor lasts', () => {
+    expect(othersFrames([moondrifts, harmony(0)], 600)).toEqual([23, 83, 143, 203, 263, 323, 383]);
   });
 });

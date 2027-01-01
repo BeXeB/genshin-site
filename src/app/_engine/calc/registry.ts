@@ -47,6 +47,9 @@ function shatteringIce(): PassiveDef {
         run: (_event, context) => {
           if (context.state.aura.has('cryo', 'frozen')) {
             context.apply('elementResonance.cryo.cr');
+          } else {
+            // a hit that misses the check must not inherit the bonus of an earlier one
+            context.remove('elementResonance.cryo.cr');
           }
         },
       },
@@ -81,6 +84,7 @@ function sprawlingGreenery(): PassiveDef {
     id,
     appliesTo: 'team' as const,
     duration: 6 * SECOND,
+    hitlag: true,
     modifiers: [{ stat: 'em' as const, value }],
   });
   return {
@@ -167,6 +171,10 @@ function geoShred(): PassiveDef {
  */
 function resonancePassives(elements: Element[]): PassiveDef[][] {
   const passives: PassiveDef[][] = elements.map(() => []);
+  // resonances need a full party of four, as in gcsim
+  if (elements.length < 4) {
+    return passives;
+  }
   const count = (element: Element) => elements.filter((e) => e === element).length;
   const host = (element: Element) => elements.indexOf(element);
   const add = (element: Element, def: PassiveDef) => passives[host(element)].push(def);
