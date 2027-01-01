@@ -5,6 +5,7 @@
 import { ArtifactProgressEntry } from '../../_models/calculator';
 import { Character } from '../../_models/character';
 import { Weapon } from '../../_models/weapons';
+import type { Aura } from './aura';
 
 export type Frame = number;
 export const FRAMES_PER_SECOND = 60;
@@ -91,6 +92,39 @@ export type HitStat =
 
 export type Stat = MemberStat | HitStat;
 
+// Game data, as the extractor exports it
+
+/** One entry of `assets/json/attacks/<character>.json`: how an attack applies its element */
+export type AttackData = {
+  element: Element;
+  /** Elemental gauge units, 0 applies nothing */
+  gauge: number;
+  /** Empty when the attack has no internal cooldown */
+  icdTag: string;
+  icdGroup: string;
+  /** Blunt hits shatter frozen enemies */
+  blunt: boolean;
+};
+
+export type ParticleElement = Exclude<Element, 'physical'> | 'neutral';
+
+export type CharacterAttackData = {
+  /** By the animation event, modifier or ability name in the game files */
+  attacks: Record<string, AttackData>;
+  /** How many particles the game can drop, chances and cooldowns are in the kits */
+  particles: { key: string; element: ParticleElement; count: number }[];
+};
+
+/** One entry of `assets/json/icd-groups.json` */
+export type IcdGroup = {
+  /** Seconds until the hit count starts over */
+  reset: number;
+  /** Share of the gauge the n-th hit applies, the last entry counts for the rest */
+  element: number[];
+  /** Same, for the damage of reactions */
+  damage: number[];
+};
+
 // Setup
 
 export type Setup = {
@@ -125,6 +159,8 @@ export type MemberSetup = {
   artifacts: ArtifactSetup[];
   /** Answers to conditions the calculator cannot work out, by the ids the kits read */
   toggles?: Record<string, boolean>;
+  /** Energy at the start of the rotation, a full burst without it */
+  energy?: number;
 };
 
 /**
@@ -145,26 +181,33 @@ export type AbilityAction = {
   type: 'ability';
   member: number;
   ability: string;
-  /** One per hit, in hit order */
-  reactions?: (HitReaction | null)[];
 };
 
-export type ReactionAction = {
-  frame: Frame;
-  type: 'reaction';
-  /** A `lunar-crystallize` action is one Moondrift Harmony, which hits three times */
-  reaction: StandaloneReaction | NonDamagingReaction;
+/** Reactions come from the auras, so they are not listed */
+export type Action = SwapAction | AbilityAction;
+
+// Reaction damage
+
+/** One instance of damage that a reaction deals on its own */
+export type ReactionHit = {
+  reaction: StandaloneReaction;
   /** Lunar and Stellar reactions rank several members, the others have one */
   contributors: number[];
-  /** The element a swirl spreads or a crystallize absorbs */
+  /** The element a swirl spreads */
   element?: Element;
   /** Stellar Swirl only */
   stage?: SwirlStage;
-  /** Swirl and burning can chain into these, Stellar Swirl into melt */
+  /** Burning can trigger these with its own Pyro, Stellar Swirl melt with its Cryo */
   chain?: HitReaction;
 };
 
-export type Action = SwapAction | AbilityAction | ReactionAction;
+/** How reaction damage hits: its ICD and the element it applies itself */
+export type ReactionDamageOptions = {
+  icd?: { tag: string; group: string };
+  apply?: { element: Element; gauge: number };
+  /** Runs when the damage lands and is not wiped out by the ICD */
+  onLand?: () => void;
+};
 
 // Definitions
 
@@ -176,7 +219,13 @@ export type PassiveDef = {
   listeners?: Listener[];
 };
 
-export type CharacterDef = PassiveDef & { abilities: AbilityDef[] };
+export type CharacterDef = PassiveDef & {
+  abilities: AbilityDef[];
+  /** Lunar and Stellar reactions this character turns the normal ones into */
+  enables?: (LunarReaction | StellarReaction)[];
+  /** For the energy from particles, another element without it */
+  element?: Element;
+};
 
 // Kits: the hand-written code that turns a build into definitions
 
@@ -196,6 +245,7 @@ export type KitInput = {
 
 export type CharacterKitInput = KitInput & {
   data: Character;
+  attacks: CharacterAttackData;
   element: Element;
   /** With the bonuses from constellations */
   talents: TalentLevels;
@@ -224,6 +274,10 @@ export type GameEvent =
   /** After the damage is calculated, so effects applied now miss this hit */
   | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction }
   | { type: 'reaction'; reaction: Reaction; contributors: number[]; element?: Element }
+  /** Three Lunar-Crystallize hits are on their way */
+  | { type: 'harmony'; contributors: number[] }
+  /** Before reaction damage is calculated */
+  | { type: 'reactionDamage'; reaction: StandaloneReaction; contributors: number[] }
   | { type: 'ability'; member: number; ability: string }
   | { type: 'swap'; from: number; to: number }
   /** A hit of `member` used a charge of an effect that `source` provides */
@@ -246,8 +300,12 @@ export type ListenerContext = {
   extend(effectId: string, duration: Frame): void;
   isActive(effectId: string): boolean;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
-  /** A reaction the kit causes by itself, as if it was listed as an action */
-  queueReaction(reaction: ReactionAction['reaction'], contributors: number[], delay: Frame): void;
+  /** A Moondrift Harmony the kit causes by itself */
+  harmony(contributors: number[]): void;
+  /** Particles that reach the team after `delay` frames (100 by default) */
+  particles(count: number, element: ParticleElement, delay?: Frame): void;
+  /** Flat energy for the owner, which Energy Recharge does not change */
+  energy(amount: number): void;
   /** Runs `run` after `delay` frames */
   later(delay: Frame, run: (context: ListenerContext) => void): void;
   /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */
@@ -279,6 +337,8 @@ export type AbilityDef = {
    * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
    */
   frames?: { default: Frame; [next: string]: Frame };
+  /** Energy the ability uses, the highest cost is also the most a member can hold */
+  energyCost?: number;
 };
 
 export type HitDef = {
@@ -293,10 +353,10 @@ export type HitDef = {
   onFieldOnly?: boolean;
   /** Names a particular hit, so modifiers and listeners can pick it out */
   tag?: string;
-  /** Elemental gauge units, for the aura layer */
+  /** Elemental gauge units, none applies nothing */
   gauge?: number;
-  /** For the aura layer */
   icd?: { tag: string; group: string };
+  blunt?: boolean;
 };
 
 export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
@@ -344,6 +404,8 @@ export type GameState = {
   pending: PendingEvent[];
   /** By member */
   members: MemberState[];
+  /** The elements on the enemy */
+  aura: Aura;
 };
 
 /** What the listeners of a member remember, by a key they choose */
@@ -351,6 +413,9 @@ export type MemberState = {
   counters: Record<string, number>;
   /** Frame each cooldown is ready again */
   cooldowns: Record<string, Frame>;
+  energy: number;
+  /** All energy received, including what did not fit */
+  received: number;
 };
 
 export type ActiveEffect = {
@@ -371,15 +436,17 @@ export type PendingHit = {
   member: number;
   hit: HitDef;
   label: string;
-  reaction?: HitReaction;
   /** Set for the hits of an effect */
   effectId?: string;
 };
 
 export type PendingEffect = { frame: Frame; member: number; effectId: string };
 
-/** A reaction caused by a kit */
-export type PendingReaction = { frame: Frame; reaction: ReactionAction };
+export type PendingReaction = {
+  frame: Frame;
+  reaction: ReactionHit;
+  options: ReactionDamageOptions;
+};
 
 export type PendingCallback = {
   frame: Frame;
@@ -394,6 +461,8 @@ export type PendingEvent = PendingHit | PendingEffect | PendingReaction | Pendin
 export type DamageEvent = {
   frame: Frame;
   label: string;
+  /** The amplifying or catalyze reaction of the hit */
+  reaction?: HitReaction;
   /**
    * Several members share some reactions. `nonCrit` and `crit` are the two numbers the game can
    * show, `expected` averages them by CRIT Rate
@@ -407,6 +476,13 @@ export type SimulationResult = {
   events: DamageEvent[];
   totalDamage: number;
   dps: number;
-  perMember: { characterId: number; damage: number; dps: number; share: number }[];
+  perMember: {
+    characterId: number;
+    damage: number;
+    dps: number;
+    share: number;
+    /** `received` includes what did not fit, so compare it with the bursts used */
+    energy: { start: number; received: number; end: number };
+  }[];
   warnings: string[];
 };

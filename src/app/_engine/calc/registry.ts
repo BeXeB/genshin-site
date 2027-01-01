@@ -1,4 +1,5 @@
 /** Turns a setup into definitions through the kits, and runs it */
+import { WeaponType } from '../../_models/enum';
 import { buildMember } from './build-stats';
 import { GameData, validateSetup } from './setup';
 import { simulate } from './simulate';
@@ -38,6 +39,47 @@ function geoResonance(): PassiveDef {
   };
 }
 
+/**
+ * The chance of 1 flat energy from a normal or charged attack hit: the base chance and how much a
+ * miss adds (https://genshin-impact.fandom.com/wiki/Energy)
+ */
+const NORMAL_ENERGY: Record<WeaponType, [base: number, step: number]> = {
+  [WeaponType.SWORD_ONE_HAND]: [0.1, 0.05],
+  [WeaponType.CLAYMORE]: [0, 0.1],
+  [WeaponType.POLE]: [0, 0.04],
+  [WeaponType.BOW]: [0, 0.05],
+  [WeaponType.CATALYST]: [0, 0.1],
+};
+
+/** Energy per hit on average: one over the expected number of hits until the chance succeeds */
+function energyPerHit([base, step]: [number, number]): number {
+  let hits = 0;
+  for (let miss = 1, chance = base; miss > 1e-9; chance = Math.min(chance + step, 1)) {
+    hits += miss;
+    miss *= 1 - chance;
+  }
+  return 1 / hits;
+}
+
+function normalAttackEnergy(weaponType: WeaponType): PassiveDef {
+  const amount = energyPerHit(NORMAL_ENERGY[weaponType]);
+  return {
+    effects: [],
+    listeners: [
+      {
+        on: 'damage',
+        run: (event, context) => {
+          const { attackType } = event.hit;
+          const normal = attackType === 'normal' || attackType === 'charged';
+          if (event.member === context.owner && normal && !event.hit.direct) {
+            context.energy(amount);
+          }
+        },
+      },
+    ],
+  };
+}
+
 export type BuiltDefs = { defs: CharacterDef[]; warnings: string[] };
 
 /** One definition per member. Expects a setup that passed `validateSetup` */
@@ -62,7 +104,7 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
     }
     const input = { party, toggles: member.toggles ?? {} };
 
-    const passives: PassiveDef[] = [];
+    const passives: PassiveDef[] = [normalAttackEnergy(character.profile.weaponType)];
     const weaponKit = registry.weapons[weapon.id];
     if (weaponKit) {
       passives.push(weaponKit({ ...input, data: weapon, refinement: member.weapon.refinement }));
@@ -81,17 +123,21 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
       passives.push(geoResonance());
     }
 
-    const def = combineDefs(
-      entry.kit({
-        ...input,
-        data: character,
-        element,
-        talents,
-        constellation: member.constellation,
-        ascension: member.ascension,
-      }),
-      ...passives
-    );
+    const def: CharacterDef = {
+      ...combineDefs(
+        entry.kit({
+          ...input,
+          data: character,
+          attacks: data.attacks[character.profile.id] ?? { attacks: {}, particles: [] },
+          element,
+          talents,
+          constellation: member.constellation,
+          ascension: member.ascension,
+        }),
+        ...passives
+      ),
+      element,
+    };
     const ids = def.effects.map((effect) => effect.id);
     const repeated = ids.find((id, i) => ids.indexOf(id) !== i);
     if (repeated) {
