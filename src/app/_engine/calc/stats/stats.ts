@@ -1,5 +1,5 @@
 /** Resolves a member's or the enemy's stats from the builds and the active effects */
-import { appliesTo, HitInfo, matchesHit } from '../combat/timeline';
+import { appliesTo, conditionHolds, HitInfo, matchesHit } from '../combat/timeline';
 import { ActiveEffect, CharacterDef, EffectTarget, Modifier, Stat } from '../types';
 
 /** Modifiers that are on, with the member they come from */
@@ -9,6 +9,8 @@ export type StatSource = {
   modifiers: Modifier[];
   stacks: number;
   snapshot?: (number | undefined)[];
+  /** Set for a per-holder copy, which only counts for that member */
+  holder?: number;
 };
 
 /** `builds` are the always-on stats of each member, `effects` the active ones */
@@ -24,15 +26,20 @@ export function statSources(
       modifiers,
       stacks: 1,
     })),
-    ...effects.map((effect): StatSource => {
+    ...effects.flatMap((effect): StatSource[] => {
       const def = defs[effect.source].effects.find((e) => e.id === effect.effectId)!;
-      return {
-        owner: effect.source,
-        target: def.appliesTo,
-        modifiers: def.modifiers,
-        stacks: effect.stacks,
-        snapshot: effect.snapshot,
-      };
+      return conditionHolds(def, effects)
+        ? [
+            {
+              owner: effect.source,
+              target: def.appliesTo,
+              modifiers: def.modifiers,
+              stacks: effect.stacks,
+              snapshot: effect.snapshot,
+              holder: effect.holder,
+            },
+          ]
+        : [];
     }),
   ];
 }
@@ -98,6 +105,7 @@ export class StatResolver {
         owner === 'enemy'
           ? source.target === 'enemy'
           : source.target !== 'enemy' &&
+            (source.holder === undefined || source.holder === owner) &&
             appliesTo(source.target, source.owner, owner, this.activeMember);
       if (!counts) {
         continue;

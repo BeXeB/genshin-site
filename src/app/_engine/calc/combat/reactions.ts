@@ -19,9 +19,16 @@ import {
   ReactionHit,
 } from '../types';
 
+/** Moondrifts from Lunar-Crystallize, on the field for 9s */
+export const MOONDRIFTS = 'reaction.moondrifts';
 /** Frames of the three hits of a Moondrift Harmony after it triggers */
 const HARMONY_HITS = [23, 35, 47];
 const MOONDRIFT_DURATION = 9 * 60;
+/** The shield a Crystallize leaves: 15.1 s from the moment it is picked up */
+export const SHIELD = 'reaction.shield';
+const SHIELD_DURATION = 906;
+/** The shard appears 23 frames after the reaction and can be picked up 31 frames later (gcsim) */
+const SHIELD_DELAY = 54;
 const CLOUD_DURATION = 5.5 * 60;
 const CORE_DELAY = 30;
 const CORE_DURATION = 300;
@@ -39,15 +46,29 @@ const BURNING_GROUP = 'ElementReaction_Burning_Attenuation';
 /** Debuffs and buffs that reactions themselves put up, available to every member */
 export const REACTION_EFFECTS: EffectDef[] = [
   {
+    id: MOONDRIFTS,
+    appliesTo: 'team',
+    duration: MOONDRIFT_DURATION,
+    modifiers: [],
+  },
+  {
+    id: SHIELD,
+    appliesTo: 'team',
+    duration: SHIELD_DURATION,
+    modifiers: [],
+  },
+  {
     id: 'reaction.superconduct',
     appliesTo: 'enemy',
     duration: 12 * 60,
+    hitlag: true,
     modifiers: [{ stat: 'resReduction', value: 0.4, only: { elements: ['physical'] } }],
   },
   {
     id: 'reaction.polestar.shred',
     appliesTo: 'enemy',
     duration: 4 * 60 + 1,
+    hitlag: true,
     modifiers: [{ stat: 'resReduction', value: 0.4, only: { elements: ['physical'] } }],
   },
   {
@@ -79,7 +100,7 @@ export type HitOutcome = {
 /** What the reactions need from the timeline */
 export type ReactionHost = {
   readonly frame: Frame;
-  later(delay: Frame, run: () => void): void;
+  later(delay: Frame, run: () => void, options?: { enemyClock?: boolean }): void;
   trigger(reaction: Reaction, contributors: number[], element?: Element): void;
   harmony(contributors: number[]): void;
   damage(hit: ReactionHit, delay: Frame, options?: ReactionDamageOptions): void;
@@ -555,7 +576,6 @@ export class Reactions {
       return;
     }
     const keys: AuraKey[] = element === 'pyro' ? ['pyro', 'burning'] : [element];
-    // the shard is a shield, so this only consumes the aura
     if (a.dur <= 0 || !this.aura.has(...keys) || !this.ready('crystallize', 60)) {
       return;
     }
@@ -564,6 +584,7 @@ export class Reactions {
       this.checkBurning();
     }
     this.host.trigger('crystallize', [a.member], element === 'frozen' ? 'cryo' : element);
+    this.host.later(SHIELD_DELAY, () => this.host.applyEffect(a.member, SHIELD));
   }
 
   /**
@@ -588,10 +609,12 @@ export class Reactions {
 
     if (frame >= drifts.until) {
       drifts.until = frame + MOONDRIFT_DURATION;
+      this.host.applyEffect(a.member, MOONDRIFTS);
     } else if (drifts.count >= 3 && frame >= drifts.ready) {
       drifts.count -= 3;
       drifts.ready = frame + 37;
       drifts.until = frame + MOONDRIFT_DURATION;
+      this.host.applyEffect(a.member, MOONDRIFTS);
       this.harmony([...drifts.contributors], a.member);
       drifts.contributors.clear();
     }
@@ -637,7 +660,7 @@ export class Reactions {
       if (!this.burning) {
         const source = ++this.sources;
         this.burning = { source, member: a.member };
-        this.host.later(15, () => this.burningTick(source, 1));
+        this.host.later(15, () => this.burningTick(source, 1), { enemyClock: true });
       }
       this.burning.member = a.member;
       return;
@@ -661,7 +684,7 @@ export class Reactions {
         apply: { element: 'pyro', gauge: 1 },
       });
     }
-    this.host.later(15, () => this.burningTick(source, count + 1));
+    this.host.later(15, () => this.burningTick(source, count + 1), { enemyClock: true });
   }
 
   private checkBurning(): void {

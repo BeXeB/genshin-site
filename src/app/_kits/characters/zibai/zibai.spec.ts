@@ -28,12 +28,13 @@ describe('Zibai', () => {
     artifacts: [],
   });
 
-  const cast = (frame: number, ability: string): Action => ({
-    frame,
+  const cast = (ability: string): Action => ({
     type: 'ability',
     member: 0,
     ability,
   });
+
+  const wait = (frames: number): Action => ({ type: 'wait', frames });
 
   function run(constellation: number, actions: Action[]) {
     const setup: Setup = {
@@ -48,35 +49,51 @@ describe('Zibai', () => {
   }
 
   it('uses the Phase Shift attacks and Stride only inside the stance', () => {
-    const { events } = run(0, [cast(0, 'n1'), cast(40, 'skill'), cast(100, 'n4')]);
+    const { events } = run(0, [cast('n1'), wait(40), cast('skill'), wait(60), cast('n4')]);
 
     expect(events.map((e) => e.label)).toEqual(['n1', 'n4 #1', 'n4 #2']);
   });
 
-  it('leaves the stance after the last Stride and warns without Radiance', () => {
-    // C1 enters with full Radiance and has five Strides, C0 has to build 70 first
-    const strides = Array.from({ length: 5 }, (_, i) => cast(100 + i * 100, 'skill'));
-    const c1 = run(1, [cast(0, 'skill'), ...strides, cast(700, 'n1')]);
-    const n1 = c1.events.find((e) => e.label === 'n1')!;
+  it('starts a C1 Stride at once from its 100 starting Radiance', () => {
+    // C1 enters with 100 Radiance, so its first Stride does not wait for the gate
+    const { log, warnings } = run(1, [cast('skill'), wait(100), cast('skill')]);
 
-    expect(c1.events.filter((e) => e.label.startsWith('skill #2')).length).toBe(5);
-    expect(n1).toBeDefined();
-    expect(c1.log.some((e) => e.type === 'effectEnd' && e.effectId === 'zibai.stance')).toBeTrue();
-    expect(run(0, [cast(0, 'skill'), cast(100, 'skill')]).warnings[0]).toContain('needs 70');
+    expect(log.some((e) => e.type === 'hit' && e.label === 'skill #1')).toBeTrue();
+    expect(warnings.some((w) => w.includes('needs 70 radiance'))).toBeFalse();
+  });
+
+  it('ends the stance when its time runs out', () => {
+    const { log } = run(1, [cast('skill')]);
+
+    expect(log.some((e) => e.type === 'effectEnd' && e.effectId === 'zibai.stance')).toBeTrue();
+  });
+
+  it('waits for 70 Radiance before a Stride, the first one too', () => {
+    // Radiance gains 1 on entry and then 1 every 6 frames, so 70 comes at frame 18 + 69 * 6
+    const { log, warnings } = run(0, [cast('skill'), cast('skill')]);
+
+    const first = log.find((e) => e.type === 'hit' && e.label === 'skill #1');
+
+    expect(first?.frame).toBe(462);
+    expect(warnings).toEqual(['actions[1]: skill needs 70 radiance, so it waits 404 frames']);
   });
 
   it('boosts the next Lunar 4th hit after a Stride at C4', () => {
     const lunar = (constellation: number) =>
-      run(constellation, [cast(0, 'skill'), cast(100, 'skill'), cast(200, 'n4')]).events.find(
-        (e) => e.label === 'n4 #2'
-      )!;
+      run(constellation, [
+        cast('skill'),
+        wait(100),
+        cast('skill'),
+        wait(100),
+        cast('n4'),
+      ]).events.find((e) => e.label === 'n4 #2')!;
 
     expect(lunar(4).activeEffects).toContain('zibai.c4');
     expect(lunar(3).activeEffects).not.toContain('zibai.c4');
   });
 
   it('ends the stance on leaving the field', () => {
-    const { log } = run(2, [cast(0, 'skill'), { frame: 100, type: 'swap', member: 1 }]);
+    const { log } = run(2, [cast('skill'), wait(100), { type: 'swap', member: 1 }]);
     const removed = log.flatMap((e) =>
       e.type === 'effectEnd' && e.reason === 'removed' ? [e.effectId] : []
     );

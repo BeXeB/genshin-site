@@ -1,4 +1,5 @@
 import { testData } from '../test-data';
+import { SHIELD } from './reactions';
 import { runTimeline } from './timeline';
 import {
   Action,
@@ -17,6 +18,7 @@ const ELEMENTS: Element[] = ['pyro', 'hydro', 'electro', 'cryo', 'geo', 'anemo',
 function member(extra: Partial<HitDef> = {}, enables: CharacterDef['enables'] = []): CharacterDef {
   const ability = (id: string, hit: Partial<HitDef>) => ({
     id,
+    frames: { default: 0 },
     hits: [{ offset: 0, attackType: 'skill', element: 'geo', scaling: [], ...hit } as HitDef],
     effects: [],
   });
@@ -30,21 +32,26 @@ function member(extra: Partial<HitDef> = {}, enables: CharacterDef['enables'] = 
   };
 }
 
+/** Casts at their frames, with a wait for each gap. The casts are listed in frame order */
 function run(
   casts: [frame: number, ability: string][],
   def: CharacterDef = member(),
   duration = 900
 ) {
+  const actions: Action[] = [];
+  let clock = 0;
+  for (const [frame, ability] of casts) {
+    if (frame > clock) {
+      actions.push({ type: 'wait', frames: frame - clock });
+    }
+    actions.push({ type: 'ability', member: 0, ability });
+    clock = frame;
+  }
   const setup: Setup = {
     team: [],
     enemy: { level: 100, resistance: {} },
     duration,
-    actions: casts.map(([frame, ability]): Action => ({
-      frame,
-      type: 'ability',
-      member: 0,
-      ability,
-    })),
+    actions,
   };
   const damage: [number, ReactionHit][] = [];
   const { log } = runTimeline(
@@ -200,6 +207,26 @@ describe('reactions', () => {
     expect(reactions).toEqual(['burning', 'swirl', 'swirl', 'swirl']);
   });
 
+  it('puts up a shield 54 frames after a Crystallize, for 15.1 s', () => {
+    const { log, reactions } = run(
+      [
+        [0, 'hydro'],
+        [1, 'geo'],
+      ],
+      undefined,
+      1500
+    );
+
+    expect(reactions).toEqual(['crystallize']);
+    const shield = log.filter(
+      (e) => (e.type === 'effectStart' || e.type === 'effectEnd') && e.effectId === SHIELD
+    );
+    expect(shield.map((e) => [e.frame, e.type])).toEqual([
+      [55, 'effectStart'],
+      [961, 'effectEnd'],
+    ]);
+  });
+
   it('spawns a Dendro core that Electro turns into Hyperbloom', () => {
     const { damage } = run([
       [0, 'hydro'],
@@ -224,6 +251,46 @@ describe('reactions', () => {
     ]);
     expect(reactionHits.some((hit) => hit.chain === 'melt')).toBeFalse();
     expect(damage.length).toBeGreaterThan(2);
+  });
+
+  it('pushes burning ticks back by an enemy halt', () => {
+    // a geo hit at frame 20 halts the enemy for half a second, which is 30 frames
+    const base = member();
+    const halting: CharacterDef = {
+      ...base,
+      abilities: [
+        ...base.abilities,
+        {
+          id: 'halt',
+          frames: { default: 0 },
+          hits: [
+            {
+              offset: 0,
+              attackType: 'normal',
+              element: 'geo',
+              scaling: [],
+              hitlag: { time: 0.5, scale: 0.01 },
+            } as HitDef,
+          ],
+          effects: [],
+        },
+      ],
+    };
+    const { damage } = run(
+      [
+        [0, 'dendro'],
+        [1, 'pyro'],
+        [20, 'halt'],
+      ],
+      halting
+    );
+
+    // the tick due at 31 waits out the halt, the one at 16 comes before it
+    expect(damage.slice(0, 3)).toEqual([
+      [16, 'burning'],
+      [61, 'burning'],
+      [76, 'burning'],
+    ]);
   });
 
   it('lowers physical RES after Superconduct', () => {

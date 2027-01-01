@@ -5,8 +5,8 @@
  * internal/characters/zibai at commit f9fe5f2d. Copyright (c) 2021 The gcsim contributors,
  * AGPL-3.0-or-later. Rewritten in TypeScript, see THIRD_PARTY_NOTICES.md.
  *
- * `skill` enters the Lunar Phase Shift, or uses Spirit Steed's Stride inside it. A warning tells
- * when a Stride is listed without the 70 Radiance it needs.
+ * `skill` enters the Lunar Phase Shift, or uses Spirit Steed's Stride inside it. A Stride waits
+ * until she has the 70 Radiance it needs, the first one too.
  * As gcsim does, C6 elevates her Lunar hits only, not the first hit of the Stride.
  * Not modelled: charged attacks, plunges.
  */
@@ -46,8 +46,15 @@ export const zibai: CharacterKit = (input) => {
   const c6 = constellation >= 6;
   const strides = c1 ? 5 : 4;
 
-  const atk = (offset: Frame, param: string) =>
-    hit(offset, 'normal', 'physical', [['atk', talent('combat1', param)]], { onFieldOnly: true });
+  // the game's hitHaltTime, every hit slows to a hitHaltTimeScale of 0.01
+  const halt = (time: number, defenseHalt = true) => ({
+    hitlag: { time, scale: 0.01, defenseHalt },
+  });
+  const atk = (offset: Frame, param: string, hitlag: Partial<HitDef>) =>
+    hit(offset, 'normal', 'physical', [['atk', talent('combat1', param)]], {
+      onFieldOnly: true,
+      ...hitlag,
+    });
   const def = (
     offset: Frame,
     attackType: 'normal' | 'skill' | 'burst',
@@ -71,11 +78,13 @@ export const zibai: CharacterKit = (input) => {
       [['def', talent('combat2', 'param1')]],
       {
         tag: 'zibai.stride1',
+        ...halt(0.02, false),
       }
     ),
     hit(34, 'skill', 'geo', [['def', talent('combat2', 'param2')]], {
       direct: 'lunar-crystallize',
       tag: 'zibai.stride2',
+      ...halt(0.02, false),
     }),
   ];
   const burst: HitDef[] = [
@@ -93,7 +102,7 @@ export const zibai: CharacterKit = (input) => {
   const hydro = others.filter((e) => e === 'hydro').length;
 
   const effects: EffectDef[] = [
-    { id: STANCE, appliesTo: 'self', duration: STANCE_DURATION, modifiers: [] },
+    { id: STANCE, appliesTo: 'self', duration: STANCE_DURATION, hitlag: true, modifiers: [] },
     {
       // Layered Peaks Pierce the Clouds
       id: 'zibai.a4',
@@ -126,6 +135,7 @@ export const zibai: CharacterKit = (input) => {
       id: A1_EFFECT,
       appliesTo: 'self',
       duration: talent('passive1', 'param2') * 60,
+      hitlag: true,
       modifiers:
         ascension >= 1
           ? [
@@ -145,12 +155,14 @@ export const zibai: CharacterKit = (input) => {
       appliesTo: 'self',
       duration: STANCE_DURATION,
       charges: 1,
+      hitlag: true,
       modifiers: [{ stat: 'reactionBonus', value: 2.2, only: { tags: ['zibai.stride2'] } }],
     },
     {
       id: C2_EFFECT,
       appliesTo: 'team',
       duration: STANCE_DURATION,
+      hitlag: true,
       modifiers: [
         { stat: 'reactionBonus', value: 0.3, only: { reactions: ['lunar-crystallize'] } },
       ],
@@ -168,9 +180,10 @@ export const zibai: CharacterKit = (input) => {
       id: 'zibai.c6',
       appliesTo: 'self',
       duration: 3 * 60,
+      hitlag: true,
       modifiers: [{ stat: 'elevation', value: 0.016, only: { reactions: ['lunar-crystallize'] } }],
     },
-    { id: RADIANCE_ICD, appliesTo: 'self', duration: 4 * 60, modifiers: [] },
+    { id: RADIANCE_ICD, appliesTo: 'self', duration: 4 * 60, hitlag: true, modifiers: [] },
   ];
 
   const addRadiance = (context: ListenerContext, amount: number) => {
@@ -207,17 +220,12 @@ export const zibai: CharacterKit = (input) => {
       if (c2) {
         later.apply(C2_EFFECT);
       }
-      later.later(6, tick(entry));
+      tick(entry)(later);
     });
   };
 
   const useStride = (context: ListenerContext) => {
     const radiance = context.count('radiance', 0);
-    if (radiance < STRIDE_COST) {
-      context.warn(
-        `Zibai has ${Math.floor(radiance)} Radiance, Spirit Steed's Stride needs ${STRIDE_COST}`
-      );
-    }
     context.remove(RADIANCE_ICD);
     if (c6) {
       context.apply('zibai.c6', Math.max(radiance - STRIDE_COST, 0));
@@ -306,29 +314,33 @@ export const zibai: CharacterKit = (input) => {
     n3: normalFrames(27, 45, { n4: 40 }),
     n4: normalFrames(27, 67, { n1: 57 }),
   };
-  const shifted = (offset: Frame, key: string, param: string) => ({
+  const shifted = (offset: Frame, key: string, param: string, hitlag: Partial<HitDef>) => ({
     ...def(offset, 'normal', key, param),
     tag: 'zibai.normal',
+    ...hitlag,
   });
   const normals: [keyof typeof frames, HitDef[], HitDef[]][] = [
-    ['n1', [atk(11, 'param1')], [shifted(11, 'ATK01_Special', 'param6')]],
-    ['n2', [atk(12, 'param2')], [shifted(12, 'ATK02_Special', 'param7')]],
+    ['n1', [atk(11, 'param1', halt(0.01))], [shifted(11, 'ATK01_Special', 'param6', halt(0.01))]],
+    ['n2', [atk(12, 'param2', halt(0.02))], [shifted(12, 'ATK02_Special', 'param7', halt(0.02))]],
     [
       'n3',
-      [atk(17, 'param3'), atk(27, 'param4')],
-      [shifted(17, 'ATK03_1_Special', 'param8'), shifted(27, 'ATK03_2_Special', 'param9')],
+      [atk(17, 'param3', halt(0.02)), atk(27, 'param4', halt(0.01, false))],
+      [
+        shifted(17, 'ATK03_1_Special', 'param8', halt(0.02)),
+        shifted(27, 'ATK03_2_Special', 'param9', halt(0.02, false)),
+      ],
     ],
     [
       'n4',
-      [atk(27, 'param5')],
-      [shifted(27, 'ATK04_Special', 'param10'), ...(gleam ? [n4Lunar] : [])],
+      [atk(27, 'param5', halt(0.03))],
+      [shifted(27, 'ATK04_Special', 'param10', halt(0.03)), ...(gleam ? [n4Lunar] : [])],
     ],
   ];
 
   const abilities: AbilityDef[] = [
     ...normals.flatMap(([id, plain, stance]): AbilityDef[] => [
-      { id, hits: plain, effects: [], frames: frames[id] },
-      { id, requires: STANCE, hits: stance, effects: [], frames: frames[id] },
+      { id, kind: 'normal', hits: plain, effects: [], frames: frames[id] },
+      { id, kind: 'normal', requires: STANCE, hits: stance, effects: [], frames: frames[id] },
     ]),
     {
       // enters the Lunar Phase Shift
@@ -336,13 +348,15 @@ export const zibai: CharacterKit = (input) => {
       kind: 'skill',
       hits: [],
       effects: [],
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 52, n1: 28, skill: 28, burst: 29 },
     },
     {
-      // Spirit Steed's Stride
+      // Spirit Steed's Stride, the special skills have no cooldown
       id: 'skill',
       kind: 'skill',
       requires: STANCE,
+      needs: { counter: 'radiance', amount: STRIDE_COST },
       hits: stride,
       effects: [],
       frames: { default: 61, n1: 45, skill: 54, burst: 45 },
@@ -350,6 +364,7 @@ export const zibai: CharacterKit = (input) => {
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param3') * 60,
       energyCost: talent('combat3', 'param4'),
       hits: burst,
       effects: [],

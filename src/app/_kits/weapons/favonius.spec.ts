@@ -7,6 +7,7 @@ import { favonius } from './favonius';
 function member(): CharacterDef {
   const ability = (id: string, element: Element) => ({
     id,
+    frames: { default: 0 },
     hits: [{ offset: 0, attackType: 'normal', element, scaling: [], gauge: 1 } as HitDef],
     effects: [],
   });
@@ -27,14 +28,17 @@ function energy(
   hooks: TimelineHooks,
   swapTo?: number
 ): number {
-  const actions: Action[] = casts.map(([frame, m, ability]) => ({
-    frame,
-    type: 'ability',
-    member: m,
-    ability,
-  }));
+  const actions: Action[] = [];
   if (swapTo !== undefined) {
-    actions.unshift({ frame: 0, type: 'swap', member: swapTo });
+    actions.push({ type: 'swap', member: swapTo });
+  }
+  let clock = 0;
+  for (const [frame, m, ability] of casts) {
+    if (frame > clock) {
+      actions.push({ type: 'wait', frames: frame - clock });
+    }
+    actions.push({ type: 'ability', member: m, ability });
+    clock = frame;
   }
   const setup: Setup = {
     team: [],

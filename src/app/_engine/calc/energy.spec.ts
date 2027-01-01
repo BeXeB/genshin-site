@@ -11,8 +11,8 @@ function member(element: Element & 'hydro'): CharacterDef {
   return {
     element,
     abilities: [
-      { id: 'skill', hits: [], effects: [] },
-      { id: 'burst', hits: [], effects: [], energyCost: 60 },
+      { id: 'skill', frames: { default: 0 }, hits: [], effects: [] },
+      { id: 'burst', frames: { default: 0 }, hits: [], effects: [], energyCost: 60 },
     ],
     effects: [],
     listeners: [
@@ -30,7 +30,7 @@ function member(element: Element & 'hydro'): CharacterDef {
 
 const bystander: CharacterDef = {
   element: 'geo',
-  abilities: [{ id: 'burst', hits: [], effects: [], energyCost: 60 }],
+  abilities: [{ id: 'burst', frames: { default: 0 }, hits: [], effects: [], energyCost: 60 }],
   effects: [],
 };
 
@@ -41,12 +41,12 @@ const setup = (team: MemberSetup[], actions: Action[]): Setup => ({
   actions,
 });
 
-const cast = (frame: number, ability: string): Action => ({
-  frame,
+const cast = (ability: string): Action => ({
   type: 'ability',
   member: 0,
   ability,
 });
+const wait = (frames: number): Action => ({ type: 'wait', frames });
 
 describe('energy', () => {
   it('gives the active member 3 per particle of its element, 80% of 1 to the other off field', () => {
@@ -54,7 +54,7 @@ describe('energy', () => {
       { ...columbinaSetup(), energy: 0 },
       { ...illugaSetup(), energy: 0 },
     ];
-    const { perMember } = simulate(setup(team, [cast(0, 'skill')]), data, [
+    const { perMember } = simulate(setup(team, [cast('skill')]), data, [
       member('hydro'),
       bystander,
     ]);
@@ -66,7 +66,7 @@ describe('energy', () => {
 
   it('warns about a burst without enough energy, and empties the bar', () => {
     const team = [{ ...columbinaSetup(), energy: 40 }];
-    const result = simulate(setup(team, [cast(0, 'burst'), cast(10, 'skill')]), data, [
+    const result = simulate(setup(team, [cast('burst'), wait(10), cast('skill')]), data, [
       member('hydro'),
     ]);
 
@@ -82,7 +82,7 @@ describe('energy', () => {
       weapon: { weaponId: FAVONIUS_WARBOW, level: 90, ascension: 6, refinement: 1 },
     };
     const run = (team: MemberSetup[]) => {
-      const rotation = setup(team, [cast(0, 'n1')]);
+      const rotation = setup(team, [cast('n1')]);
       return simulate(rotation, data, buildDefs(rotation, data, KITS).defs).perMember[0].energy;
     };
     const empty = run([{ ...linnea, energy: 0 }]);

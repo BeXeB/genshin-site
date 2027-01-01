@@ -20,6 +20,7 @@ describe('Silken Moon’s Serenade', () => {
 
   const hit = (id: string, element: Element, gauge = 1): AbilityDef => ({
     id,
+    frames: { default: 0 },
     hits: [{ offset: 0, attackType: 'skill', element, gauge, scaling: [] }],
     effects: [],
   });
@@ -67,6 +68,8 @@ describe('Silken Moon’s Serenade', () => {
     ],
   };
 
+  const wait = (frames: number): Action => ({ type: 'wait', frames });
+
   // the partner starts on the field, the wearer is in slot 1
   function run(actions: Action[]) {
     const setup: Setup = {
@@ -84,11 +87,15 @@ describe('Silken Moon’s Serenade', () => {
   it('keeps Devotion past the wearer hit, from the Lunar-Charged ticks she triggered', () => {
     // her hit at 50 gives Devotion until 530, the ticks at 59, 179 and 299 extend it to 779
     const { events } = run([
-      { frame: 0, type: 'ability', member: 0, ability: 'hydro' },
-      { frame: 20, type: 'swap', member: 1 },
-      { frame: 50, type: 'ability', member: 1, ability: 'electro' },
-      { frame: 550, type: 'swap', member: 0 },
-      { frame: 600, type: 'ability', member: 0, ability: 'hydro' },
+      { type: 'ability', member: 0, ability: 'hydro' },
+      wait(20),
+      { type: 'swap', member: 1 },
+      wait(30),
+      { type: 'ability', member: 1, ability: 'electro' },
+      wait(500),
+      { type: 'swap', member: 0 },
+      wait(50),
+      { type: 'ability', member: 0, ability: 'hydro' },
     ]);
     const probe = events.find((e) => e.label === 'hydro' && e.frame === 600);
 
@@ -97,8 +104,9 @@ describe('Silken Moon’s Serenade', () => {
 
   it('does not give Devotion for Lunar-Charged ticks a partner triggered', () => {
     const { events } = run([
-      { frame: 0, type: 'ability', member: 0, ability: 'hydro' },
-      { frame: 50, type: 'ability', member: 0, ability: 'electro' },
+      { type: 'ability', member: 0, ability: 'hydro' },
+      wait(50),
+      { type: 'ability', member: 0, ability: 'electro' },
     ]);
     const ticks = events.filter((e) => e.label === 'lunar-charged');
 

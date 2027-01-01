@@ -18,6 +18,7 @@ export const lightbearingMoonshard: WeaponKit = ({ refinement }) => ({
       id: 'moonshard.lunar',
       appliesTo: 'self',
       duration: 5 * 60,
+      hitlag: true,
       modifiers: [
         {
           stat: 'reactionBonus',

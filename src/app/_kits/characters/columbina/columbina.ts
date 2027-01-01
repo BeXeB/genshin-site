@@ -11,7 +11,8 @@
  * Interference of the Lunar reaction type with the most Gravity. A charged attack is Moondew
  * Cleanse while there is Verdant or Moonridge Dew. Only she uses Dew so far, so it lives here.
  * Unlike gcsim, C4 boosts every Lunar-Bloom hit of an Interference, not only the first.
- * Not modelled: plunges, the windup of charged attacks, the C1 shield.
+ * Not modelled: plunges, the windup of charged attacks. The C1 shield is simulated as a shield
+ * that lasts 8 s, without its HP.
  */
 import {
   AbilityDef,
@@ -258,6 +259,9 @@ export const columbina: CharacterKit = (input) => {
     if (constellation >= 1 && ascendantGleam && reaction === 'lunar-charged') {
       context.energy(6, context.state.activeMember);
     }
+    if (constellation >= 1 && ascendantGleam && reaction === 'lunar-crystallize') {
+      context.shield(8 * 60);
+    }
     if (constellation >= 2) {
       context.apply('columbina.c2');
       if (ascendantGleam) {
@@ -460,18 +464,21 @@ export const columbina: CharacterKit = (input) => {
   const abilities: AbilityDef[] = [
     {
       id: 'n1',
+      kind: 'normal',
       hits: [normal(23, 'Avatar_Columbina_Attack01_Trigger', 'param1')],
       effects: [],
       frames: normalFrames(23, 36, { n2: 24, charged: 24 }),
     },
     {
       id: 'n2',
+      kind: 'normal',
       hits: [normal(20, 'Avatar_Columbina_Attack02_Trigger', 'param2')],
       effects: [],
       frames: normalFrames(20, 37, { n3: 20, charged: 33 }),
     },
     {
       id: 'n3',
+      kind: 'normal',
       hits: [normal(41, 'Avatar_Columbina_Attack03_Trigger', 'param3')],
       effects: [],
       frames: normalFrames(41, 76, { n1: 74, charged: 71 }),
@@ -506,11 +513,13 @@ export const columbina: CharacterKit = (input) => {
         },
       ],
       effects: [{ offset: 21, effectId: RIPPLES }],
+      cooldown: talent('combat2', 'param10') * 60,
       frames: { default: 41, charged: 40, skill: 28, burst: 28, swap: 26 },
     },
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param4') * 60,
       energyCost: talent('combat3', 'param5'),
       hits: [hydro(110, 'burst', 'Avatar_Columbina_ElementalBurst_Trigger', 'param1', 'combat3')],
       effects: [{ offset: 86, effectId: DOMAIN }],

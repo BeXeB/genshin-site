@@ -10,6 +10,7 @@ describe('Columbina', () => {
   // a second member whose Geo hits cause Lunar-Crystallize and Dendro hits Lunar-Bloom
   const hit = (id: string, element: Element): AbilityDef => ({
     id,
+    frames: { default: 0 },
     hits: [{ offset: 0, attackType: 'skill', element, gauge: 1, scaling: [] }],
     effects: [],
   });
@@ -17,8 +18,7 @@ describe('Columbina', () => {
     abilities: [hit('geo', 'geo'), hit('dendro', 'dendro')],
     effects: [],
   };
-  const react = (frame: number, ability = 'geo'): Action => ({
-    frame,
+  const react = (ability = 'geo'): Action => ({
     type: 'ability',
     member: 1,
     ability,
@@ -36,17 +36,29 @@ describe('Columbina', () => {
     return { ...result, warnings: [...warnings, ...result.warnings] };
   }
 
-  const cast = (frame: number, ability: string): Action => ({
-    frame,
+  const cast = (ability: string): Action => ({
     type: 'ability',
     member: 0,
     ability,
   });
-  const skill = cast(0, 'skill');
-  const swap: Action = { frame: 25, type: 'swap', member: 1 };
+  const wait = (frames: number): Action => ({ type: 'wait', frames });
+  const swapTo = (member: number): Action => ({ type: 'swap', member });
+  const skill = cast('skill');
 
   it('fills gravity into Gravity Interference while Lunar reactions keep coming', () => {
-    const { events } = run([skill, swap, ...[30, 130, 230, 330].map((at) => react(at))]);
+    const { events } = run([
+      skill,
+      wait(26),
+      swapTo(1),
+      wait(4),
+      react(),
+      wait(100),
+      react(),
+      wait(100),
+      react(),
+      wait(100),
+      react(),
+    ]);
     const interferences = events.filter((e) => e.label === 'columbina.interference');
 
     // gathering starts at frame 30, 60 gravity takes 360 frames, the hit lands 43 later
@@ -54,7 +66,19 @@ describe('Columbina', () => {
   });
 
   it('Lunar-Bloom Interference hits land 20 frames after their hitmarks', () => {
-    const { events } = run([skill, swap, ...[30, 130, 230, 330].map((at) => react(at, 'dendro'))]);
+    const { events } = run([
+      skill,
+      wait(26),
+      swapTo(1),
+      wait(4),
+      react('dendro'),
+      wait(100),
+      react('dendro'),
+      wait(100),
+      react('dendro'),
+      wait(100),
+      react('dendro'),
+    ]);
     const frames = events.filter((e) => e.label === 'columbina.interference').map((e) => e.frame);
 
     // the Interference starts at 390, the hitmarks 51 to 82 land 20 frames later
@@ -62,7 +86,7 @@ describe('Columbina', () => {
   });
 
   it('stops filling 2 s after the last Lunar reaction', () => {
-    const { events } = run([skill, swap, react(30)]);
+    const { events } = run([skill, wait(26), swapTo(1), wait(4), react()]);
 
     expect(events.some((e) => e.label === 'columbina.interference')).toBeFalse();
   });
@@ -86,7 +110,7 @@ describe('Columbina', () => {
   });
 
   it('C2 shares her HP with the active member after an Interference', () => {
-    const { events } = run([skill, swap, react(100)], 2);
+    const { events } = run([skill, wait(26), swapTo(1), wait(74), react()], 2);
     const hit = events.find((e) => e.frame === 100)!;
 
     // no Gravity yet, so the team's Geo makes it a Lunar-Crystallize one
@@ -94,7 +118,11 @@ describe('Columbina', () => {
   });
 
   it('C6 raises CRIT DMG of the reaction elements in the Lunar Domain', () => {
-    const { events } = run([cast(0, 'burst'), swap, react(150), react(160)], 6);
+    const { events } = run(
+      // the burst's swap cancel is 122 frames
+      [cast('burst'), wait(122), swapTo(1), wait(28), react(), wait(10), react()],
+      6
+    );
     const hit = events.find((e) => e.frame === 160)!;
 
     expect(hit.activeEffects).toContain('columbina.c6.geo');
@@ -102,15 +130,19 @@ describe('Columbina', () => {
   });
 
   it('turns a charged attack into Moondew Cleanse while she holds Dew', () => {
-    const plain = run([cast(0, 'charged')]).events;
+    const plain = run([cast('charged')]).events;
     // one Lunar-Bloom builds a Verdant Dew within 149 frames
     const { events } = run([
       skill,
-      swap,
-      react(30, 'dendro'),
-      { frame: 200, type: 'swap', member: 0 },
-      cast(200, 'charged'),
-      cast(400, 'charged'),
+      wait(26),
+      swapTo(1),
+      wait(4),
+      react('dendro'),
+      wait(170),
+      swapTo(0),
+      cast('charged'),
+      wait(200),
+      cast('charged'),
     ]);
 
     const labels = events
@@ -123,35 +155,57 @@ describe('Columbina', () => {
   });
 
   it('needs 89 frames for a charged attack after Moondew Cleanse spent the last Dew', () => {
-    const { warnings } = run([
+    const { events } = run([
       skill,
-      swap,
-      react(30, 'dendro'),
-      { frame: 200, type: 'swap', member: 0 },
-      cast(200, 'charged'),
-      cast(280, 'charged'),
+      wait(26),
+      swapTo(1),
+      wait(4),
+      react('dendro'),
+      wait(170),
+      swapTo(0),
+      cast('charged'),
+      cast('charged'),
     ]);
+    const labels = events
+      .filter((e) => e.label.startsWith('charged'))
+      .map((e) => `${e.label} ${e.frame}`);
 
-    expect(warnings).toContain('actions[5]: charged comes 80 frames after charged, which needs 89');
+    // the second charged attack starts at 289, so its plain hit lands at 346
+    expect(labels).toEqual(['charged #1 250', 'charged #2 258', 'charged #3 280', 'charged 346']);
   });
 
   it('keeps 80 frames for a charged attack while Dew is still held', () => {
     // a second Verdant Dew lands at 336, so one is left after the Cleanse at 350
-    const { warnings } = run([
+    const { events } = run([
       skill,
-      swap,
-      react(30, 'dendro'),
-      react(190, 'dendro'),
-      { frame: 350, type: 'swap', member: 0 },
-      cast(350, 'charged'),
-      cast(430, 'charged'),
+      wait(26),
+      swapTo(1),
+      wait(4),
+      react('dendro'),
+      wait(160),
+      react('dendro'),
+      wait(160),
+      swapTo(0),
+      cast('charged'),
+      cast('charged'),
     ]);
+    const labels = events
+      .filter((e) => e.label.startsWith('charged'))
+      .map((e) => `${e.label} ${e.frame}`);
 
-    expect(warnings.filter((w) => w.includes('charged comes'))).toEqual([]);
+    // the second Cleanse starts 80 frames after the first, while a Dew is still held
+    expect(labels).toEqual([
+      'charged #1 400',
+      'charged #2 408',
+      'charged #3 430',
+      'charged #1 480',
+      'charged #2 488',
+      'charged #3 510',
+    ]);
   });
 
   it('keeps the Ripples ticking through a recast instead of restarting them', () => {
-    const { events } = run([skill, cast(1020, 'skill')], 0, 2600);
+    const { events } = run([skill, wait(1020), cast('skill')], 0, 2600);
     const ticks = events.filter((e) => e.label === 'columbina.ripples').map((e) => e.frame);
 
     // the first Ripples start at 21, the recast at 1041 extends them to 2541, ticks every 117 frames

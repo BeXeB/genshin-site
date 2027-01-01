@@ -7,7 +7,7 @@
  */
 import { ListenerContext, WeaponKit } from '../../../_engine/calc/types';
 
-export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
+export const goldenFrostboundOath: WeaponKit = ({ refinement }) => {
   const geo = (value: number) => [
     { stat: 'dmgBonus' as const, value, only: { elements: ['geo' as const] } },
     {
@@ -16,12 +16,23 @@ export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
       only: { reactions: ['lunar-crystallize' as const] },
     },
   ];
-  // the others get their share while there are Moondrifts around
-  const moondrifts = toggles['moondrifts'] !== false;
+  // checks for Moondrifts every second while Favor is up, each check refreshes the others' share
+  const RECHECK = 60;
+  const moondriftCheck = (context: ListenerContext) => {
+    if (!context.isActive('oath.self')) {
+      context.resetCount('checking');
+      return;
+    }
+    if (context.moondrifts()) {
+      context.apply('oath.others');
+    }
+    context.later(RECHECK, moondriftCheck);
+  };
   const favor = (context: ListenerContext) => {
     context.apply('oath.self');
-    if (moondrifts) {
-      context.apply('oath.others');
+    if (!context.count('checking', 0)) {
+      context.count('checking');
+      moondriftCheck(context);
     }
   };
   return {
@@ -35,12 +46,15 @@ export const goldenFrostboundOath: WeaponKit = ({ refinement, toggles }) => {
         id: 'oath.self',
         appliesTo: 'self',
         duration: 6 * 60,
+        hitlag: true,
         modifiers: geo(0.3 + 0.1 * refinement),
       },
       {
         id: 'oath.others',
         appliesTo: 'others',
-        duration: 6 * 60,
+        // refreshed by each check, so it outlasts the last one by 1 s
+        duration: 2 * 60,
+        hitlag: true,
         modifiers: geo(0.15 + 0.05 * refinement),
       },
     ],

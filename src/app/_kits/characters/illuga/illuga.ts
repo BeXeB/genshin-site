@@ -56,8 +56,12 @@ export const illuga: CharacterKit = (input) => {
       ['em', em],
       ['def', def],
     ]);
-  const physical = (offset: number, param: string) =>
-    hit(offset, 'normal', 'physical', [['atk', talent('combat1', param)]], { onFieldOnly: true });
+  // `time` and `scale` are the game's hitHaltTime and hitHaltTimeScale
+  const physical = (offset: number, param: string, time: number, defenseHalt = true) =>
+    hit(offset, 'normal', 'physical', [['atk', talent('combat1', param)]], {
+      onFieldOnly: true,
+      hitlag: { time, scale: 0.01, defenseHalt },
+    });
 
   const oath = (offset: number) => ({ offset, effectId: 'illuga.oath' });
   const oathModifiers: Modifier[] = [
@@ -89,6 +93,7 @@ export const illuga: CharacterKit = (input) => {
       appliesTo: 'onField',
       duration: talent('combat3', 'param7') * 60,
       charges: talent('combat3', 'param5'),
+      hitlag: true,
       modifiers: [
         {
           stat: 'flatDmg',
@@ -107,6 +112,7 @@ export const illuga: CharacterKit = (input) => {
       id: 'illuga.c4',
       appliesTo: 'onField',
       duration: talent('combat3', 'param7') * 60,
+      hitlag: true,
       modifiers: [{ stat: 'defFlat', value: 200 }],
     },
   ];
@@ -121,25 +127,29 @@ export const illuga: CharacterKit = (input) => {
   const abilities: AbilityDef[] = [
     {
       id: 'n1',
-      hits: [physical(13, 'param1')],
+      kind: 'normal',
+      hits: [physical(13, 'param1', 0.03)],
       effects: [],
       frames: normalFrames(13, 30, { n2: 14 }),
     },
     {
       id: 'n2',
-      hits: [physical(16, 'param2')],
+      kind: 'normal',
+      hits: [physical(16, 'param2', 0.03)],
       effects: [],
       frames: normalFrames(16, 33, { n3: 21 }),
     },
     {
       id: 'n3',
-      hits: [physical(20, 'param3'), physical(32, 'param4')],
+      kind: 'normal',
+      hits: [physical(20, 'param3', 0.06), physical(32, 'param4', 0, false)],
       effects: [],
       frames: normalFrames(32, 57, { n4: 45 }),
     },
     {
       id: 'n4',
-      hits: [physical(43, 'param5')],
+      kind: 'normal',
+      hits: [physical(43, 'param5', 0.09)],
       effects: [],
       frames: normalFrames(43, 80, { n1: 66 }),
     },
@@ -148,6 +158,7 @@ export const illuga: CharacterKit = (input) => {
       kind: 'skill',
       hits: [skillHit(27, 'Illuga_ElementalArt_Click_Bullet', 'param1', 'param2')],
       effects: [oath(24)],
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 47, n1: 38, burst: 38, swap: 36 },
     },
     {
@@ -155,11 +166,13 @@ export const illuga: CharacterKit = (input) => {
       kind: 'skill',
       hits: [skillHit(36, 'Illuga_ElementalArt_Charge_Bullet', 'param3', 'param4')],
       effects: [oath(33)],
+      cooldown: talent('combat2', 'param5') * 60,
       frames: { default: 58, n1: 50, burst: 50, swap: 49 },
     },
     {
       id: 'burst',
       kind: 'burst',
+      cooldown: talent('combat3', 'param8') * 60,
       energyCost: talent('combat3', 'param9'),
       hits: [
         geo(

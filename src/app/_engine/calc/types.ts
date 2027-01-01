@@ -59,6 +59,7 @@ export type MemberStat =
   | 'er'
   | 'cr'
   | 'cd'
+  | 'atkSpd'
   | 'healing';
 
 /**
@@ -131,7 +132,7 @@ export type Setup = {
   /** 1-4 members, actions refer to them by index. The first one starts on the field */
   team: MemberSetup[];
   enemy: Enemy;
-  /** Sorted by frame */
+  /** Run in order. Each one starts once the previous cast's cancel frames and cooldowns have passed */
   actions: Action[];
   /** Damage after this frame is not counted, DPS is the total divided by it */
   duration: Frame;
@@ -157,8 +158,6 @@ export type MemberSetup = {
   weapon: { weaponId: number; level: number; ascension: number; refinement: number };
   /** At most one per slot */
   artifacts: ArtifactSetup[];
-  /** Answers to conditions the calculator cannot work out, by the ids the kits read */
-  toggles?: Record<string, boolean>;
   /** Energy at the start of the rotation, a full burst without it */
   energy?: number;
 };
@@ -174,17 +173,24 @@ export type ArtifactSetup = Pick<
 
 // Action space
 
-export type SwapAction = { frame: Frame; type: 'swap'; member: number };
+export type SwapAction = { type: 'swap'; member: number };
 
 export type AbilityAction = {
-  frame: Frame;
   type: 'ability';
   member: number;
   ability: string;
+  /** The hits land on the enemy's weakspot. Only matters for hits with headshot-only hitlag */
+  headshot?: boolean;
 };
 
+/** The member on the field dashes. It is not an ability, so it has its own cooldown */
+export type DashAction = { type: 'dash'; member: number };
+
+/** Passes time without doing anything, for example to let a cooldown or an effect run out */
+export type WaitAction = { type: 'wait'; frames: Frame };
+
 /** Reactions come from the auras, so they are not listed */
-export type Action = SwapAction | AbilityAction;
+export type Action = SwapAction | AbilityAction | DashAction | WaitAction;
 
 // Reaction damage
 
@@ -241,8 +247,6 @@ export type Party = {
 
 export type KitInput = {
   party: Party;
-  /** `MemberSetup.toggles`, a missing condition counts as met */
-  toggles: Readonly<Record<string, boolean>>;
 };
 
 export type CharacterKitInput = KitInput & {
@@ -309,6 +313,12 @@ export type ListenerContext = {
   /** Makes an active effect of the owner last longer */
   extend(effectId: string, duration: Frame): void;
   isActive(effectId: string): boolean;
+  /** Whether Moondrifts from Lunar-Crystallize are on the field */
+  moondrifts(): boolean;
+  /** Whether a shield from Crystallize or a kit is up */
+  shielded(): boolean;
+  /** Puts up a shield of the team for `duration` frames, from now */
+  shield(duration: Frame): void;
   queueHit(hit: HitDef, delay: Frame, label: string): void;
   /** A Moondrift Harmony the kit causes by itself */
   harmony(contributors: number[]): void;
@@ -343,24 +353,26 @@ export type Listener = {
 }[GameEvent['type']];
 
 /** What an ability is in the game, whatever its id is */
-export type AbilityKind = 'skill' | 'burst';
+export type AbilityKind = 'normal' | 'skill' | 'burst';
 
 export type AbilityDef = {
   id: string;
-  /** Set on the skill and burst, so listeners need not match ids */
+  /** Set on normal attacks, the skill and the burst, so listeners need not match ids. Attack speed shortens normal attacks */
   kind?: AbilityKind;
   /** Effect that must be active on the caster. An ability id can have a version with and without */
   requires?: string;
   hits: HitDef[];
   effects: { offset: Frame; effectId: string }[];
-  /**
-   * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
-   */
-  frames?: { default: Frame; [next: string]: Frame };
+  /** Frames until a follow-up can start, by the next ability id or `swap`. `default` covers the rest */
+  frames: { default: Frame; [next: string]: Frame };
   /** Replaces some of `frames` while `effectId` is not active on the caster when the follow-up comes */
   framesWithout?: { effectId: string; frames: { [next: string]: Frame } };
   /** Energy the ability uses, the highest cost is also the most a member can hold */
   energyCost?: number;
+  /** Frames the skill stays on cooldown after a cast. Casts wait for it, and versions of a kind share it */
+  cooldown?: Frame;
+  /** A counter of the caster that must reach `amount` first. Casts wait for it, like a cooldown */
+  needs?: { counter: string; amount: number };
 };
 
 export type HitDef = {
@@ -379,6 +391,12 @@ export type HitDef = {
   gauge?: number;
   icd?: { tag: string; group: string };
   blunt?: boolean;
+  /**
+   * Halts the enemy and, unless the hit belongs to an effect, the attacker. `time` (in seconds)
+   * and `scale` are the game's hitHaltTime and hitHaltTimeScale. With `headshotOnly`, only a
+   * headshot halts the enemy, the attacker still halts
+   */
+  hitlag?: { time: number; scale: number; defenseHalt?: boolean; headshotOnly?: boolean };
 };
 
 export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
@@ -393,6 +411,13 @@ export type EffectDef = {
   maxStacks?: number;
   /** Number of hits it boosts before it ends */
   charges?: number;
+  /** Only counts while an effect of one of these ids is on the field, from any source */
+  while?: string | string[];
+  /**
+   * Its duration stops while the one holding it is halted by hitlag: the enemy for a debuff,
+   * otherwise the source member
+   */
+  hitlag?: boolean;
   modifiers: Modifier[];
   /**
    * Hits that belong to the effect, such as a summon's. Applying it again replaces the ones that
@@ -428,6 +453,8 @@ export type GameState = {
   members: MemberState[];
   /** The elements on the enemy */
   aura: Aura;
+  /** Last frame the enemy is halted by hitlag, its aura does not decay until then */
+  enemyFrozenUntil: Frame;
 };
 
 /** What the listeners of a member remember, by a key they choose */
@@ -440,6 +467,10 @@ export type MemberState = {
   energy: number;
   /** All energy received, including what did not fit */
   received: number;
+  /** Frame the member can act again after hitlag */
+  frozenUntil: Frame;
+  /** The dash cooldown. It only counts down while the member is on the field, like gcsim's */
+  dash: { left: Frame; lockout: boolean };
 };
 
 export type ActiveEffect = {
@@ -451,6 +482,8 @@ export type ActiveEffect = {
   end: Frame;
   stacks: number;
   chargesLeft?: number;
+  /** For a team or others effect with hitlag, the member this copy is on. Each holder has its own copy */
+  holder?: number;
   /** Values of the snapshot modifiers, by modifier index */
   snapshot?: (number | undefined)[];
 };
@@ -462,9 +495,13 @@ export type PendingHit = {
   label: string;
   /** Set for the hits of an effect */
   effectId?: string;
+  /** Queued by the member's own cast, so their hitlag delays it */
+  ownClock?: boolean;
+  /** The cast's `headshot` flag */
+  headshot?: boolean;
 };
 
-export type PendingEffect = { frame: Frame; member: number; effectId: string };
+export type PendingEffect = { frame: Frame; member: number; effectId: string; ownClock?: boolean };
 
 export type PendingReaction = {
   frame: Frame;
@@ -476,6 +513,8 @@ export type PendingCallback = {
   frame: Frame;
   member: number;
   run: (context: ListenerContext) => void;
+  /** Runs on the enemy's clock, so an enemy halt delays it */
+  enemyClock?: boolean;
 };
 
 export type PendingEvent = PendingHit | PendingEffect | PendingReaction | PendingCallback;

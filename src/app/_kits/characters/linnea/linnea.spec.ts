@@ -1,6 +1,12 @@
 import { buildDefs } from '../../../_engine/calc/registry';
 import { simulate } from '../../../_engine/calc/simulate';
-import { FAVONIUS_WARBOW, LINNEA, illugaSetup, testData } from '../../../_engine/calc/test-data';
+import {
+  FAVONIUS_WARBOW,
+  LINNEA,
+  columbinaSetup,
+  illugaSetup,
+  testData,
+} from '../../../_engine/calc/test-data';
 import { runTimeline } from '../../../_engine/calc/combat/timeline';
 import { Action, ArtifactSetup, MemberSetup, Setup } from '../../../_engine/calc/types';
 import { KITS } from '../../index';
@@ -18,12 +24,15 @@ describe('Linnea', () => {
     };
   }
 
-  const cast = (frame: number, ability: string): Action => ({
-    frame,
+  const cast = (ability: string, member = 0): Action => ({
     type: 'ability',
-    member: 0,
+    member,
     ability,
   });
+
+  const wait = (frames: number): Action => ({ type: 'wait', frames });
+
+  const swap = (member: number): Action => ({ type: 'swap', member });
 
   function run(member: MemberSetup, actions: Action[], others: MemberSetup[] = []) {
     const setup: Setup = {
@@ -40,15 +49,37 @@ describe('Linnea', () => {
   const frames = (events: { frame: number; label: string }[], label: string) =>
     events.filter((e) => e.label.startsWith(label)).map((e) => e.frame);
 
-  it('attacks with Lumi and replaces it on a new cast', () => {
-    const { events } = run(linneaSetup(0), [cast(0, 'skill'), cast(400, 'skill')]);
+  /** Hits of Lumi's Super Power Form, the pounds and heavies */
+  const superFrames = (events: { frame: number; label: string }[]) =>
+    events.filter((e) => e.label === 'linnea.lumi').map((e) => e.frame);
 
-    // summoned at 62, the first hammer 122 frames later, the old Lumi stops at 400
-    expect(frames(events, 'linnea.lumi').slice(0, 7)).toEqual([184, 246, 267, 368, 389, 584, 646]);
+  it('lands the aimed shots at their hitmarks, 25 and 96 frames after the cast', () => {
+    expect(frames(run(linneaSetup(0), [cast('aimed')]).events, 'aimed')).toEqual([25]);
+    expect(frames(run(linneaSetup(0), [cast('aimed.full')]).events, 'aimed.full')).toEqual([96]);
+  });
+
+  it('attacks with Lumi and replaces it on a new cast', () => {
+    // the second cast waits for the 18s cooldown, then summons the new Lumi at 1080 + 62
+    const { events } = run(linneaSetup(0), [cast('skill'), wait(400), cast('skill')]);
+    const lumi = superFrames(events);
+
+    // summoned at 62, the first pound 122 frames later, then pounds every 122 frames
+    expect(lumi.slice(0, 6)).toEqual([184, 205, 306, 327, 428, 449]);
+    expect(lumi.filter((f) => f >= 1080).slice(0, 3)).toEqual([1264, 1285, 1386]);
+  });
+
+  it('follows gcsim: two pounds, then a heavy, while Moondrifts are on the field', () => {
+    // Columbina's Hydro is the Hydro application that makes Lunar-Crystallize and Moondrifts
+    const actions = [swap(2), cast('skill', 2), swap(0), cast('skill.ultimate'), cast('skill')];
+    const { events } = run(linneaSetup(0), actions, [illugaSetup(), columbinaSetup()]);
+
+    // the ultimate at 26 puts the shared skill cooldown on, so the last skill waits until 1106
+    // with Moondrifts the first attack is the heavy, then two pounds, then the heavy again
+    expect(superFrames(events).slice(0, 5)).toEqual([1290, 1352, 1373, 1474, 1495]);
   });
 
   it('keeps the Standard Power Form when the burst follows Million Ton Crush', () => {
-    const { events } = run(linneaSetup(0), [cast(0, 'skill.ultimate'), cast(300, 'burst')]);
+    const { events } = run(linneaSetup(0), [cast('skill.ultimate'), wait(300), cast('burst')]);
 
     expect(frames(events, 'skill.ultimate')).toEqual([123]);
     // pounds every 120 frames: from 92 + 79, then from the burst's summon at 392 + 48
@@ -57,7 +88,7 @@ describe('Linnea', () => {
   });
 
   it('adds Field Catalog damage to Lunar hits and causes Moondrift Harmony at C2', () => {
-    const actions = [cast(0, 'skill.ultimate')];
+    const actions = [cast('skill.ultimate')];
     const geo = [{ ...illugaSetup(), constellation: 0 }];
     const million = (constellation: number) =>
       run(linneaSetup(constellation), actions, geo).events.find(
@@ -78,7 +109,7 @@ describe('Linnea', () => {
       team: [linneaSetup(0)],
       enemy: { level: 100, resistance: {} },
       duration: 300,
-      actions: [cast(0, 'skill.ultimate')],
+      actions: [cast('skill.ultimate')],
     };
     const { defs } = buildDefs(setup, data, KITS);
     const million = () =>

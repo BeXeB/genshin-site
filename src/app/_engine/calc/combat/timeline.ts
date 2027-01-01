@@ -3,17 +3,20 @@
  * apply elements to the enemy, which causes the reactions, and particles fill energy. It does no
  * damage math, the damage layer plugs into the hooks.
  *
- * Particle values and the off-field penalty from gcsim (https://github.com/genshinsim/gcsim),
- * pkg/core/player/character/energy.go at commit f9fe5f2d, AGPL-3.0-or-later.
+ * Particle values, the off-field penalty and hitlag from gcsim
+ * (https://github.com/genshinsim/gcsim), pkg/core/player/character/energy.go and hitlag.go,
+ * pkg/core/combat/attack.go and pkg/enemy at commit f9fe5f2d, AGPL-3.0-or-later.
  */
 import { Icd } from './icd';
-import { REACTION_EFFECTS, ReactionHost, Reactions } from './reactions';
+import { MOONDRIFTS, REACTION_EFFECTS, ReactionHost, Reactions, SHIELD } from './reactions';
+import { attackSpeedFrames } from '../stats/formulas';
 import {
   AbilityAction,
   AbilityDef,
   ActiveEffect,
   AttackType,
   CharacterDef,
+  DashAction,
   EffectDef,
   EffectTarget,
   Element,
@@ -43,6 +46,7 @@ type AppliedEffect = { effectId: string; source: number; stacks: number };
 export type LogEntry = { frame: Frame } & (
   | { type: 'swap'; from: number; to: number }
   | { type: 'ability'; member: number; ability: string }
+  | { type: 'dash'; member: number }
   | {
       type: 'hit';
       member: number;
@@ -84,12 +88,23 @@ export type TimelineHooks = {
   ): (number | undefined)[] | undefined;
   /** The member's Energy Recharge, 1 is 100% */
   recharge?(member: number, state: Readonly<GameState>): number;
+  /** The member's attack speed bonus, 0.6 is +60%. Shortens their normal attacks' cancel frames */
+  attackSpeed?(member: number, state: Readonly<GameState>): number;
   /** A frame has passed, before anything happens on the new one */
   frame?(state: Readonly<GameState>): void;
 };
 
 /** Frames until particles reach the team, as gcsim has it */
 const PARTICLE_DELAY = 100;
+
+/** Extra frames of hit halt on hits that the defense can halt, 0.06s */
+const DEFENSE_HALT = 3.6;
+
+/** Dash cooldown, and the longer one a dash during it locks out the next dash for, 0.8s and 1.5s */
+const DASH_COOLDOWN = 48;
+const DASH_LOCKOUT_COOLDOWN = 90;
+/** Frames until the next action after a dash, gcsim's length for the default body */
+const DASH_LENGTH = 20;
 
 export type TimelineResult = { log: LogEntry[]; warnings: string[]; state: GameState };
 
@@ -133,6 +148,15 @@ export function matchesHit(only: Modifier['only'], hit: HitInfo): boolean {
   );
 }
 
+/** Whether the `while` condition of an effect holds, given the effects on the field */
+export function conditionHolds(def: EffectDef, effects: readonly ActiveEffect[]): boolean {
+  if (!def.while) {
+    return true;
+  }
+  const ids = Array.isArray(def.while) ? def.while : [def.while];
+  return effects.some((effect) => ids.includes(effect.effectId));
+}
+
 /** The active effects that change a hit of `member` */
 export function effectsOnHit(
   defs: CharacterDef[],
@@ -143,6 +167,8 @@ export function effectsOnHit(
   return state.effects.filter((effect) => {
     const def = defs[effect.source].effects.find((e) => e.id === effect.effectId)!;
     return (
+      conditionHolds(def, state.effects) &&
+      (effect.holder === undefined || effect.holder === member) &&
       appliesTo(def.appliesTo, effect.source, member, state.activeMember) &&
       def.modifiers.some((modifier) => matchesHit(modifier.only, hit))
     );
@@ -181,7 +207,16 @@ class Timeline {
   private readonly icd: Icd;
   /** The most energy each member can hold, the cost of their burst */
   private readonly maxEnergy: number[];
-  private lastCast?: { def: AbilityDef; frame: Frame; member: number };
+  /** The last frame that counts. Events after it stay pending, so they are reported as late */
+  private horizon: Frame = Infinity;
+  /** `delay` is the hitlag since the cast, which holds back its cancel frames */
+  private lastCast?: {
+    frames: AbilityDef['frames'];
+    without?: AbilityDef['framesWithout'];
+    frame: Frame;
+    member: number;
+    delay: number;
+  };
 
   constructor(
     private readonly defs: CharacterDef[],
@@ -205,12 +240,16 @@ class Timeline {
         chanceCooldowns: {},
         energy: 0,
         received: 0,
+        frozenUntil: 0,
+        dash: { left: 0, lockout: false },
       })),
       aura: this.reactions.aura,
+      enemyFrozenUntil: 0,
     };
   }
 
   run(setup: Setup): TimelineResult {
+    this.horizon = setup.duration - 1;
     this.state.members.forEach((memory, member) => {
       const max = this.maxEnergy[member];
       memory.energy = Math.min(setup.team[member]?.energy ?? max, max);
@@ -218,14 +257,33 @@ class Timeline {
     this.defs.forEach((def, member) => def.permanent?.forEach((id) => this.apply(member, id)));
 
     setup.actions.forEach((action, index) => {
-      this.advance(action.frame);
+      if (action.type === 'wait') {
+        this.advance(this.state.frame + action.frames);
+        return;
+      }
+      if (action.type === 'swap' && action.member === this.state.activeMember) {
+        return;
+      }
+      const next = action.type === 'ability' ? action.ability : action.type;
+      // hits can halt the member, and an effect can end, while the action waits; either can move its start
+      let start = this.earliest(next);
+      do {
+        if (start >= setup.duration) {
+          this.warnings.push(`actions[${index}]: starts after the duration, not counted`);
+          return;
+        }
+        this.advance(start);
+        start = this.earliest(next);
+      } while (start > this.state.frame);
       if (action.type === 'swap') {
-        this.swap(action.member, index);
+        this.swap(action.member);
+      } else if (action.type === 'dash') {
+        this.dash(action, index);
       } else {
         this.cast(action, index);
       }
       // hits and effects without a delay happen before the next action
-      this.advance(action.frame);
+      this.advance(this.state.frame);
     });
     this.advance(setup.duration - 1);
 
@@ -245,7 +303,8 @@ class Timeline {
       const expiry = expiring?.end ?? Infinity;
       const next = this.state.pending[0]?.frame ?? Infinity;
       const frame = Math.min(expiry, next);
-      if (frame > until) {
+      // the clock still runs past the duration, but nothing there counts
+      if (frame > until || frame > this.horizon) {
         break;
       }
       this.passTime(frame);
@@ -262,7 +321,14 @@ class Timeline {
   private passTime(until: Frame): void {
     while (this.state.frame < until) {
       this.state.frame += 1;
-      this.reactions.tick();
+      // the dash cooldown only runs for the member on the field
+      const { dash } = this.state.members[this.state.activeMember];
+      if (dash.left > 0) {
+        dash.left -= 1;
+      }
+      if (this.state.frame > this.state.enemyFrozenUntil) {
+        this.reactions.tick();
+      }
       this.hooks.frame?.(this.state);
     }
   }
@@ -328,7 +394,98 @@ class Timeline {
     this.useCharges(affecting, member);
     outcome.attach?.();
     entry.aura = this.reactions.aura.describe();
+    // as gcsim, after the reaction listeners but before the damage ones
+    this.hitlag(event);
     this.emit({ type: 'damage', member, hit, reaction, critRate });
+  }
+
+  /** Halts the enemy and the attacker, which pauses what runs on their clock */
+  private hitlag({ member, hit, effectId, headshot }: PendingHit): void {
+    if (!hit.hitlag) {
+      return;
+    }
+    const { time, scale, defenseHalt, headshotOnly } = hit.hitlag;
+    const duration = time * 60 + (defenseHalt ? DEFENSE_HALT : 0);
+    if (duration <= 0) {
+      return;
+    }
+    const { frame } = this.state;
+    if (!headshotOnly || headshot) {
+      // a shorter halt inside a longer one adds nothing
+      const enemyLeft = Math.max(this.state.enemyFrozenUntil - frame, 0);
+      const enemyHalt = Math.max(Math.ceil(Math.ceil(duration) * (1 - scale)), enemyLeft);
+      this.state.enemyFrozenUntil = frame + enemyHalt;
+      this.pauseEnemy(enemyHalt - enemyLeft);
+    }
+
+    // effects count as summons, which do not halt their owner; off the field neither does anyone
+    if (effectId !== undefined || member !== this.state.activeMember) {
+      return;
+    }
+    const memory = this.state.members[member];
+    const left = Math.max(memory.frozenUntil - frame, 0);
+    const halt = Math.max(Math.ceil(duration * (1 - scale)), left);
+    memory.frozenUntil = frame + halt;
+    this.pauseMember(member, halt - left);
+  }
+
+  /** Burning ticks run on the enemy's clock, so an enemy halt holds them back like its debuffs */
+  private pauseEnemy(frames: number): void {
+    this.pauseEffects(frames, (def) => def.appliesTo === 'enemy');
+    for (const event of this.state.pending) {
+      if ('enemyClock' in event && event.enemyClock) {
+        event.frame += frames;
+      }
+    }
+    this.state.pending.sort((a, b) => a.frame - b.frame);
+  }
+
+  private pauseMember(member: number, frames: number): void {
+    // a per-holder copy is held by its holder's halt, not its source's
+    this.pauseEffects(
+      frames,
+      (def, effect) => def.appliesTo !== 'enemy' && (effect.holder ?? effect.source) === member
+    );
+    if (this.lastCast?.member === member) {
+      this.lastCast.delay += frames;
+    }
+    // gcsim extends the dash cooldown of the member on the field only
+    const { dash } = this.state.members[member];
+    if (member === this.state.activeMember && dash.left > 0) {
+      dash.left += frames;
+    }
+    for (const event of this.state.pending) {
+      if ('ownClock' in event && event.ownClock && event.member === member) {
+        event.frame += frames;
+      }
+    }
+    this.state.pending.sort((a, b) => a.frame - b.frame);
+
+    const { frame } = this.state;
+    const { cooldowns, chanceCooldowns } = this.state.members[member];
+    for (const [key, ready] of Object.entries(cooldowns)) {
+      // ability and resonance cooldowns keep running
+      if (ready > frame && !key.startsWith('ability:') && !key.startsWith('elementResonance.')) {
+        cooldowns[key] = ready + frames;
+      }
+    }
+    for (const cooldown of Object.values(chanceCooldowns).flat()) {
+      if (cooldown.until > frame) {
+        cooldown.until += frames;
+      }
+    }
+  }
+
+  private pauseEffects(
+    frames: number,
+    held: (def: EffectDef, effect: ActiveEffect) => boolean
+  ): void {
+    for (const effect of this.state.effects) {
+      const def = this.definition(effect.source, effect.effectId);
+      if (def.hitlag && held(def, effect)) {
+        effect.end += frames;
+      }
+    }
   }
 
   private reactionDamage({ reaction: hit, options }: PendingReaction): void {
@@ -365,7 +522,13 @@ class Timeline {
       get frame() {
         return currentFrame();
       },
-      later: (delay, run) => this.queue({ frame: this.state.frame + delay, member: 0, run }),
+      later: (delay, run, options) =>
+        this.queue({
+          frame: this.state.frame + delay,
+          member: 0,
+          run,
+          enemyClock: options?.enemyClock,
+        }),
       trigger: (reaction, contributors, element) => {
         this.log.push({ frame: this.state.frame, type: 'reaction', reaction, contributors });
         this.emit({ type: 'reaction', reaction, contributors, element });
@@ -392,6 +555,7 @@ class Timeline {
     return this.state.effects.some(
       (effect) =>
         effect.effectId === effectId &&
+        (effect.holder === undefined || effect.holder === member) &&
         appliesTo(
           this.definition(effect.source, effectId).appliesTo,
           effect.source,
@@ -401,41 +565,63 @@ class Timeline {
     );
   }
 
-  private apply(source: number, effectId: string, stacks?: number): void {
+  private apply(source: number, effectId: string, stacks?: number, duration?: Frame): void {
     const def = this.definition(source, effectId);
     const { frame } = this.state;
-    const end = def.duration === undefined ? Infinity : frame + def.duration;
+    const length = duration ?? def.duration;
+    const end = length === undefined ? Infinity : frame + length;
     // every member has their own copy of a self effect, the others are shared by id
     const personal = def.appliesTo === 'self' || def.appliesTo === 'offField';
-    let effect = this.state.effects.find(
-      (e) => e.effectId === effectId && (!personal || e.source === source)
-    );
-    const refresh = !!effect;
-    if (effect) {
-      this.dropHits(effect);
-      effect.stacks = stacks ?? Math.min(effect.stacks + 1, def.maxStacks ?? 1);
-      Object.assign(effect, { source, end, chargesLeft: def.charges });
-    } else {
-      effect = {
+    // a team or others effect that halts has its own copy on each holder, each with its own clock
+    const holders =
+      def.hitlag && (def.appliesTo === 'team' || def.appliesTo === 'others')
+        ? this.defs
+            .map((_, member) => member)
+            .filter((member) => appliesTo(def.appliesTo, source, member, this.state.activeMember))
+        : [undefined];
+    const copies: ActiveEffect[] = [];
+    let refresh = false;
+    for (const holder of holders) {
+      let effect = this.state.effects.find(
+        (e) => e.effectId === effectId && e.holder === holder && (!personal || e.source === source)
+      );
+      if (effect) {
+        refresh = true;
+        this.dropHits(effect);
+        effect.stacks = stacks ?? Math.min(effect.stacks + 1, def.maxStacks ?? 1);
+        // a new shield does not cut a longer one short
+        const refreshed = effectId === SHIELD ? Math.max(effect.end, end) : end;
+        Object.assign(effect, { source, end: refreshed, chargesLeft: def.charges });
+      } else {
+        effect = {
+          effectId,
+          source,
+          start: frame,
+          end,
+          stacks: stacks ?? 1,
+          chargesLeft: def.charges,
+          holder,
+        };
+        // a recast replaces the hits still pending from an earlier copy that ran out
+        this.dropHits(effect);
+        this.state.effects.push(effect);
+      }
+      copies.push(effect);
+    }
+    const snapshot = this.hooks.snapshot?.(def, source, this.state);
+    for (const effect of copies) {
+      effect.snapshot = snapshot;
+    }
+    // a team effect with no one to hold it, such as an others effect on a single member, starts nothing
+    if (copies.length > 0) {
+      this.log.push({
+        frame,
+        type: refresh ? 'effectRefresh' : 'effectStart',
         effectId,
         source,
-        start: frame,
-        end,
-        stacks: stacks ?? 1,
-        chargesLeft: def.charges,
-      };
-      // a recast replaces the hits still pending from an earlier copy that ran out
-      this.dropHits(effect);
-      this.state.effects.push(effect);
+        stacks: copies[0].stacks,
+      });
     }
-    effect.snapshot = this.hooks.snapshot?.(def, source, this.state);
-    this.log.push({
-      frame,
-      type: refresh ? 'effectRefresh' : 'effectStart',
-      effectId,
-      source,
-      stacks: effect.stacks,
-    });
     def.hits?.forEach((hit, index) =>
       this.queue({
         frame: frame + hit.offset,
@@ -450,8 +636,11 @@ class Timeline {
   private end(effect: ActiveEffect, reason: EndReason): void {
     const { effectId, source } = effect;
     this.state.effects.splice(this.state.effects.indexOf(effect), 1);
-    // an effect running out keeps its last hits
-    if (reason !== 'expired') {
+    // an effect running out keeps its last hits, and so do the other copies of it
+    if (
+      reason !== 'expired' &&
+      !this.state.effects.some((e) => e.effectId === effectId && e.source === source)
+    ) {
       this.dropHits(effect);
     }
     this.log.push({ frame: this.state.frame, type: 'effectEnd', effectId, source, reason });
@@ -487,25 +676,27 @@ class Timeline {
 
   private context(owner: number): ListenerContext {
     const memory = this.state.members[owner];
+    // the owner's copies of an effect, one per holder for a team effect with hitlag
     const own = (effectId: string) =>
-      this.state.effects.find((e) => e.effectId === effectId && e.source === owner);
+      this.state.effects.filter((e) => e.effectId === effectId && e.source === owner);
     return {
       owner,
       state: this.state,
       apply: (effectId, stacks) => this.apply(owner, effectId, stacks),
       remove: (effectId) => {
-        const effect = own(effectId);
-        if (effect) {
+        for (const effect of own(effectId)) {
           this.end(effect, 'removed');
         }
       },
       extend: (effectId, duration) => {
-        const effect = own(effectId);
-        if (effect) {
+        for (const effect of own(effectId)) {
           effect.end += duration;
         }
       },
-      isActive: (effectId) => !!own(effectId),
+      isActive: (effectId) => own(effectId).length > 0,
+      moondrifts: () => this.state.effects.some((effect) => effect.effectId === MOONDRIFTS),
+      shielded: () => this.state.effects.some((effect) => effect.effectId === SHIELD),
+      shield: (duration) => this.apply(owner, SHIELD, undefined, duration),
       queueHit: (hit, delay, label) =>
         this.queue({ frame: this.state.frame + delay, member: owner, hit, label }),
       harmony: (contributors) => this.reactions.harmony(contributors, owner),
@@ -585,34 +776,46 @@ class Timeline {
     });
   }
 
-  private checkTiming(next: string, index: number): void {
+  /** Normal attacks' cancel frames shrink with the caster's attack speed, as gcsim does it */
+  private cancelFrames(member: number, def: AbilityDef): AbilityDef['frames'] {
+    if (def.kind !== 'normal') {
+      return def.frames;
+    }
+    const bonus = this.hooks.attackSpeed?.(member, this.state) ?? 0;
+    return Object.fromEntries(
+      Object.entries(def.frames).map(([next, frames]) => [next, attackSpeedFrames(frames, bonus)])
+    ) as AbilityDef['frames'];
+  }
+
+  /**
+   * The first frame the next action can start: after the cancel frames of the last cast and once
+   * the member on the field is no longer halted
+   */
+  private earliest(next: string): Frame {
+    const free = Math.max(
+      this.state.frame,
+      this.state.members[this.state.activeMember].frozenUntil
+    );
     if (!this.lastCast) {
-      return;
+      return free;
     }
-    const { def, frame, member } = this.lastCast;
-    const frames = def.frames;
-    if (!frames) {
-      return;
-    }
-    const without = def.framesWithout;
+    const { frames, without, frame, member, delay } = this.lastCast;
     const replaced =
       without && !this.isActive(without.effectId, member) ? without.frames[next] : undefined;
     const needed = replaced ?? frames[next] ?? frames.default;
-    const passed = this.state.frame - frame;
-    if (passed < needed) {
-      this.warnings.push(
-        `actions[${index}]: ${next} comes ${passed} frames after ${def.id}, ` +
-          `which needs ${needed}`
-      );
-    }
+    return Math.max(free, frame + needed + delay);
   }
 
-  private swap(to: number, index: number): void {
+  /** The next frame a pending event happens or an effect ends, which can change a counter */
+  private nextChange(): Frame {
+    return Math.min(
+      this.state.pending[0]?.frame ?? Infinity,
+      ...this.state.effects.map((effect) => effect.end)
+    );
+  }
+
+  private swap(to: number): void {
     const from = this.state.activeMember;
-    if (from === to) {
-      return;
-    }
-    this.checkTiming('swap', index);
     this.lastCast = undefined;
     this.state.activeMember = to;
     this.log.push({ frame: this.state.frame, type: 'swap', from, to });
@@ -633,23 +836,63 @@ class Timeline {
 
   private cast(action: AbilityAction, index: number): void {
     const { member, ability } = action;
-    const versions = this.defs[member].abilities.filter((a) => a.id === ability);
-    const def =
-      versions.find((a) => a.requires && this.isActive(a.requires, member)) ??
-      versions.find((a) => !a.requires);
-    if (!def) {
-      throw new Error(`actions[${index}]: member ${member} cannot use '${ability}' now`);
+    let def = this.pick(member, ability, index);
+    let gate: { from: Frame; need: string } | undefined;
+    // the stance can end while waiting, which changes the version, so it is picked again each time
+    for (;;) {
+      if (this.state.frame > this.horizon) {
+        this.warnings.push(`actions[${index}]: ${ability} starts after the duration, not counted`);
+        return;
+      }
+      const memory = this.state.members[member];
+      const { needs } = def;
+      const ready = def.cooldown !== undefined ? (memory.cooldowns[cooldownKey(def)] ?? 0) : 0;
+      const short = needs !== undefined && (memory.counters[needs.counter] ?? 0) < needs.amount;
+      if (ready <= this.state.frame && !short) {
+        break;
+      }
+      if (ready > this.state.frame) {
+        this.warnings.push(
+          `actions[${index}]: ${ability} is on cooldown, so it waits ${ready - this.state.frame} frames`
+        );
+        this.advance(ready);
+      } else if (needs) {
+        gate ??= { from: this.state.frame, need: `${needs.amount} ${needs.counter}` };
+        const next = this.nextChange();
+        if (next === Infinity) {
+          throw new Error(`actions[${index}]: ${ability} needs ${gate.need}, which never comes`);
+        }
+        this.advance(next);
+      }
+      while (this.earliest(ability) > this.state.frame) {
+        this.advance(this.earliest(ability));
+      }
+      def = this.pick(member, ability, index);
+    }
+    if (gate) {
+      const waited = this.state.frame - gate.from;
+      this.warnings.push(
+        `actions[${index}]: ${ability} needs ${gate.need}, so it waits ${waited} frames`
+      );
     }
     const { frame } = this.state;
-    this.checkTiming(ability, index);
-    this.lastCast = { def, frame, member };
+    this.lastCast = {
+      frames: this.cancelFrames(member, def),
+      without: def.framesWithout,
+      frame,
+      member,
+      delay: 0,
+    };
     this.log.push({ frame, type: 'ability', member, ability });
+    if (def.cooldown !== undefined) {
+      this.state.members[member].cooldowns[cooldownKey(def)] = frame + def.cooldown;
+    }
     if (def.energyCost) {
       this.spend(member, def.energyCost, index);
     }
     // effects first, so an effect and a hit on the same frame work together
     for (const { offset, effectId } of def.effects) {
-      this.queue({ frame: frame + offset, member, effectId });
+      this.queue({ frame: frame + offset, member, effectId, ownClock: true });
     }
     def.hits.forEach((hit: HitDef, i) =>
       this.queue({
@@ -657,9 +900,56 @@ class Timeline {
         member,
         hit,
         label: hitLabel(ability, i, def.hits),
+        ownClock: true,
+        headshot: action.headshot,
       })
     );
     this.emit({ type: 'ability', member, ability, kind: def.kind });
+  }
+
+  /**
+   * Starts a dash, which waits out the lockout if the last dash came during a cooldown. A dash
+   * during the cooldown also locks out the next one until the longer cooldown ends, as in gcsim
+   */
+  private dash(action: DashAction, index: number): void {
+    const { member } = action;
+    const { dash } = this.state.members[member];
+    let locked = 0;
+    for (;;) {
+      if (dash.lockout && dash.left > 0) {
+        const before = this.state.frame;
+        this.advance(this.state.frame + dash.left);
+        locked += this.state.frame - before;
+      } else if (this.earliest('dash') > this.state.frame) {
+        this.advance(this.earliest('dash'));
+      } else {
+        break;
+      }
+    }
+    if (locked > 0) {
+      this.warnings.push(`actions[${index}]: dash is locked out, so it waits ${locked} frames`);
+    }
+    if (this.state.frame > this.horizon) {
+      this.warnings.push(`actions[${index}]: dash starts after the duration, not counted`);
+      return;
+    }
+    const { frame } = this.state;
+    dash.lockout = dash.left > 0;
+    dash.left = dash.lockout ? DASH_LOCKOUT_COOLDOWN : DASH_COOLDOWN;
+    this.lastCast = { frames: { default: DASH_LENGTH }, frame, member, delay: 0 };
+    this.log.push({ frame, type: 'dash', member });
+  }
+
+  /** The version of the ability the member can use now */
+  private pick(member: number, ability: string, index: number): AbilityDef {
+    const versions = this.defs[member].abilities.filter((a) => a.id === ability);
+    const def =
+      versions.find((a) => a.requires && this.isActive(a.requires, member)) ??
+      versions.find((a) => !a.requires);
+    if (!def) {
+      throw new Error(`actions[${index}]: member ${member} cannot use '${ability}' now`);
+    }
+    return def;
   }
 
   private spend(member: number, cost: number, index: number): void {
@@ -677,6 +967,11 @@ class Timeline {
 
 function hitLabel(name: string, index: number, hits: HitDef[]): string {
   return hits.length > 1 ? `${name} #${index + 1}` : name;
+}
+
+/** The versions of one kind, like the skill and its stance version, share a cooldown */
+function cooldownKey(def: AbilityDef): string {
+  return `ability:${def.kind ?? def.id}`;
 }
 
 /**
