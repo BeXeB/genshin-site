@@ -3,7 +3,7 @@
  * Covers characters, weapons, artifacts and materials.
  * On import, craftable weapons are also added to the craftables at their imported refine.
  */
-import { ArtifactSet } from '../_models/artifacts';
+import { ArtifactSet, MAIN_STATS_BY_SLOT, SUBSTAT_STATS } from '../_models/artifacts';
 import { CharacterProfile } from '../_models/character';
 import {
   AETHER_ID,
@@ -96,20 +96,6 @@ const STAT_BY_GOOD_KEY = new Map<string, StatType>(
   Object.entries(GOOD_STAT_KEY).map(([stat, key]): [string, StatType] => [key, stat as StatType])
 );
 
-/** Substats GOOD allows; anything else (for example element DMG) cannot be represented */
-const SUBSTAT_STATS: StatType[] = [
-  StatType.HP,
-  StatType.HP_P,
-  StatType.ATK,
-  StatType.ATK_P,
-  StatType.DEF,
-  StatType.DEF_P,
-  StatType.ER,
-  StatType.EM,
-  StatType.CR,
-  StatType.CD,
-];
-
 const SLOT_BY_ARTIFACT_TYPE: Record<ArtifactType, GoodArtifactSlotKey> = {
   [ArtifactType.FLOWER]: 'flower',
   [ArtifactType.PLUME]: 'plume',
@@ -124,35 +110,6 @@ const ARTIFACT_TYPE_BY_SLOT = new Map<string, ArtifactType>(
     type as ArtifactType,
   ])
 );
-
-const MAIN_STATS_BY_SLOT: Record<ArtifactType, StatType[]> = {
-  [ArtifactType.FLOWER]: [StatType.HP],
-  [ArtifactType.PLUME]: [StatType.ATK],
-  [ArtifactType.SANDS]: [StatType.HP_P, StatType.DEF_P, StatType.ATK_P, StatType.EM, StatType.ER],
-  [ArtifactType.GOBLET]: [
-    StatType.HP_P,
-    StatType.DEF_P,
-    StatType.ATK_P,
-    StatType.EM,
-    StatType.PHYS_P,
-    StatType.ANEMO_P,
-    StatType.GEO_P,
-    StatType.ELECTRO_P,
-    StatType.HYDRO_P,
-    StatType.PYRO_P,
-    StatType.CRYO_P,
-    StatType.DENDRO_P,
-  ],
-  [ArtifactType.CIRCLET]: [
-    StatType.HP_P,
-    StatType.DEF_P,
-    StatType.ATK_P,
-    StatType.EM,
-    StatType.CR,
-    StatType.CD,
-    StatType.HB,
-  ],
-};
 
 /** Weapon names whose GOOD key is not derivable from the display name. */
 const WEAPON_KEY_OVERRIDES: Readonly<Record<string, string>> = {

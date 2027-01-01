@@ -35,8 +35,6 @@ export type CharacterProfile = {
   };
 
   sortId: number;
-
-  isTraveler?: boolean;
 };
 
 export type CharacterTalents = {

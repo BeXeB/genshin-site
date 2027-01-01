@@ -1,0 +1,412 @@
+/**
+ * Team damage calculator types. Setup is what the user enters, definitions never change, state
+ * changes while the actions run and the result is what comes out. Time is in frames.
+ */
+import { ArtifactProgressEntry } from '../../_models/calculator';
+import { Character } from '../../_models/character';
+import { Weapon } from '../../_models/weapons';
+
+export type Frame = number;
+export const FRAMES_PER_SECOND = 60;
+
+export type Element =
+  'physical' | 'pyro' | 'hydro' | 'electro' | 'cryo' | 'anemo' | 'geo' | 'dendro';
+
+export type AttackType = 'normal' | 'charged' | 'plunge' | 'skill' | 'burst' | 'other';
+
+export type AmplifyingReaction = 'vaporize' | 'melt';
+export type CatalyzeReaction = 'aggravate' | 'spread';
+/** Reactions a hit can trigger on top of its own damage */
+export type HitReaction = AmplifyingReaction | CatalyzeReaction;
+export type TransformativeReaction =
+  | 'overloaded'
+  | 'electro-charged'
+  | 'superconduct'
+  | 'swirl'
+  | 'shatter'
+  | 'burning'
+  | 'bloom'
+  | 'hyperbloom'
+  | 'burgeon';
+export type LunarReaction = 'lunar-charged' | 'lunar-crystallize' | 'lunar-bloom';
+export type StellarReaction = 'stellar-conduct' | 'stellar-swirl';
+/** Lunar and Stellar reactions share one damage formula. Only the Stellar ones are Glimmer */
+export type LunarStellarReaction = LunarReaction | StellarReaction;
+/** Reactions listed only because passives can react to them */
+export type NonDamagingReaction = 'crystallize' | 'frozen' | 'quicken';
+export type Reaction =
+  HitReaction | TransformativeReaction | LunarStellarReaction | NonDamagingReaction;
+/** Reactions that deal damage on their own, without a character hit */
+export type StandaloneReaction =
+  TransformativeReaction | 'lunar-charged' | 'lunar-crystallize' | 'stellar-swirl';
+export type SwirlStage = 'initial' | 'lv1' | 'lv2';
+
+export type ScalingStat = 'hp' | 'atk' | 'def' | 'em';
+
+/** Stats that belong to a team member at any time */
+export type MemberStat =
+  | ScalingStat
+  | 'baseHp'
+  | 'baseAtk'
+  | 'baseDef'
+  | 'hpPct'
+  | 'hpFlat'
+  | 'atkPct'
+  | 'atkFlat'
+  | 'defPct'
+  | 'defFlat'
+  | 'er'
+  | 'cr'
+  | 'cd'
+  | 'healing';
+
+/**
+ * Stats that only matter when damage is dealt. `defReduction`, `resReduction` and `dmgReduction`
+ * belong to the enemy, the rest to the attacker. Names follow the wiki's Damage page.
+ */
+export type HitStat =
+  /** Additive bucket of the DMG Bonus multiplier */
+  | 'dmgBonus'
+  /** Every scaling part of the hit is multiplied by (1 + sum) */
+  | 'baseMultiplier'
+  /** Added to the base of normal, amplifying and catalyze hits */
+  | 'flatDmg'
+  /** Added to the EM bonus of reactions */
+  | 'reactionBonus'
+  /** Added to the base of reaction damage */
+  | 'reactionAdditive'
+  /** Lunar and Stellar only: (1 + sum) factor outside the EM bracket */
+  | 'baseDmgBonus'
+  /** Chance of one extra hit per hit of a Moondrift Harmony */
+  | 'extraHitChance'
+  /** Final (1 + sum) factor of direct, amplifying, catalyze, Lunar and Stellar damage */
+  | 'elevation'
+  /** Transformative reactions only crit through these */
+  | 'reactionCr'
+  | 'reactionCd'
+  | 'defIgnore'
+  | 'defReduction'
+  | 'resReduction'
+  | 'dmgReduction';
+
+export type Stat = MemberStat | HitStat;
+
+// Setup
+
+export type Setup = {
+  /** 1-4 members, actions refer to them by index. The first one starts on the field */
+  team: MemberSetup[];
+  enemy: Enemy;
+  /** Sorted by frame */
+  actions: Action[];
+  /** Damage after this frame is not counted, DPS is the total divided by it */
+  duration: Frame;
+};
+
+export type Enemy = {
+  level: number;
+  /** Missing elements have 10% */
+  resistance: Partial<Record<Element, number>>;
+};
+
+export type TalentLevels = { normal: number; skill: number; burst: number };
+
+export type MemberSetup = {
+  characterId: number;
+  /** Travelers only */
+  element?: Element;
+  level: number;
+  ascension: number;
+  constellation: number;
+  /** Without the bonuses from constellations */
+  talents: TalentLevels;
+  weapon: { weaponId: number; level: number; ascension: number; refinement: number };
+  /** At most one per slot */
+  artifacts: ArtifactSetup[];
+  /** Answers to conditions the calculator cannot work out, by the ids the kits read */
+  toggles?: Record<string, boolean>;
+};
+
+/**
+ * Same fields as the inventory, so imported artifacts plug in. Percent substats are in percent
+ * (10.5 is 10.5%), as the inventory stores them.
+ */
+export type ArtifactSetup = Pick<
+  ArtifactProgressEntry,
+  'setId' | 'slot' | 'rarity' | 'level' | 'mainStat' | 'substats'
+>;
+
+// Action space
+
+export type SwapAction = { frame: Frame; type: 'swap'; member: number };
+
+export type AbilityAction = {
+  frame: Frame;
+  type: 'ability';
+  member: number;
+  ability: string;
+  /** One per hit, in hit order */
+  reactions?: (HitReaction | null)[];
+};
+
+export type ReactionAction = {
+  frame: Frame;
+  type: 'reaction';
+  /** A `lunar-crystallize` action is one Moondrift Harmony, which hits three times */
+  reaction: StandaloneReaction | NonDamagingReaction;
+  /** Lunar and Stellar reactions rank several members, the others have one */
+  contributors: number[];
+  /** The element a swirl spreads or a crystallize absorbs */
+  element?: Element;
+  /** Stellar Swirl only */
+  stage?: SwirlStage;
+  /** Swirl and burning can chain into these, Stellar Swirl into melt */
+  chain?: HitReaction;
+};
+
+export type Action = SwapAction | AbilityAction | ReactionAction;
+
+// Definitions
+
+/** What a character's passives and constellations, a weapon or an artifact set bring */
+export type PassiveDef = {
+  effects: EffectDef[];
+  /** Effects that are on from the start */
+  permanent?: string[];
+  listeners?: Listener[];
+};
+
+export type CharacterDef = PassiveDef & { abilities: AbilityDef[] };
+
+// Kits: the hand-written code that turns a build into definitions
+
+export type Party = {
+  elements: Element[];
+  /** Number of Moonsign members */
+  moonsign: number;
+  /** Number of Hexerei members */
+  hexerei: number;
+};
+
+export type KitInput = {
+  party: Party;
+  /** `MemberSetup.toggles`, a missing condition counts as met */
+  toggles: Readonly<Record<string, boolean>>;
+};
+
+export type CharacterKitInput = KitInput & {
+  data: Character;
+  element: Element;
+  /** With the bonuses from constellations */
+  talents: TalentLevels;
+  constellation: number;
+  ascension: number;
+};
+
+export type CharacterKit = (input: CharacterKitInput) => CharacterDef;
+export type WeaponKit = (input: KitInput & { data: Weapon; refinement: number }) => PassiveDef;
+export type SetKit = (input: KitInput & { pieces: number }) => PassiveDef;
+
+export type KitRegistry = {
+  /** By character id */
+  characters: Record<number, { kit: CharacterKit; moonsign?: boolean; hexerei?: boolean }>;
+  /** By weapon id */
+  weapons: Record<number, WeaponKit>;
+  /** By artifact set id */
+  sets: Record<number, SetKit>;
+};
+
+// Events
+
+export type GameEvent =
+  /** Before the damage is calculated, so effects applied now count for this hit */
+  | { type: 'hit'; member: number; hit: HitDef; reaction?: HitReaction }
+  /** After the damage is calculated, so effects applied now miss this hit */
+  | { type: 'damage'; member: number; hit: HitDef; reaction?: HitReaction }
+  | { type: 'reaction'; reaction: Reaction; contributors: number[]; element?: Element }
+  | { type: 'ability'; member: number; ability: string }
+  | { type: 'swap'; from: number; to: number }
+  /** A hit of `member` used a charge of an effect that `source` provides */
+  | { type: 'chargeUsed'; effectId: string; source: number; member: number }
+  /** An effect ran out, used its last charge or was removed. A refresh does not end it */
+  | { type: 'effectEnd'; effectId: string; source: number };
+
+export type ListenerContext = {
+  /** Member whose passive, weapon or set is listening */
+  owner: number;
+  state: Readonly<GameState>;
+  /**
+   * Applies one of the effects defined next to the listener. With `stacks` the effect gets
+   * exactly that many, fractions included
+   */
+  apply(effectId: string, stacks?: number): void;
+  /** Ends an effect of the owner, along with its hits that have not landed */
+  remove(effectId: string): void;
+  /** Makes an active effect of the owner last longer */
+  extend(effectId: string, duration: Frame): void;
+  isActive(effectId: string): boolean;
+  queueHit(hit: HitDef, delay: Frame, label: string): void;
+  /** A reaction the kit causes by itself, as if it was listed as an action */
+  queueReaction(reaction: ReactionAction['reaction'], contributors: number[], delay: Frame): void;
+  /** Runs `run` after `delay` frames */
+  later(delay: Frame, run: (context: ListenerContext) => void): void;
+  /** Adds `amount` (1 by default) to a counter of the owner and returns the new total */
+  count(key: string, amount?: number): number;
+  resetCount(key: string): void;
+  /** True when the cooldown of the owner is ready, which also starts it */
+  offCooldown(key: string, duration: Frame): boolean;
+  warn(message: string): void;
+};
+
+/**
+ * Code that runs when something happens. Nothing is random: chance and crit conditions count as
+ * met whenever the cooldown is ready.
+ */
+export type Listener = {
+  [Type in GameEvent['type']]: {
+    on: Type;
+    run(event: Extract<GameEvent, { type: Type }>, context: ListenerContext): void;
+  };
+}[GameEvent['type']];
+
+export type AbilityDef = {
+  id: string;
+  /** Effect that must be active on the caster. An ability id can have a version with and without */
+  requires?: string;
+  hits: HitDef[];
+  effects: { offset: Frame; effectId: string }[];
+  /**
+   * Frames until a follow-up can start, by the next ability id or `swap`. Unknown without it
+   */
+  frames?: { default: Frame; [next: string]: Frame };
+};
+
+export type HitDef = {
+  /** The hitmark: frames after the cast, or after the effect is applied */
+  offset: Frame;
+  attackType: AttackType;
+  element: Element;
+  scaling: { stat: ScalingStat; multiplier: number }[];
+  /** Damage dealt directly as a Lunar or Stellar reaction: ignores DEF and the DMG Bonus */
+  direct?: LunarStellarReaction;
+  /** Lost if the member is swapped out before it lands */
+  onFieldOnly?: boolean;
+  /** Names a particular hit, so modifiers and listeners can pick it out */
+  tag?: string;
+  /** Elemental gauge units, for the aura layer */
+  gauge?: number;
+  /** For the aura layer */
+  icd?: { tag: string; group: string };
+};
+
+export type EffectTarget = 'self' | 'team' | 'others' | 'onField' | 'offField' | 'enemy';
+
+export type EffectDef = {
+  /** The same id is the same effect, so it refreshes instead of doubling */
+  id: string;
+  appliesTo: EffectTarget;
+  /** Permanent without it */
+  duration?: Frame;
+  /** Each application adds a stack up to this, 1 by default */
+  maxStacks?: number;
+  /** Number of hits it boosts before it ends */
+  charges?: number;
+  modifiers: Modifier[];
+  /**
+   * Hits that belong to the effect, such as a summon's. Applying it again replaces the ones that
+   * have not landed
+   */
+  hits?: HitDef[];
+};
+
+export type Modifier = {
+  stat: Stat;
+  /** A number, or a share of one of the source member's stats */
+  value: number | { fromStat: Stat; ratio: number; cap?: number };
+  /** The value is fixed when the effect is applied */
+  snapshot?: boolean;
+  /** Restricts the modifier to some hits, every given field has to match */
+  only?: {
+    elements?: Element[];
+    attackTypes?: AttackType[];
+    reactions?: Reaction[];
+    tags?: string[];
+  };
+};
+
+// State
+
+export type GameState = {
+  frame: Frame;
+  activeMember: number;
+  effects: ActiveEffect[];
+  /** Hits and effects still to happen */
+  pending: PendingEvent[];
+  /** By member */
+  members: MemberState[];
+};
+
+/** What the listeners of a member remember, by a key they choose */
+export type MemberState = {
+  counters: Record<string, number>;
+  /** Frame each cooldown is ready again */
+  cooldowns: Record<string, Frame>;
+};
+
+export type ActiveEffect = {
+  effectId: string;
+  /** Member whose definition and stats the effect comes from */
+  source: number;
+  start: Frame;
+  /** First frame it is no longer active, Infinity when permanent */
+  end: Frame;
+  stacks: number;
+  chargesLeft?: number;
+  /** Values of the snapshot modifiers, by modifier index */
+  snapshot?: (number | undefined)[];
+};
+
+export type PendingHit = {
+  frame: Frame;
+  member: number;
+  hit: HitDef;
+  label: string;
+  reaction?: HitReaction;
+  /** Set for the hits of an effect */
+  effectId?: string;
+};
+
+export type PendingEffect = { frame: Frame; member: number; effectId: string };
+
+/** A reaction caused by a kit */
+export type PendingReaction = { frame: Frame; reaction: ReactionAction };
+
+export type PendingCallback = {
+  frame: Frame;
+  member: number;
+  run: (context: ListenerContext) => void;
+};
+
+export type PendingEvent = PendingHit | PendingEffect | PendingReaction | PendingCallback;
+
+// Output
+
+export type DamageEvent = {
+  frame: Frame;
+  label: string;
+  /**
+   * Several members share some reactions. `nonCrit` and `crit` are the two numbers the game can
+   * show, `expected` averages them by CRIT Rate
+   */
+  damage: { member: number; nonCrit: number; crit: number; expected: number }[];
+  /** Ids of the effects active at the time, for uptime tracking */
+  activeEffects: string[];
+};
+
+export type SimulationResult = {
+  events: DamageEvent[];
+  totalDamage: number;
+  dps: number;
+  perMember: { characterId: number; damage: number; dps: number; share: number }[];
+  warnings: string[];
+};
