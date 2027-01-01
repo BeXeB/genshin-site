@@ -17,6 +17,8 @@ export type ReadJson = (path: string) => Promise<unknown>;
 export type LoadedTeam = {
   setup: Setup;
   data: GameData;
+  /** Engine warnings of the team, each pointing at its line like the errors */
+  warnings: string[];
   /** Points an error or warning of the engine at the line of the file */
   locate: (message: string) => string;
 };
@@ -51,7 +53,7 @@ export async function loadTeam(
 
   fail(validateSetup(setup, data).map((message) => toError(config, message)));
 
-  const { defs } = buildDefs(setup, data, registry);
+  const { defs, warnings } = buildDefs(setup, data, registry);
   fail(
     config.actions.flatMap((action) => {
       if (action.type !== 'ability') {
@@ -64,7 +66,7 @@ export async function loadTeam(
       return [{ line: action.line, message: `${name} has no ability '${action.ability}'` }];
     })
   );
-  return { setup, data, locate };
+  return { setup, data, warnings: warnings.map(locate), locate };
 }
 
 /** `weapons/<name>.json` of a GOOD weapon key */
@@ -178,7 +180,10 @@ async function resolve(
 }
 
 /** Rewrites the `team[i]` and `actions[i]` places of engine messages to lines */
-function toError({ members, actions }: TeamConfig, message: string): ConfigError {
+function toError({ members, actions, enemyLine }: TeamConfig, message: string): ConfigError {
+  if (message.startsWith('enemy: ')) {
+    return { line: enemyLine, message };
+  }
   const named = message.replace(/\bmember (\d+)\b/g, (text, i) => members[+i]?.name ?? text);
   const action = /^actions\[(\d+)\]: /.exec(named);
   if (action) {

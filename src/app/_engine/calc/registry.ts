@@ -267,7 +267,7 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
     }
     const modelled = entry.constellations ?? 6;
     if (member.constellation > modelled) {
-      warnings.push(`${name}: constellations above C${modelled} are not modelled`);
+      warnings.push(`team[${index}]: constellations above C${modelled} are not modelled`);
     }
     const input = { party };
 
@@ -276,14 +276,14 @@ export function buildDefs(setup: Setup, data: GameData, registry: KitRegistry): 
     if (weaponKit) {
       passives.push(weaponKit({ ...input, data: weapon, refinement: member.weapon.refinement }));
     } else {
-      warnings.push(`${name}: the passive of ${weapon.name} is not modelled`);
+      warnings.push(`team[${index}].weapon: the passive of ${weapon.name} is not modelled`);
     }
     for (const [setId, pieces] of Object.entries(sets)) {
       const setKit = registry.sets[Number(setId)];
       if (setKit) {
         passives.push(setKit({ ...input, pieces }));
       } else if (pieces >= 2) {
-        warnings.push(`${name}: the bonus of artifact set ${setId} is not modelled`);
+        warnings.push(`team[${index}]: the bonus of artifact set ${setId} is not modelled`);
       }
     }
     passives.push(...resonances[index]);
@@ -323,6 +323,10 @@ export function simulateTeam(
     throw new Error(errors.join('\n'));
   }
   const { defs, warnings } = buildDefs(setup, data, registry);
+  const names = setup.team.map((member) => data.characters[member.characterId].profile.name);
+  const named = warnings.map((warning) =>
+    warning.replace(/^team\[(\d+)\](?:\.weapon)?: /, (_, i: string) => `${names[+i]}: `)
+  );
   const result = simulate(setup, data, defs);
-  return { ...result, warnings: [...warnings, ...result.warnings] };
+  return { ...result, warnings: [...named, ...result.warnings] };
 }

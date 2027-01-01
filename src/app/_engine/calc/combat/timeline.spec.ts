@@ -358,13 +358,23 @@ describe('runTimeline', () => {
       effects: [buff('turret', { duration: 1000, modifiers: [], hits: [hit(100)] })],
     });
 
-    it('ends at the last hit of the last cast, after its hitlag', () => {
+    it('ends one frame after the last hit of the last cast, after its hitlag', () => {
       const { log, duration } = runTimeline(open([cast('summon'), cast('attack')]), [def]);
       const frames = entries(log, 'hit').map((e) => e.frame);
 
       expect(frames.length).toBe(2);
-      expect(duration).toBe(frames[1]);
+      expect(duration).toBe(frames[1] + 1);
       expect(duration).toBeGreaterThan(41);
+    });
+
+    it('counts the same hits when that duration is set explicitly', () => {
+      const actions = [cast('attack')];
+      const derived = runTimeline(open(actions), [def]);
+      const explicit = runTimeline({ ...open(actions), duration: derived.duration }, [def]);
+
+      expect(entries(derived.log, 'hit').length).toBe(2);
+      expect(entries(explicit.log, 'hit').length).toBe(2);
+      expect(explicit.warnings).toEqual([]);
     });
 
     it('includes what comes in during a trailing wait', () => {
@@ -391,7 +401,7 @@ describe('runTimeline', () => {
       );
 
       expect(landed).toEqual([6]);
-      expect(duration).toBe(6);
+      expect(duration).toBe(7);
     });
   });
 

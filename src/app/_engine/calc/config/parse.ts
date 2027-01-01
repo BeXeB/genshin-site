@@ -49,6 +49,8 @@ export type ConfigAction = { line: number } & (
 
 export type TeamConfig = {
   enemy: { level: number; resistance: Partial<Record<Element, number>> };
+  /** Where the enemy level was written, for the errors the engine finds in it */
+  enemyLine: number;
   members: ConfigMember[];
   actions: ConfigAction[];
 };
@@ -92,6 +94,7 @@ class Parser {
   private section?: Section;
   private readonly seen = new Set<Section>();
   private enemyLevel?: number;
+  private enemyLine = 0;
   private readonly resistance: Partial<Record<Element, number>> = {};
   private readonly members: MemberDraft[] = [];
   private readonly nodes: Node[] = [];
@@ -130,6 +133,7 @@ class Parser {
     return {
       config: {
         enemy: { level: this.enemyLevel!, resistance: this.resistance },
+        enemyLine: this.enemyLine,
         members,
         actions,
       },
@@ -177,6 +181,7 @@ class Parser {
         return this.fail(`the enemy level is already set`);
       }
       this.enemyLevel = this.whole(args[1], 'the enemy level');
+      this.enemyLine = this.line;
     } else if (keyword === 'resistance') {
       if (args.length !== 2) {
         return this.fail('expected: resistance <element> <percent>');

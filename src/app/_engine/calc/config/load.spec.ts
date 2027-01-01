@@ -98,5 +98,14 @@ describe('loadTeam', () => {
     expect(await failure(TEAM.replace('Columbina skill', 'Columbina n9'))).toEqual([
       "x.team:17: Columbina has no ability 'n9'",
     ]);
+    expect(await failure(TEAM.replace('enemy level 100', 'enemy level 0'))).toEqual([
+      'x.team:2: enemy: level must be a positive whole number',
+    ]);
+  });
+
+  it('returns the warnings of the team at their lines', async () => {
+    const { warnings } = await load(TEAM);
+
+    expect(warnings).toContain("x.team:7: illuga: the passive of Dragon's Bane is not modelled");
   });
 });

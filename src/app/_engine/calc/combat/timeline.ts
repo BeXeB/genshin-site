@@ -225,6 +225,8 @@ class Timeline {
   };
   /** The queued hits of the last ability cast, whose landing ends a derived damage window */
   private lastHits: PendingEvent[] = [];
+  /** The frame of the last hit or reaction processed, which a derived damage window must include */
+  private lastDamage: Frame = 0;
   /** A hit of the last cast is being processed */
   private landing = false;
 
@@ -312,8 +314,8 @@ class Timeline {
     while (this.lastHits.some((hit) => this.state.pending.includes(hit))) {
       this.advance(this.state.pending[0].frame);
     }
-    // a window of 0 frames would divide the damage by nothing
-    return Math.max(this.state.frame, 1);
+    // the last damage counts on its own frame, so the window runs one frame past it
+    return Math.max(this.state.frame, this.lastDamage + 1);
   }
 
   private advance(until: Frame): void {
@@ -366,6 +368,9 @@ class Timeline {
   }
 
   private process(event: PendingEvent): void {
+    if ('hit' in event || 'reaction' in event) {
+      this.lastDamage = this.state.frame;
+    }
     if ('run' in event) {
       event.run(this.context(event.member));
     } else if ('reaction' in event) {
