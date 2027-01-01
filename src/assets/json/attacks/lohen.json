@@ -1,0 +1,242 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03A": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03A_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03B": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03B_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03C": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03C_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05A": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05A_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05B": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05B_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "Attack": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Lohen_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Lohen_FallingAnthem#2": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Lohen_ElementalArt_Raid_QuestSneakLE": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttackA": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttackA_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttackB": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttackB_Enhanced": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lohen_ElementalArt",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FirstAttack": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "LastAttack": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Lohen_ElementalArt_Raid_Attack_01": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Raid"
+        },
+        "Lohen_ElementalArt_Raid_Attack_02": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Raid"
+        },
+        "Lohen_ElementalArt_Raid_Attack_03": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Raid"
+        },
+        "Lohen_ElementalArt_Raid_Attack_04": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Raid"
+        },
+        "UNIQUE_Lohen_ElementalArt_GrandHandler": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "cryo",
+            "key": "ElementalBall_GenerateEnergy"
+        }
+    ]
+}

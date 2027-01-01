@@ -1,0 +1,198 @@
+{
+    "attacks": {
+        "Avatar_Venti_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Venti_ShootArrow_Enchanted_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Venti_ShootArrow_Enchanted_WithoutWind": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Venti",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Venti_Talnet_ShootArrow_Enchanted_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Venti_Talnet_ShootArrow_Enchanted_WithoutWind": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "Venti",
+            "icdTag": "ExtraAttack"
+        },
+        "Bullet_Venti_Constellation01_Arrow": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Venti_Hexenzirkel_Constellation01",
+            "icdTag": "Hexenzirkel_Constellation01_Wind"
+        },
+        "Bullet_Venti_Constellation01_Arrow_Electric": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Venti_Hexenzirkel_Constellation01",
+            "icdTag": "Hexenzirkel_Constellation01_Electric"
+        },
+        "Bullet_Venti_Constellation01_Arrow_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Venti_Hexenzirkel_Constellation01",
+            "icdTag": "Hexenzirkel_Constellation01_Fire"
+        },
+        "Bullet_Venti_Constellation01_Arrow_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Venti_Hexenzirkel_Constellation01",
+            "icdTag": "Hexenzirkel_Constellation01_Ice"
+        },
+        "Bullet_Venti_Constellation01_Arrow_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Venti_Hexenzirkel_Constellation01",
+            "icdTag": "Hexenzirkel_Constellation01_Water"
+        },
+        "Bullet_Venti_HexenzirkelArrow_Burst_01": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Hexenzirkel_NormalAttack"
+        },
+        "Bullet_Venti_HexenzirkelArrow_Burst_02": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Hexenzirkel_NormalAttack"
+        },
+        "Bullet_Venti_HexenzirkelArrow_Burst_03": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Hexenzirkel_NormalAttack"
+        },
+        "Bullet_Venti_HexenzirkelArrow_Burst_04": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Hexenzirkel_NormalAttack"
+        },
+        "Bullet_Venti_HexenzirkelArrow_Burst_05": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Hexenzirkel_NormalAttack"
+        },
+        "Bullet_Venti_HexenzirkelArrow_Burst_06": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Hexenzirkel_NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Hurricane_Mix_Detect": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Hurricane_Mix_Electric_Damage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "Elemental_Burst_Electric"
+        },
+        "Hurricane_Mix_Fire_Damage": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "Elemental_Burst_Fire"
+        },
+        "Hurricane_Mix_Ice_Damage": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "Elemental_Burst_Ice"
+        },
+        "Hurricane_Mix_Water_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "Elemental_Burst_Water"
+        },
+        "UNIQUE_Hurricane_WindZone": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Venti",
+            "icdTag": "Elemental_Burst_Wind"
+        },
+        "WindBlade_Land_Timer": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "WindBlade_Land_Timer_Constellation_2": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "WindBlade_Timer_1": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "anemo",
+            "key": "WindBladeElementBall_Base"
+        },
+        {
+            "count": 3,
+            "element": "anemo",
+            "key": "WindBladeLand_ElementBall_Base"
+        }
+    ]
+}

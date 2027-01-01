@@ -1,0 +1,177 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05A": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05A_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05B": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05B_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK06": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK06_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Hutao_CrimsonPlum": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Hutao_ExtraAttack_Bullet": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Pole_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Hutao_ExtraAttack_CrimsonPlum_Bullet": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Pole_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Hutao_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Hutao_FallingAnthem#2": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Hutao_VermilionBite": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Hutao_CrimsonPlum_Debuff": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "pyro",
+            "key": "Hutao_DropBall_Handler"
+        },
+        {
+            "count": 1,
+            "element": "pyro",
+            "key": "Hutao_DropBall_Handler"
+        }
+    ]
+}

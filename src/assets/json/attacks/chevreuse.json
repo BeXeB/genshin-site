@@ -1,0 +1,144 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Chevreuse_ExtraAttack_Bullet": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Avatar_Pole_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Chevreuse_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chevreuse_ElementalBurst_Gadget_Attack1": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chevreuse_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Chevreuse_ElementalBurst_Gadget_Attack2": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chevreuse_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Chevreuse_ElementalBurst_Gadget_Attack4": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chevreuse_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Chevreuse_ElementalBurst_Gadget_Attack6": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chevreuse_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Chevreuse_ElementalBurst_Gadget_Attack8": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Chevreuse_ElementalBurst",
+            "icdTag": "Elemental_Burst"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "LifeTime": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "SkillObj_Chevreuse_ElementalBurst_Material": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Skillobj_Chevreuse_ElementalArt_Bullet0_Material": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Skillobj_Chevreuse_ElementalArt_Bullet1_Material": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Skillobj_Chevreuse_ElementalArt_Bullet2_Material": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Timer": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Extra"
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "pyro",
+            "key": "Ball"
+        }
+    ]
+}

@@ -1,0 +1,114 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Dori_ElementalArt_Bullet_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Dori_ElementalArt_Constellation_Bullet_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Constellation_2"
+        },
+        "Avatar_Dori_ElementalArt_SubBullet_Material": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Dori_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ConnectAvatar_Damage_Handler": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Dori_Elemental_Burst",
+            "icdTag": "Dori_ChargingStation"
+        },
+        "ConnectAvatar_Damage_Handler#2": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Dori_Elemental_Burst",
+            "icdTag": "Elemental_Burst"
+        },
+        "ExtraAttack1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "electro",
+            "key": "Ball"
+        },
+        {
+            "count": 1,
+            "element": "electro",
+            "key": "UNIQUE_SubBullet_Ball"
+        }
+    ]
+}

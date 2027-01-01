@@ -1,0 +1,205 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Sayu_ElementalArt_Bullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Wind"
+        },
+        "Avatar_Sayu_ElementalArt_Click": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_ElementalArt_Hold_Strike": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_ElementalArt_Hold_Strike#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_ElementalArt_Hold_Strike#3": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_ElementalArt_Hold_Strike#4": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_ElementalArt_Hold_Strike#5": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_ElementalArt_Roll_Bullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Wind"
+        },
+        "Avatar_Sayu_ElementalArt_Roll_Bullet#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Fire"
+        },
+        "Avatar_Sayu_ElementalArt_Roll_Bullet#3": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Water"
+        },
+        "Avatar_Sayu_ElementalArt_Roll_Bullet#4": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Electric"
+        },
+        "Avatar_Sayu_ElementalArt_Roll_Bullet#5": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_Ice"
+        },
+        "Avatar_Sayu_ElementalBurst_Phantom_Attack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Sayu_ElementalBurst_Strike": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sayu_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Mix_To_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Mix_To_Froze": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Mix_To_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Sayu_ElementalArt_Mix_Detect": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "anemo",
+            "key": "UNIQUE_Roll_DropBall"
+        },
+        {
+            "count": 2,
+            "element": "anemo",
+            "key": "UNIQUE_Strike_DropBall"
+        }
+    ]
+}

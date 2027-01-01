@@ -1,0 +1,74 @@
+{
+    "attacks": {
+        "Avatar_Yoimiya_ElementalArt": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Yoimiya_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Yoimiya_Arrow_NoFire_Material": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Yoimiya_Arrow_WithFire_Material": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Yoimiya_Arrow_WithFire_Material#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Yoimiya_ElementalBurst_Material": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Bullet_Yoimiya_GoldFish_Material": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Avatar_Yoimiya_ElementalBurst_BombAttackEvent": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "pyro",
+            "key": "Ball"
+        }
+    ]
+}

@@ -1,0 +1,109 @@
+{
+    "attacks": {
+        "Avatar_Fischl_ExtraAttack_WithoutElement_Hit": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Fischl_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Fischl_ProudSkill_ElementReactionAttackThunder": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": ""
+        },
+        "Avatar_Fischl_Talent_A_NormalAttack_Hit": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Fischl_Talent_D_Crow_NormalAttack_01": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Fischl_Talent_ElementReactionAttackThunder_Hit": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": ""
+        },
+        "Avatar_Fischl_Talent_ExteaAttackThunder_Hit": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "CrowQueen_DoAttack_Normaol_01": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": "Elemental_Burst"
+        },
+        "CrowQueen_DoAttack_Once": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 2.0,
+            "icdGroup": "Fischl",
+            "icdTag": "Elemental_Burst"
+        },
+        "DoAttack": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FirstAttack": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": "Elemental_Art"
+        },
+        "Normal_SummonAttack": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": ""
+        },
+        "Talent_B_SummonAttack": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Fischl",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "electro",
+            "key": "AttackElementBall"
+        }
+    ]
+}

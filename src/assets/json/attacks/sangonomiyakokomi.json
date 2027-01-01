@@ -1,0 +1,95 @@
+{
+    "attacks": {
+        "Avatar_Kokomi_ElementalBurst_Initiate": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kokomi_ExtraAttack_Initiate": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kokomi_FallingAnthem": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kokomi_NormalAttack_Bullet_1_Burst_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Kokomi_Water_Damage"
+        },
+        "Avatar_Kokomi_NormalAttack_Bullet_1_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Kokomi_Water_Damage"
+        },
+        "Avatar_Kokomi_NormalAttack_Bullet_2_Burst_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Kokomi_Water_Damage"
+        },
+        "Avatar_Kokomi_NormalAttack_Bullet_2_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Kokomi_Water_Damage"
+        },
+        "Avatar_Kokomi_NormalAttack_Bullet_3_Burst_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Kokomi_Water_Damage"
+        },
+        "Avatar_Kokomi_NormalAttack_Bullet_3_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Kokomi_Water_Damage"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Kokomi_ElementalArt_Gadget_Controller": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Kokomi_NormalAttack_Bullet_Bounce": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "hydro",
+            "key": "Avatar_Kokomi_ElementalArt_ElemBall"
+        }
+    ]
+}

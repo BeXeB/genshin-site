@@ -1,0 +1,193 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK01_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_01_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_02_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK05_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATKExtra01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "ATKExtra01_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "ATKExtra02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "ATKExtra02_FL": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ExtraAttack",
+            "icdTag": "ExtraAttack"
+        },
+        "Avatar_Alhatham_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Alhatham_FallingAnthem#2": {
+            "blunt": true,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Alhatham_ForlornLotus_Attack_LV1": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ForlornLotus",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Alhatham_ForlornLotus_Attack_LV2_Helper": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ForlornLotus",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Alhatham_ForlornLotus_Attack_LV3_Helper": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Alhatham_ForlornLotus",
+            "icdTag": "Elemental_Art"
+        },
+        "ElementalArt_Damage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ElementalArt_Damage_Custom": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "SkillObj_Alhatham_ElementalBurst_Dummy": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "dendro",
+            "key": "DropBall_Base"
+        }
+    ]
+}

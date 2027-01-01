@@ -1,0 +1,109 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Kinich_EArt_Bullet_Final": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Kinich_Eart_Final_Bullet",
+            "icdTag": "Kinich_Eart_Final_Bullet"
+        },
+        "Avatar_Kinich_EArt_Bullet_Normal": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Kinich_Eart_Normal_Bullet",
+            "icdTag": "Kinich_Eart_Normal_Bullet"
+        },
+        "Avatar_Kinich_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Ex_Attack": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack1": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack2": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Kinich_Burst_Laser_Bullet": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Kinich_ElementalBurst_PixelDragon_Driver": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Kinich_HookMoveAttack": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "dendro",
+            "key": "Kinich_ElemBall"
+        }
+    ]
+}

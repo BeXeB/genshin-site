@@ -1,0 +1,95 @@
+{
+    "attacks": {
+        "Avatar_Vesna_ElementalArt": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Vesna_ElementalArt_Start"
+        },
+        "Avatar_Vesna_ElementalArt_A_Bullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Vesna_MagicSword",
+            "icdTag": "Vesna_ElementalArt"
+        },
+        "Avatar_Vesna_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Vesna_FallingAnthem#2": {
+            "blunt": true,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage#2": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "SkillObj_Vesna_MagicSword_Small": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Vesna_MagicSword",
+            "icdTag": "Vesna_ElementalArt"
+        },
+        "Vesna_ElementalArt_B_AttackEfff": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Vesna_MagicSword",
+            "icdTag": "Vesna_ElementalArt"
+        },
+        "Vesna_MagicSword_Big_02_Damage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Vesna_MagicSword",
+            "icdTag": "Vesna_ElementalArt"
+        },
+        "Vesna_MagicSword_Big_02_Damage#2": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Vesna_MagicSword_Big_03_Handler": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Vesna_MagicSword_Big_03_Handler#2": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "anemo",
+            "key": "Vesna_DropElemBall"
+        }
+    ]
+}

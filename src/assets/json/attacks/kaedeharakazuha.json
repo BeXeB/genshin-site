@@ -1,0 +1,233 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_1": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Kazuha_ElementalArt_FallingAttack_LoopDamage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_MistStrike_Electric": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_MistStrike_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_MistStrike_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_MistStrike_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_MistStrike_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_Strike_Damage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_ElementalBurst_Strike_Mix": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_EmptyJump_MixDetect": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_EmptyJump_Strike": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_FallingAnthem#2": {
+            "blunt": true,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_FlyAway_MixDetect": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_FlyAway_Strike": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_NormalAttack_05_Damage01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Kazuha_NormalAttack_05_Damage02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Kazuha_NormalAttack_05_Damage03": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Kazuha_PermanentSkill_1_ExtraDamage": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_PermanentSkill_1_ExtraDamage#2": {
+            "blunt": true,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_PermanentSkill_1_ExtraDamage#3": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Kazuha_PermanentSkill_1_ExtraDamage#4": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack_1": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Kauzha_ElementalArt_FallingAttack_WindZone_AttackTag": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Kazuha_ElementalBurst_Mix_Detect": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "anemo",
+            "key": "Avatar_Kazuha_ElementalArt_DropBall"
+        },
+        {
+            "count": 4,
+            "element": "anemo",
+            "key": "Avatar_Kazuha_ElementalArt_DropBall"
+        }
+    ]
+}

@@ -1,0 +1,142 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_1": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "AfterChangeAvatar_Attack_Local": {
+            "blunt": false,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Chiori_ElementArt",
+            "icdTag": "Chiori_ElementArt"
+        },
+        "Avatar_Chiori_FallingAnthem": {
+            "blunt": true,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Chiori_NormalAttack_04_Damage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Bullet_Chiori_ElementalBurst_RockBomb": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chiori_ElementalBurst_Start": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Chiori_Turret_Attack_OnTarget_Constellation_OnGadget": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Chiori_ElementArt",
+            "icdTag": "Chiori_ElementArt"
+        },
+        "Chiori_Turret_Attack_OnTarget_Constellation_OnMonster": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Chiori_ElementArt",
+            "icdTag": "Chiori_ElementArt"
+        },
+        "Chiori_Turret_Attack_OnTarget_OnGadget": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Chiori_ElementArt",
+            "icdTag": "Chiori_ElementArt"
+        },
+        "Chiori_Turret_Attack_OnTarget_OnMonster": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Chiori_ElementArt",
+            "icdTag": "Chiori_ElementArt"
+        },
+        "ElementalArt_Blink_Attack_Start": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "Chiori_ElementArt",
+            "icdTag": "Chiori_ElementArt"
+        },
+        "ExtraAttack_1": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ExtraAttack_2": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "geo",
+            "key": "Avatar_Chiori_ElementalArt_DropBall"
+        },
+        {
+            "count": 1,
+            "element": "geo",
+            "key": "Avatar_Chiori_ElementalArt_DropBall"
+        }
+    ]
+}

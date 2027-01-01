@@ -1,0 +1,142 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03_02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Nefer_FallingAnthem": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Nefer_ExtraAttack",
+            "icdTag": "Nefer_ExtraAttack"
+        },
+        "ExtraAttack_MoonLight_01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Nefer_ExtraAttack"
+        },
+        "ExtraAttack_MoonLight_02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Nefer_ExtraAttack"
+        },
+        "ExtraAttack_MoonLight_02_C6": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack_MoonLight_Shadow_AttackBox_01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack_MoonLight_Shadow_AttackBox_02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ExtraAttack_MoonLight_Shadow_AttackBox_03": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Nefer_Constellation_6_AttackBox": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Nefer_ElementalArt_Buff_Start": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ElementalArt"
+        },
+        "Nefer_ElementalBurst_Attacker_Atk01_AttackBox": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Nefer_ElementalBurst"
+        },
+        "Nefer_ElementalBurst_Attacker_AtkEnd_AttackBox": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Nefer_ElementalBurst"
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "dendro",
+            "key": "Nefer_ElementalArt_DropBall"
+        },
+        {
+            "count": 3,
+            "element": "dendro",
+            "key": "Nefer_ElementalArt_DropBall"
+        }
+    ]
+}

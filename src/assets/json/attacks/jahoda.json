@@ -1,0 +1,144 @@
+{
+    "attacks": {
+        "Avatar_Jahoda_ElementalArt_Second_Attack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Jahoda_ElementalBurst": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Jahoda_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Jahoda_ElementalArt_Attack": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#2": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#3": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#4": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#5": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_Constellation_1",
+            "icdTag": "Jahoda_Constellation_1"
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#6": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_Constellation_1",
+            "icdTag": "Jahoda_Constellation_1"
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#7": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_Constellation_1",
+            "icdTag": "Jahoda_Constellation_1"
+        },
+        "Bullet_Jahoda_ElementalArt_Attack#8": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_Constellation_1",
+            "icdTag": "Jahoda_Constellation_1"
+        },
+        "Bullet_Jahoda_ShootArrow_Enchanted_WithWind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Jahoda_ShootArrow_Enchanted_WithoutWind": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Jahoda_ElementTank_BurstType_GiveElectric": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_ElementBurst",
+            "icdTag": "Jahoda_ElementBurst"
+        },
+        "Jahoda_ElementTank_BurstType_GiveFire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_ElementBurst",
+            "icdTag": "Jahoda_ElementBurst"
+        },
+        "Jahoda_ElementTank_BurstType_GiveIce": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_ElementBurst",
+            "icdTag": "Jahoda_ElementBurst"
+        },
+        "Jahoda_ElementTank_BurstType_GiveWater": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Jahoda_ElementBurst",
+            "icdTag": "Jahoda_ElementBurst"
+        },
+        "Jahoda_ElementalArt_Empty_Attack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "anemo",
+            "key": "ElementalBall_GenerateEnergy"
+        }
+    ]
+}

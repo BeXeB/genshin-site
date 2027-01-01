@@ -1,0 +1,116 @@
+{
+    "attacks": {
+        "AttackDriver": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art_1"
+        },
+        "Avatar_Mizuki_ElementalArt_WindAttack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Mizuki_ElementalBurst_DreamGadget_WindAttack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Mizuki_ExtraAttack_Initiate": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Mizuki_FallingAnthem": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Mizuki_NormalAttack_Bullet_1_Damage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Mizuki_NormalAttack"
+        },
+        "Avatar_Mizuki_NormalAttack_Bullet_2_Damage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Mizuki_NormalAttack"
+        },
+        "Avatar_Mizuki_NormalAttack_Bullet_3_Damage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Mizuki_NormalAttack"
+        },
+        "Driver": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Mizuki_Eart_Attack",
+            "icdTag": "Elemental_Art"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "MizukiExtraProudSkillAttackOnMonster": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "MizukiTalent_1_EnhancedOnmonsterAttacker": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "MizukiTalent_1_EnhancedOnmonsterAttackerStar": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Mizuki_Burst_DriverSelf": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Mizuki_Flow_Driver": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "anemo",
+            "key": "Mizuki_ElemBall"
+        }
+    ]
+}

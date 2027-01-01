@@ -1,0 +1,81 @@
+{
+    "attacks": {
+        "Avatar_Collei_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Collei_ElementalArt_Bullet": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Collei_Boomerang_Back",
+            "icdTag": "Elemental_Art"
+        },
+        "Bullet_Collei_ElementalArt_Bullet#2": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Collei_Boomerang_Go",
+            "icdTag": "Elemental_Art"
+        },
+        "Bullet_Collei_ShootArrow_WithGrass": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Collei_ShootArrow_WithoutGrass": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Collei_ElementalBurst_Dummy_Cat_LifeTime": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Collei_Elemental_Burst",
+            "icdTag": "Elemental_Burst"
+        },
+        "Collei_ElementalBurst_Dummy_Cat_LifeTime#2": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "UNIQUE_Collei_ElementalArt_Dummy_AutoAttack": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Collei_Dummy_AutoAttack"
+        },
+        "UNIQUE_Collei_ElementalBurst_Dummy_LifeTime": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Collei_Elemental_Burst",
+            "icdTag": "Elemental_Burst"
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "dendro",
+            "key": "Bullet_ElemBall_Drop"
+        }
+    ]
+}

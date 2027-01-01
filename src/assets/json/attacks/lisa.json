@@ -1,0 +1,147 @@
+{
+    "attacks": {
+        "Avatar_Lisa_Attack01": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lisa_Electric_Damage"
+        },
+        "Avatar_Lisa_Attack02": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lisa_Electric_Damage"
+        },
+        "Avatar_Lisa_Attack03": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lisa_Electric_Damage"
+        },
+        "Avatar_Lisa_Attack04": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lisa_Electric_Damage"
+        },
+        "Avatar_Lisa_ExtraAttack_Damage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Lisa_FallingAnthem": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Lisa_FlickerWaveDamage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lisa_Electric_Damage"
+        },
+        "Avatar_Lisa_PierceLightning": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Lisa_Lightning_Attack01_Retreat": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Lisa_Lightning_Attack02_Retreat": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Lisa_Lightning_Attack03_Retreat": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Lisa_Lightning_Attack04_Retreat": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "PierceLightning_Ball_Damage": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "ThunderFall_Damage_0": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ThunderFall_Damage_1": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ThunderFall_Damage_2": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "ThunderFall_Damage_3": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 1,
+            "element": "electro",
+            "key": "Ball"
+        },
+        {
+            "count": 5,
+            "element": "electro",
+            "key": "Lisa_ThunderFall_GenerateEelmentBall"
+        },
+        {
+            "count": 5,
+            "element": "electro",
+            "key": "ThunderFall_ElementBall_1"
+        }
+    ]
+}

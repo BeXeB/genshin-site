@@ -1,0 +1,93 @@
+{
+    "attacks": {
+        "Avatar_Baizhuer_Attack01": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Baizhuer_Attack02": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Baizhuer_Attack03": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Baizhuer_Attack04": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Baizhuer_ElementalArt_Bullet_01_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Baizhuer_ElementalArt",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Baizhuer_ElementalArt_Bullet_03_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Baizhuer_Talent",
+            "icdTag": "Elemental_Art"
+        },
+        "Avatar_Baizhuer_ElementalBurst_Bullet_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Baizhuer_ExtraAttack_Delay_Damage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Baizhuer_FallingAnthem": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Baizhuer_ElementalBurst_Attack": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "dendro",
+            "key": "Ball"
+        },
+        {
+            "count": 1,
+            "element": "dendro",
+            "key": "Ball"
+        }
+    ]
+}

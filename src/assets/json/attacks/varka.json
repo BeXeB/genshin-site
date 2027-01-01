@@ -1,0 +1,95 @@
+{
+    "attacks": {
+        "Varka_ElementalArt_Attack": {
+            "blunt": true,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_ElementalBurst_Attack1": {
+            "blunt": true,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_ElementalBurst_Attack1#2": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_ElementalBurst_Attack1#3": {
+            "blunt": true,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_ElementalBurst_Attack1#4": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_ElementalBurst_Attack1#5": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_ElementalBurst_Attack2": {
+            "blunt": true,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_Special_ElementalArt_Attack": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_Special_ElementalArt_Attack#2": {
+            "blunt": true,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_Special_ElementalArt_Attack#3": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_Special_ElementalArt_Attack#4": {
+            "blunt": true,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Varka_Special_ElementalArt_Attack_Delay": {
+            "blunt": true,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 6,
+            "element": "anemo",
+            "key": "Ball"
+        }
+    ]
+}

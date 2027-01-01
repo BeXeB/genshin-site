@@ -1,0 +1,61 @@
+{
+    "attacks": {
+        "Attack04_Timer": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Barbara_Water_Damage"
+        },
+        "Avatar_Barbara_ExtraAttack_Damage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Barbara_FallingAnthem": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Eff_Barbara_Attack01": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Barbara_Water_Damage"
+        },
+        "Eff_Barbara_Attack02": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Barbara_Water_Damage"
+        },
+        "Eff_Barbara_Attack03": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Barbara_Water_Damage"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "WetShiled_Impact": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Art"
+        }
+    },
+    "particles": []
+}

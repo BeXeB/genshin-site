@@ -1,0 +1,221 @@
+{
+    "attacks": {
+        "ATK01": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02A": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK02B": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03A": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK03B": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "ATK04": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Attack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        },
+        "Attack#2": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Electric": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Electric#2": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Electric_Extra": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Electric_Extra#2": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Fire": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Fire#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Fire_Extra": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Fire_Extra#2": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Ice": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Ice#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Ice_Extra": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Ice_Extra#2": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Water": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Water#2": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Water_Extra": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Water_Extra#2": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt_Mix",
+            "icdTag": "Lanyan_ElementalArt_Mix"
+        },
+        "Avatar_Lanyan_ElementalArt_Bullet_Wind": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Lanyan_ElementalArt",
+            "icdTag": "Lanyan_ElementalArt"
+        },
+        "Avatar_Lanyan_ElementalArt_Jump": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.04,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Lanyan_FallingAnthem": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "First_Attack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Last_Attack": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "ExtraAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "anemo",
+            "key": "Lanyan_ElementalArt_ElementalBall"
+        }
+    ]
+}

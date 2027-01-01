@@ -1,0 +1,81 @@
+{
+    "attacks": {
+        "Avatar_Linnea_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Linnea_ShootArrow_Enhanced_WithElement": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Linnea_ShootArrow_Enhanced_WithoutElement": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Linnea_ShootArrow_Special": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Linnea_Partner_AttackSkill_01_Damage_01": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "default"
+        },
+        "Linnea_Partner_AttackSkill_01_Damage_02": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "default"
+        },
+        "Linnea_Partner_AttackSkill_02_Damage": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Linnea_Partner_AttackSkill_02_Damage_Mine": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Linnea_Partner_AttackSkill_03_Attack_Damage": {
+            "blunt": true,
+            "element": "geo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "geo",
+            "key": "UNIQUE_Linnea_GenerateElemBall"
+        }
+    ]
+}

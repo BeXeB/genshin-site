@@ -1,0 +1,123 @@
+{
+    "attacks": {
+        "Avatar_Klee_Constellation_Explode": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Klee_ElementalBurst_CreateFunnel": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Klee_Elemental_Burst_Explode": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Klee_ExtraAttack_Clover_Bullet": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Klee_ExtraAttack_Clover_Bullet_Auto_01": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Klee_FallingAnthem": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Klee_Mine": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        },
+        "Avatar_Klee_NoarmalAttack_01_Damage": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        },
+        "Avatar_Klee_NoarmalAttack_02_Damage": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        },
+        "Avatar_Klee_NoarmalAttack_03_Damage": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        },
+        "Constellation_4_BoomBoom": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Constellation_4_BoomBoom_Hexenzirkel": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Jumping_Drug_Explode": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        },
+        "Jumping_Drug_Explode2": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        },
+        "Jumping_Drug_Explode3": {
+            "blunt": true,
+            "element": "pyro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": "Klee_Fire_Damage"
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "pyro",
+            "key": "Jumping_Drug_ElementBall"
+        }
+    ]
+}

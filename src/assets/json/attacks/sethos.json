@@ -1,0 +1,81 @@
+{
+    "attacks": {
+        "Avatar_Sethos_ElementalArt": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Sethos_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Sethos_ShootArrow_Enchanted_WithoutElec": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Sethos_ShootArrow_Lightning": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Sethos_ShootArrow_Lightning_Burst_01": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lightning_Burst"
+        },
+        "Bullet_Sethos_ShootArrow_Lightning_Burst_02": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lightning_Burst"
+        },
+        "Bullet_Sethos_ShootArrow_Lightning_Burst_03": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lightning_Burst"
+        },
+        "Bullet_Sethos_ShootArrow_Lightning_Burst_04": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Lightning_Burst"
+        },
+        "Bullet_Sethos_ShootArrow_WithElec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "electro",
+            "key": "Ball"
+        }
+    ]
+}

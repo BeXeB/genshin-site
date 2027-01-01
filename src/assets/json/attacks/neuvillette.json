@@ -1,0 +1,116 @@
+{
+    "attacks": {
+        "Attack03_TriggerStrike": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_NormalAttack"
+        },
+        "Avatar_Neuvillette_Attack01": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_NormalAttack"
+        },
+        "Avatar_Neuvillette_Attack02": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_NormalAttack"
+        },
+        "Avatar_Neuvillette_Constellation_6_Bullet": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_ExtraAttack_Constellation"
+        },
+        "Avatar_Neuvillette_ElementalArt": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Neuvillette_ElementalArt_Arkhe_DelayStrike": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Neuvillette_ElementalBurst_Strike_Once": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_ElementalBurst"
+        },
+        "Avatar_Neuvillette_ElementalBurst_Strike_Thrice": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_ElementalBurst"
+        },
+        "Avatar_Neuvillette_ElementalBurst_Strike_Twice": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_ElementalBurst"
+        },
+        "Avatar_Neuvillette_ExtraAttack_Attack_Gadget": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_ExtraAttack"
+        },
+        "Avatar_Neuvillette_ExtraAttack_Attack_Gadget#2": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 2.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Neuvillette_ExtraAttack_Attack_Unready": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Neuvillette_FallingAnthem": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Trigger_Ending_OnGadget": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Neuvillette_ExtraAttack"
+        }
+    },
+    "particles": [
+        {
+            "count": 4,
+            "element": "hydro",
+            "key": "Avatar_Neuvillette_ElementalArt_DropBall"
+        }
+    ]
+}

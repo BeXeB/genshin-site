@@ -1,0 +1,81 @@
+{
+    "attacks": {
+        "Avatar_Olorun_ElementalBurst_CreateGadget": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Olorun_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Olorun_SelectedMonster_Thunder": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "default"
+        },
+        "Avatar_Olorun_SelectedMonster_Thunder_Constellation": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "default"
+        },
+        "Bullet_Olorun_ElementalArt": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "default"
+        },
+        "Bullet_Olorun_ShootArrow_Enchanted_WithoutElec": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Olorun_ShootArrow_WithElec": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Trap_Boom": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Olorun_ElementalBurst",
+            "icdTag": "Olorun_ElementalBurst"
+        },
+        "Trap_Boom_Rotate": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Olorun_ElementalBurst",
+            "icdTag": "Olorun_ElementalBurst"
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "electro",
+            "key": "Avatar_Olorun_ElementalArt_DropBall"
+        }
+    ]
+}

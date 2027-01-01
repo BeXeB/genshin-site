@@ -1,0 +1,114 @@
+{
+    "attacks": {
+        "Avatar_Ifa_ElementalBurst_Bullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Ifa_ExtraAttack_Bullet": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Ifa_FallingAnthem": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Ifa_HoverAttack_Bullet_01": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Ifa_Eart_Bullet",
+            "icdTag": "Ifa_Eart_Bullet"
+        },
+        "Avatar_Ifa_HoverAttack_Talent_6_Bullet_01": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "Ifa_Eart_Bullet",
+            "icdTag": "Ifa_Eart_Bullet"
+        },
+        "Avatar_Ifa_NormalAttack_Bullet_01": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Ifa_NormalAttack_Bullet_02": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Ifa_NormalAttack_Bullet_03": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Ifa_NyxState_FallingAnthem": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "anemo",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Ifa_ElementalBurst_Burst_OnTarget_Electric": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "Ifa_Burst_ExtraHit",
+            "icdTag": "Ifa_Burst_ExtraHit"
+        },
+        "Ifa_ElementalBurst_Burst_OnTarget_Fire": {
+            "blunt": false,
+            "element": "pyro",
+            "gauge": 1.0,
+            "icdGroup": "Ifa_Burst_ExtraHit",
+            "icdTag": "Ifa_Burst_ExtraHit"
+        },
+        "Ifa_ElementalBurst_Burst_OnTarget_Ice": {
+            "blunt": false,
+            "element": "cryo",
+            "gauge": 1.0,
+            "icdGroup": "Ifa_Burst_ExtraHit",
+            "icdTag": "Ifa_Burst_ExtraHit"
+        },
+        "Ifa_ElementalBurst_Burst_OnTarget_Water": {
+            "blunt": false,
+            "element": "hydro",
+            "gauge": 1.0,
+            "icdGroup": "Ifa_Burst_ExtraHit",
+            "icdTag": "Ifa_Burst_ExtraHit"
+        }
+    },
+    "particles": [
+        {
+            "count": 5,
+            "element": "anemo",
+            "key": "Avatar_Ifa_DropBall"
+        },
+        {
+            "count": 4,
+            "element": "anemo",
+            "key": "Avatar_Ifa_DropBall"
+        }
+    ]
+}

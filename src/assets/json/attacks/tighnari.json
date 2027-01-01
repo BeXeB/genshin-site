@@ -1,0 +1,100 @@
+{
+    "attacks": {
+        "Avatar_Tighnari_ElementalBurst_Bullet_Damage1": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Tighnari_ElementalBurst_Bullet_Damage2": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Elemental_Burst"
+        },
+        "Avatar_Tighnari_FallingAnthem": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Tighnari_Arrow_NoGrass_Material": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 4.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Bullet_Tighnari_Arrow_WithGrass_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "SkillObj_Tighnari_ElementalArt_Ball_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Tighnari_AimingArrow_BeforeFission_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Tighnari_AimingArrow_Fission_LifeOver": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Tighnari",
+            "icdTag": "ExtraAttack"
+        },
+        "Tighnari_AimingArrow_Fission_LifeOver_Talent": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Tighnari_AimingArrow_Fission_Material": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "Tighnari",
+            "icdTag": "ExtraAttack"
+        },
+        "Tighnari_AimingArrow_Fission_Material_Talent": {
+            "blunt": false,
+            "element": "dendro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 3,
+            "element": "dendro",
+            "key": "Ball"
+        },
+        {
+            "count": 1,
+            "element": "dendro",
+            "key": "Ball"
+        }
+    ]
+}

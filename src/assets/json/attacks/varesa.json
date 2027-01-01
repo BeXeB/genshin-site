@@ -1,0 +1,142 @@
+{
+    "attacks": {
+        "Avatar_Varesa_BerserkerMode_Attack_01": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Varesa_BerserkerMode_Attack_02": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Varesa_BerserkerMode_Attack_03": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Varesa_ElementalArt_Berserker_Bullet": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Varesa_CombatCycle"
+        },
+        "Avatar_Varesa_ElementalArt_Berserker_Bullet_NoDropBall": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Varesa_CombatCycle"
+        },
+        "Avatar_Varesa_ElementalArt_Bullet": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Varesa_CombatCycle"
+        },
+        "Avatar_Varesa_ElementalBurst_BerserkerMode": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Varesa_ElementalBurst_PrettyMode": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Varesa_ExtraAttack_Damage": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Varesa_CombatCycle"
+        },
+        "Avatar_Varesa_FallingAnthem": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Varesa_Level_Interaction_01": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Varesa_Level_Interaction_02": {
+            "blunt": false,
+            "element": "physical",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        },
+        "Avatar_Varesa_PrettyMode_Attack_01": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Varesa_PrettyMode_Attack_02": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Varesa_PrettyMode_Attack_03": {
+            "blunt": false,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "NormalAttack"
+        },
+        "Avatar_Varesa_SpecialElementalBurst_AS": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Varesa_CombatCycle"
+        },
+        "Avatar_Varesa_SpecialExtraAttack_Damage": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 1.0,
+            "icdGroup": "default",
+            "icdTag": "Varesa_CombatCycle"
+        },
+        "FallingAnthem_LoopDamage": {
+            "blunt": true,
+            "element": "electro",
+            "gauge": 0.0,
+            "icdGroup": "default",
+            "icdTag": ""
+        }
+    },
+    "particles": [
+        {
+            "count": 2,
+            "element": "electro",
+            "key": "Avatar_Varesa_ElementalArt_DropBall"
+        },
+        {
+            "count": 1,
+            "element": "electro",
+            "key": "Avatar_Varesa_ElementalArt_DropBall"
+        }
+    ]
+}
